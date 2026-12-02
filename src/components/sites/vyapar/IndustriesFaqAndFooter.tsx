@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronUp, Star } from "lucide-react";
+import { Building2, ChevronDown, ChevronUp, Database, FileText, Mail, MapPin, MonitorSmartphone, Phone, ScanBarcode, Star } from "lucide-react";
 import {
   INDUSTRIES,
   WHO_CAN_USE,
@@ -10,6 +10,7 @@ import {
   FOOTER_TOOLS,
   FOOTER_FORMATS,
 } from "./data";
+import { ThemedIcon } from "./ThemedIcon";
 
 export function IndustriesSection() {
   return (
@@ -34,13 +35,9 @@ export function IndustriesSection() {
               key={ind.title}
               className="bg-white border border-[#E9B1C8] rounded-2xl p-7 shadow-[0_4px_18px_rgba(55,16,36,0.04)] hover:border-[#904C6B] transition-colors"
             >
-              <img
-                src={ind.icon}
-                alt={ind.title}
-                width={56}
-                height={56}
-                className="w-14 h-14 object-contain mb-4"
-              />
+              <div className="w-14 h-14 rounded-2xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-4">
+                <ThemedIcon name={ind.icon} className="w-7 h-7" />
+              </div>
               <h3 className="text-[19px] font-bold text-[#371024] mb-2">{ind.title}</h3>
               <p className="text-[14px] text-[#551F3A]/80 leading-relaxed">{ind.desc}</p>
             </div>
@@ -71,11 +68,9 @@ export function MobileAppSection({ onOpenDownload }: MobileAppSectionProps) {
 
             <div className="space-y-4">
               <div className="flex items-start gap-3.5">
-                <img
-                  src="/sites/vyapar/images/vyh-ic-available-on-android-and-ios.webp"
-                  alt=""
-                  className="w-10 h-10 object-contain shrink-0"
-                />
+                <span className="w-10 h-10 rounded-xl bg-[#904C6B] text-white flex items-center justify-center shrink-0">
+                  <MonitorSmartphone className="w-5 h-5" aria-hidden="true" />
+                </span>
                 <div>
                   <h3 className="text-[15.5px] font-bold text-[#371024]">
                     Windows Desktop (.exe) &amp; Android (.apk)
@@ -87,11 +82,9 @@ export function MobileAppSection({ onOpenDownload }: MobileAppSectionProps) {
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
-                <img
-                  src="/sites/vyapar/images/vyh-ic-lifetime-free-plan-available.webp"
-                  alt=""
-                  className="w-10 h-10 object-contain shrink-0"
-                />
+                <span className="w-10 h-10 rounded-xl bg-[#904C6B] text-white flex items-center justify-center shrink-0">
+                  <ScanBarcode className="w-5 h-5" aria-hidden="true" />
+                </span>
                 <div>
                   <h3 className="text-[15.5px] font-bold text-[#371024]">
                     Mobile Camera Barcode Scanner
@@ -103,11 +96,9 @@ export function MobileAppSection({ onOpenDownload }: MobileAppSectionProps) {
                 </div>
               </div>
               <div className="flex items-start gap-3.5">
-                <img
-                  src="/sites/vyapar/images/vyh-ic-instant-cloud-sync.webp"
-                  alt=""
-                  className="w-10 h-10 object-contain shrink-0"
-                />
+                <span className="w-10 h-10 rounded-xl bg-[#904C6B] text-white flex items-center justify-center shrink-0">
+                  <Database className="w-5 h-5" aria-hidden="true" />
+                </span>
                 <div>
                   <h3 className="text-[15.5px] font-bold text-[#371024]">
                     Live PostgreSQL Database
@@ -170,13 +161,9 @@ export function WhoCanUseSection() {
               key={biz.title}
               className="bg-white border border-[#E9B1C8] rounded-2xl p-6 shadow-[0_2px_10px_rgba(55,16,36,0.03)] hover:border-[#904C6B] transition-colors"
             >
-              <img
-                src={biz.icon}
-                alt={biz.title}
-                width={48}
-                height={48}
-                className="w-12 h-12 object-contain mb-3.5"
-              />
+              <div className="w-12 h-12 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-3.5">
+                <ThemedIcon name={biz.icon} className="w-6 h-6" />
+              </div>
               <h3 className="text-[17px] font-bold text-[#371024] mb-2">{biz.title}</h3>
               <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{biz.desc}</p>
             </div>
@@ -378,7 +365,7 @@ export function VyaparFooter() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <div className="bg-[#551F3A]/55 border border-[#723351] rounded-xl p-5">
             <h3 className="text-[15.5px] font-semibold text-white mb-3 flex items-center gap-2">
-              <img src="/sites/vyapar/images/company.webp" alt="" className="w-4 h-4" />
+              <Building2 className="w-4 h-4 text-[#E9B1C8]" aria-hidden="true" />
               <span>Product</span>
             </h3>
             <ul className="space-y-2 text-[13.5px] text-[#E9B1C8]/85">
@@ -401,7 +388,7 @@ export function VyaparFooter() {
 
           <div className="bg-[#551F3A]/55 border border-[#723351] rounded-xl p-5">
             <h3 className="text-[15.5px] font-semibold text-white mb-3 flex items-center gap-2">
-              <img src="/sites/vyapar/images/address.webp" alt="" className="w-4 h-4" />
+              <MapPin className="w-4 h-4 text-[#E9B1C8]" aria-hidden="true" />
               <span>Publisher</span>
             </h3>
             <p className="text-[13.5px] text-[#E9B1C8]/85 leading-relaxed">
@@ -417,7 +404,7 @@ export function VyaparFooter() {
 
           <div className="bg-[#551F3A]/55 border border-[#723351] rounded-xl p-5">
             <h3 className="text-[15.5px] font-semibold text-white mb-3 flex items-center gap-2">
-              <img src="/sites/vyapar/images/phone_outline.webp" alt="" className="w-4 h-4" />
+              <Phone className="w-4 h-4 text-[#E9B1C8]" aria-hidden="true" />
               <span>Support Phone</span>
             </h3>
             <p className="text-[13px] text-[#E9B1C8]/85 leading-relaxed">
@@ -427,7 +414,7 @@ export function VyaparFooter() {
 
           <div className="bg-[#551F3A]/55 border border-[#723351] rounded-xl p-5">
             <h3 className="text-[15.5px] font-semibold text-white mb-3 flex items-center gap-2">
-              <img src="/sites/vyapar/images/e-mail.webp" alt="" className="w-4 h-4" />
+              <Mail className="w-4 h-4 text-[#E9B1C8]" aria-hidden="true" />
               <span>Support Email</span>
             </h3>
             <p className="text-[13px] text-[#E9B1C8]/85 leading-relaxed">
@@ -446,7 +433,7 @@ export function VyaparFooter() {
                 href={tool.href}
                 className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#551F3A]/60 border border-[#723351] text-[12.5px] text-[#E9B1C8]/90 hover:text-white hover:border-[#CC8BA6] transition-colors"
               >
-                <img src={tool.icon} alt="" className="w-3.5 h-3.5 object-contain" />
+                <ThemedIcon name={tool.icon} className="w-3.5 h-3.5 text-[#E9B1C8]" />
                 <span>{tool.label}</span>
               </a>
             ))}
@@ -463,7 +450,7 @@ export function VyaparFooter() {
                 href={fmt.href}
                 className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#551F3A]/60 border border-[#723351] text-[12.5px] text-[#E9B1C8]/90 hover:text-white hover:border-[#CC8BA6] transition-colors"
               >
-                <img src="/sites/vyapar/images/invoice.webp" alt="" className="w-3.5 h-3.5 object-contain" />
+                <FileText className="w-3.5 h-3.5 text-[#E9B1C8]" aria-hidden="true" />
                 <span>{fmt.label}</span>
               </a>
             ))}

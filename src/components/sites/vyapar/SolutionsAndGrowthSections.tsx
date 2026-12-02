@@ -10,6 +10,7 @@ import {
   INDIAN_LANGUAGES,
   TECH_BADGES,
 } from "./data";
+import { ThemedIcon } from "./ThemedIcon";
 
 export function BillingSolutionSection() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -44,13 +45,9 @@ export function BillingSolutionSection() {
                       : "bg-white/80 border-[#E9B1C8] hover:border-[#AE6987]"
                   }`}
                 >
-                  <img
-                    src={item.icon}
-                    alt=""
-                    width={44}
-                    height={44}
-                    className="w-11 h-11 object-contain shrink-0"
-                  />
+                  <div className="w-11 h-11 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center shrink-0">
+                    <ThemedIcon name={item.icon} className="w-5 h-5" />
+                  </div>
                   <div className="space-y-1">
                     <h3 className="text-[16px] font-bold text-[#371024]">{item.title}</h3>
                     <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{item.desc}</p>
@@ -191,13 +188,9 @@ export function GuideAndImpactSection() {
                 key={stat.label}
                 className="bg-[#E9B1C8]/20 border border-[#CC8BA6] rounded-2xl p-7 text-center flex flex-col items-center space-y-3"
               >
-                <img
-                  src={stat.icon}
-                  alt={stat.label}
-                  width={56}
-                  height={56}
-                  className="w-14 h-14 object-contain"
-                />
+                <div className="w-14 h-14 rounded-2xl bg-[#904C6B] text-white flex items-center justify-center shadow-xs">
+                  <ThemedIcon name={stat.icon} className="w-7 h-7" />
+                </div>
                 <div className="text-[30px] sm:text-[34px] font-extrabold text-[#723351] leading-tight">
                   {stat.value}
                 </div>

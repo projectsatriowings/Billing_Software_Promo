@@ -8,7 +8,6 @@ import {
   LocalIndiaSection,
   JourneySection,
   MultiDeviceSection,
-  TestimonialsSection,
   FeaturesSection,
 } from "./StoryAndFeaturesSections";
 import {
@@ -44,7 +43,6 @@ export function VyaparPage() {
         <LocalIndiaSection />
         <JourneySection />
         <MultiDeviceSection />
-        <TestimonialsSection />
         <FeaturesSection />
         <BillingSolutionSection />
         <SetupSection />

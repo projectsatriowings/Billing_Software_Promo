@@ -106,11 +106,11 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     title: "Billing Software for Retail Shops",
     subtitle: "Complete billing, stock, and customer loyalty for retail stores.",
     description:
-      "Manage fast-moving SKUs, barcode billing, customer credit (khata), and festive discounts effortlessly.",
+      "Manage fast-moving SKUs, barcode billing, customer credit, and festive discounts effortlessly.",
     heroImage: "/sites/vyapar/images/vyh-img-retailers-and-kirana-stores-scaled.webp",
     highlights: [
       { title: "MRP & Discount Billing", desc: "Handle item-wise and bill-wise offers cleanly." },
-      { title: "Customer Khata & Reminders", desc: "Track udhar balances and send polite WhatsApp reminders." },
+      { title: "Customer Credit & Reminders", desc: "Track pending balances and send polite WhatsApp reminders." },
       { title: "Daily Sales Summary", desc: "Check daily profit and top-selling items from your phone." },
     ],
     steps: ["Add your store catalog", "Start fast POS/barcode billing", "Track daily profit & customer dues"],
@@ -140,7 +140,7 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     heroImage: "/sites/vyapar/images/Vyapar-POS-Billing-1024x1024.webp",
     highlights: [
       { title: "Loose & Packaged Items", desc: "Supports dual units like Bag/Kg or Box/Piece." },
-      { title: "Kirana Khata Management", desc: "Track monthly household credit accounts easily." },
+      { title: "Customer Credit Management", desc: "Track monthly household credit accounts easily." },
       { title: "Online Grocery Catalog", desc: "Accept local WhatsApp orders from regular customers." },
     ],
     steps: ["Set up units (Kg, gm, pcs, pack)", "Bill with barcode or quick search", "Send monthly statements on WhatsApp"],

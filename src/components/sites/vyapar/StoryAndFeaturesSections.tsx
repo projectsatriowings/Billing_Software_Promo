@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Play, X, ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 import {
   LOCAL_STATS,
   JOURNEY_STEPS,
-  TESTIMONIALS,
   FEATURES,
 } from "./data";
+import { ThemedIcon } from "./ThemedIcon";
 
 export function LocalIndiaSection() {
   return (
@@ -22,7 +22,7 @@ export function LocalIndiaSection() {
           </h2>
           <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85 leading-relaxed">
             From single-counter retail stores to multi-branch textile and wholesale businesses, A2Z
-            Billing brings POS billing, inventory tracking, customer khata, and GST reporting
+            Billing brings POS billing, inventory tracking, customer receivables, and GST reporting
             together in one system.
           </p>
         </div>
@@ -85,13 +85,9 @@ export function JourneySection() {
                     {step.time}
                   </span>
                 </div>
-                <img
-                  src={step.icon}
-                  alt={step.title}
-                  width={52}
-                  height={52}
-                  className="w-13 h-13 object-contain mb-4"
-                />
+                <div className="w-12 h-12 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-4">
+                  <ThemedIcon name={step.icon} className="w-6 h-6" />
+                </div>
                 <h3 className="text-[18px] font-bold text-[#371024] mb-2">{step.title}</h3>
                 <p className="text-[14px] text-[#551F3A]/80 leading-relaxed">{step.desc}</p>
               </div>
@@ -144,134 +140,6 @@ export function MultiDeviceSection() {
   );
 }
 
-export function TestimonialsSection() {
-  const [activeStory, setActiveStory] = useState<(typeof TESTIMONIALS)[number] | null>(null);
-
-  return (
-    <section className="w-full bg-[#E9B1C8]/15 py-14 md:py-20">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="text-center max-w-[740px] mx-auto mb-10 space-y-3">
-          <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-[#E9B1C8]/35 px-3 py-1 rounded-full">
-            Verified Workflows
-          </span>
-          <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
-            How A2Z Billing Works Across Your Store
-          </h2>
-          <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85">
-            Explore how counter POS checkout and back-office inventory, khata, and GST workflows
-            stay connected in real time.
-          </p>
-        </div>
-
-        {/* Highlight Metrics */}
-        <div className="grid grid-cols-2 gap-4 max-w-[540px] mx-auto mb-10">
-          <div className="bg-white border border-[#E9B1C8] rounded-xl p-4 text-center shadow-xs">
-            <div className="text-[24px] font-extrabold text-[#904C6B]">Atomic Stock</div>
-            <div className="text-[11.5px] font-semibold uppercase tracking-wider text-[#723351] mt-1">
-              Auto Updates on Sale &amp; Return
-            </div>
-          </div>
-          <div className="bg-white border border-[#E9B1C8] rounded-xl p-4 text-center shadow-xs">
-            <div className="text-[24px] font-extrabold text-[#904C6B]">IN-GST-1.0</div>
-            <div className="text-[11.5px] font-semibold uppercase tracking-wider text-[#723351] mt-1">
-              CGST, SGST &amp; IGST Engine
-            </div>
-          </div>
-        </div>
-
-        {/* Workflow Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {TESTIMONIALS.map((t) => (
-            <div
-              key={t.id}
-              className="bg-white border border-[#E9B1C8] rounded-2xl overflow-hidden shadow-[0_4px_18px_rgba(55,16,36,0.05)] flex flex-col"
-            >
-              <button
-                type="button"
-                onClick={() => setActiveStory(t)}
-                className="relative group w-full aspect-video overflow-hidden bg-[#371024] cursor-pointer"
-              >
-                <img
-                  src={t.thumbnail}
-                  alt={t.buttonText}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                />
-                <div className="absolute inset-0 bg-[#371024]/30 group-hover:bg-[#371024]/45 transition-colors flex items-center justify-center">
-                  <span className="w-14 h-14 rounded-full bg-[#904C6B] text-white flex items-center justify-center shadow-lg">
-                    <Play className="w-6 h-6 fill-white ml-0.5" />
-                  </span>
-                </div>
-              </button>
-              <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
-                <p className="text-[15.5px] text-[#371024] font-medium leading-relaxed">
-                  {t.quote}
-                </p>
-                <div className="flex items-center justify-between pt-2 border-t border-[#E9B1C8]/40">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src={t.avatar}
-                      alt={t.name}
-                      className="w-10 h-10 rounded-full object-contain border border-[#CC8BA6] p-1 bg-[#E9B1C8]/15"
-                    />
-                    <div>
-                      <div className="text-[14.5px] font-bold text-[#371024]">{t.name}</div>
-                      <div className="text-[12.5px] text-[#723351]">{t.role}</div>
-                    </div>
-                  </div>
-                  <a
-                    href={t.storyLink}
-                    className="text-[13px] font-semibold text-[#904C6B] hover:text-[#723351] hover:underline"
-                  >
-                    Explore &rsaquo;
-                  </a>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Workflow Preview Modal */}
-      {activeStory && (
-        <div
-          className="fixed inset-0 z-[100] bg-[#371024]/65 flex items-center justify-center p-4"
-          onClick={() => setActiveStory(null)}
-        >
-          <div
-            className="bg-white rounded-2xl max-w-[560px] w-full p-6 relative shadow-2xl space-y-4 border border-[#CC8BA6]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setActiveStory(null)}
-              aria-label="Close preview"
-              className="absolute right-4 top-4 p-1.5 rounded-full text-[#904C6B] hover:bg-[#E9B1C8]/25 hover:text-[#371024] cursor-pointer"
-            >
-              <X className="w-5 h-5" />
-            </button>
-            <h3 className="text-[20px] font-bold text-[#371024]">{activeStory.name}</h3>
-            <img
-              src={activeStory.thumbnail}
-              alt={activeStory.name}
-              className="w-full rounded-xl object-cover aspect-video"
-            />
-            <p className="text-[15px] text-[#551F3A] leading-relaxed">
-              {activeStory.quote}
-            </p>
-            <a
-              href={activeStory.storyLink}
-              onClick={() => setActiveStory(null)}
-              className="inline-block px-5 py-2.5 rounded-xl bg-[#904C6B] text-white text-[14px] font-semibold hover:bg-[#723351]"
-            >
-              View Related Features
-            </a>
-          </div>
-        </div>
-      )}
-    </section>
-  );
-}
-
 export function FeaturesSection() {
   const [expanded, setExpanded] = useState(false);
   const visibleFeatures = expanded ? FEATURES : FEATURES.slice(0, 6);
@@ -291,13 +159,9 @@ export function FeaturesSection() {
               key={feat.title}
               className="bg-white border border-[#E9B1C8] rounded-2xl p-6 shadow-[0_2px_10px_rgba(55,16,36,0.03)] hover:border-[#904C6B] hover:shadow-[0_6px_18px_rgba(144,76,107,0.12)] transition-all"
             >
-              <img
-                src={feat.icon}
-                alt={feat.title}
-                width={48}
-                height={48}
-                className="w-12 h-12 object-contain mb-4"
-              />
+              <div className="w-12 h-12 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-4">
+                <ThemedIcon name={feat.icon} className="w-6 h-6" />
+              </div>
               <h3 className="text-[17px] font-bold text-[#371024] mb-2">{feat.title}</h3>
               <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{feat.desc}</p>
             </div>

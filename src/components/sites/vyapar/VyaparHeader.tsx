@@ -3,8 +3,9 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, Smartphone, X } from "lucide-react";
 import { SOLUTION_COLUMNS } from "./data";
+import { ThemedIcon } from "./ThemedIcon";
 
 interface VyaparHeaderProps {
   onOpenDownload: (initialPhone?: string) => void;
@@ -67,13 +68,7 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
             onClick={() => onOpenDownload()}
             className="inline-flex items-center gap-1.5 text-[#551F3A] hover:text-[#904C6B] transition-colors cursor-pointer"
           >
-            <img
-              src="/sites/vyapar/images/mobile-icon-01-01.png"
-              alt=""
-              width={16}
-              height={16}
-              className="w-4 h-4 object-contain"
-            />
+            <Smartphone className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
             <span>Android &amp; Desktop</span>
           </button>
 
@@ -120,13 +115,9 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
                             onClick={() => setSolutionOpen(false)}
                             className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-[14px] font-normal text-[#551F3A] hover:bg-[#E9B1C8]/20 hover:text-[#371024] transition-colors"
                           >
-                            <img
-                              src={item.icon}
-                              alt=""
-                              width={22}
-                              height={22}
-                              className="w-[22px] h-[22px] object-contain shrink-0"
-                            />
+                            <span className="w-6 h-6 rounded-md bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center shrink-0">
+                              <ThemedIcon name={item.icon} className="w-3.5 h-3.5" />
+                            </span>
                             <span>{item.label}</span>
                           </Link>
                         ))}
@@ -193,7 +184,7 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
               }}
               className="flex items-center gap-2 py-2.5 px-3 rounded-lg hover:bg-[#E9B1C8]/20 text-left cursor-pointer"
             >
-              <img src="/sites/vyapar/images/mobile-icon-01-01.png" alt="" className="w-4 h-4" />
+              <Smartphone className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
               <span>Android &amp; Desktop</span>
             </button>
 
@@ -223,7 +214,9 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
                           onClick={() => setMobileMenuOpen(false)}
                           className="flex items-center gap-2 py-1.5 px-2 rounded text-[13px] hover:bg-[#E9B1C8]/20"
                         >
-                          <img src={item.icon} alt="" className="w-4 h-4 object-contain" />
+                          <span className="w-5 h-5 rounded bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center shrink-0">
+                            <ThemedIcon name={item.icon} className="w-3.5 h-3.5" />
+                          </span>
                           <span>{item.label}</span>
                         </Link>
                       ))}
