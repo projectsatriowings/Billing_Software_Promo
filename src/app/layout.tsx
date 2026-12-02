@@ -22,7 +22,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${poppins.variable} h-full antialiased scroll-smooth`}>
-      <body className="min-h-full flex flex-col bg-white text-[#111111] font-sans">
+      <body className="min-h-full flex flex-col bg-white text-[#371024] font-sans">
         {children}
       </body>
     </html>

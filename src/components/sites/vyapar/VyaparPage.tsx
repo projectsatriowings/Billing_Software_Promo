@@ -37,7 +37,7 @@ export function VyaparPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#111111]">
+    <div className="min-h-screen flex flex-col bg-white text-[#371024]">
       <VyaparHeader onOpenDownload={openDownload} />
       <main className="flex-1">
         <HeroSection onOpenDownload={openDownload} />
