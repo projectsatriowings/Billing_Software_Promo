@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { VyaparHeader } from "./VyaparHeader";
+import { A2ZHeader } from "./A2ZHeader";
 import { DownloadModal } from "./DownloadModal";
 import { HeroSection } from "./HeroSection";
 import {
@@ -23,10 +23,10 @@ import {
   MobileAppSection,
   WhoCanUseSection,
   FaqSection,
-  VyaparFooter,
+  A2ZFooter,
 } from "./IndustriesFaqAndFooter";
 
-export function VyaparPage() {
+export function A2ZPage() {
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [prefilledPhone, setPrefilledPhone] = useState("");
 
@@ -36,8 +36,8 @@ export function VyaparPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#371024]">
-      <VyaparHeader onOpenDownload={openDownload} />
+    <div className="min-h-screen flex flex-col bg-white text-[#371024] overflow-x-hidden">
+      <A2ZHeader onOpenDownload={openDownload} />
       <main className="flex-1">
         <HeroSection onOpenDownload={openDownload} />
         <LocalIndiaSection />
@@ -55,7 +55,7 @@ export function VyaparPage() {
         <WhoCanUseSection />
         <FaqSection onOpenDownload={() => openDownload()} />
       </main>
-      <VyaparFooter />
+      <A2ZFooter />
       {downloadModalOpen && (
         <DownloadModal
           key={prefilledPhone}

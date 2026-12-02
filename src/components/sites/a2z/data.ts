@@ -36,8 +36,8 @@ export const SOLUTION_COLUMNS: SolutionColumn[] = [
     heading: "Platforms & Printing",
     items: [
       { label: "Web Application", href: "/#platforms", icon: "monitor-smartphone" },
-      { label: "Windows Desktop (.exe)", href: "/#platforms", icon: "monitor" },
-      { label: "Android App (.apk)", href: "/#mobile-app", icon: "smartphone" },
+      { label: "Windows Desktop", href: "/#platforms", icon: "monitor" },
+      { label: "Mobile App", href: "/#mobile-app", icon: "smartphone" },
       { label: "Thermal & A4/A5 Print", href: "/#features", icon: "printer" },
     ],
   },
@@ -237,8 +237,8 @@ export const BILLING_SOLUTIONS = [
 export const SETUP_STEPS = [
   {
     step: 1,
-    title: "Launch on Web, Windows or Android",
-    desc: "Access A2Z Billing in your browser, install the Windows Desktop (.exe) app, or run the Android (.apk) app connected to your PostgreSQL server.",
+    title: "Launch on Web, Windows or Mobile",
+    desc: "Access A2Z Billing in your browser, install the Windows Desktop app, or run the Mobile App connected to your PostgreSQL server.",
     image: "/sites/vyapar/images/Accurate-GST-Billing-Invoicing-1024x1024.webp",
   },
   {
@@ -315,7 +315,7 @@ export const INDIAN_LANGUAGES = [
 export const TECH_BADGES = [
   { name: "PostgreSQL Database" },
   { name: "Windows Desktop (Electron)" },
-  { name: "Android App (Capacitor)" },
+  { name: "Mobile App (Android)" },
   { name: "Razorpay / Paytm / PhonePe QR" },
   { name: "Thermal 58mm & 80mm" },
   { name: "A4 & A5 PDF Invoices" },
@@ -415,7 +415,7 @@ export const FAQS = [
   },
   {
     q: "Which platforms does A2Z Billing run on?",
-    a: "A2Z Billing runs in modern web browsers, on Windows Desktop via an Electron (.exe) app with silent receipt printing, and on Android via a Capacitor (.apk) app. An iOS app is not currently available.",
+    a: "A2Z Billing runs in modern web browsers, on Windows Desktop with silent receipt printing, and as an Android Mobile App. An iOS app is not currently available.",
   },
   {
     q: "Does it work offline without an internet connection?",
@@ -493,8 +493,8 @@ export const FOOTER_COLUMNS = [
     title: "Platforms & Compliance",
     links: [
       { label: "Web Application", href: "#platforms" },
-      { label: "Windows Desktop (.exe)", href: "#platforms" },
-      { label: "Android App (.apk)", href: "#mobile-app" },
+      { label: "Windows Desktop", href: "#platforms" },
+      { label: "Mobile App", href: "#mobile-app" },
       { label: "GSTR-1, 2B & 3B Reports", href: "#solutions" },
       { label: "Frequently Asked Questions", href: "#faq" },
     ],

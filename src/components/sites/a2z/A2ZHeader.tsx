@@ -3,11 +3,11 @@
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, Smartphone, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { SOLUTION_COLUMNS } from "./data";
 import { ThemedIcon } from "./ThemedIcon";
 
-interface VyaparHeaderProps {
+interface A2ZHeaderProps {
   onOpenDownload: (initialPhone?: string) => void;
 }
 
@@ -19,7 +19,7 @@ const NAV_LINKS = [
   { label: "Industries", href: "/#industries" },
 ];
 
-export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
+export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
   const pathname = usePathname();
   const [solutionOpen, setSolutionOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -63,15 +63,6 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
 
         {/* Desktop Nav */}
         <nav className="hidden lg:flex items-center gap-6 text-[14.5px] font-medium text-[#551F3A]" ref={dropdownRef}>
-          <button
-            type="button"
-            onClick={() => onOpenDownload()}
-            className="inline-flex items-center gap-1.5 text-[#551F3A] hover:text-[#904C6B] transition-colors cursor-pointer"
-          >
-            <Smartphone className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
-            <span>Android &amp; Desktop</span>
-          </button>
-
           {/* Solution Mega Dropdown Trigger */}
           <div className="relative">
             <button
@@ -176,18 +167,6 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
       {mobileMenuOpen && (
         <div className="lg:hidden bg-white border-t border-[#E9B1C8] px-4 py-4 max-h-[80vh] overflow-y-auto shadow-lg">
           <div className="flex flex-col gap-2 text-[15px] font-medium text-[#551F3A]">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenDownload();
-              }}
-              className="flex items-center gap-2 py-2.5 px-3 rounded-lg hover:bg-[#E9B1C8]/20 text-left cursor-pointer"
-            >
-              <Smartphone className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
-              <span>Android &amp; Desktop</span>
-            </button>
-
             <button
               type="button"
               onClick={() => setMobileSolutionOpen((prev) => !prev)}

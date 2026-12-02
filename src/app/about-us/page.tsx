@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { ShieldCheck, Sparkles, MapPin, Users, Award, ArrowRight } from "lucide-react";
-import { PageShell } from "@/components/sites/vyapar/PageShell";
+import { PageShell } from "@/components/sites/a2z/PageShell";
 
 const VALUES = [
   {

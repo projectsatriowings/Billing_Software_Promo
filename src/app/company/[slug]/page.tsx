@@ -2,7 +2,7 @@
 
 import { use } from "react";
 import Link from "next/link";
-import { PageShell } from "@/components/sites/vyapar/PageShell";
+import { PageShell } from "@/components/sites/a2z/PageShell";
 
 const COMPANY_PAGES: Record<string, { title: string; subtitle: string; body: string[] }> = {
   careers: {

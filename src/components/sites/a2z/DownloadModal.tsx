@@ -10,7 +10,7 @@ interface DownloadModalProps {
 
 export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps) {
   const [phone, setPhone] = useState(initialPhone);
-  const [platform, setPlatform] = useState<"Windows Desktop" | "Android App" | "Web Browser">(
+  const [platform, setPlatform] = useState<"Windows Desktop" | "Mobile App" | "Web Browser">(
     "Windows Desktop"
   );
   const [error, setError] = useState("");
@@ -93,7 +93,7 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
               </div>
 
               <div className="grid grid-cols-3 gap-2 pt-1">
-                {(["Windows Desktop", "Android App", "Web Browser"] as const).map((option) => (
+                {(["Windows Desktop", "Mobile App", "Web Browser"] as const).map((option) => (
                   <button
                     key={option}
                     type="button"
@@ -123,14 +123,14 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
                 <Monitor className="w-5 h-5 text-[#904C6B] shrink-0" />
                 <div className="text-[12.5px] text-[#723351]">
                   <p className="font-semibold text-[#371024]">Windows Desktop</p>
-                  <p>Electron (.exe)</p>
+                  <p>Desktop App</p>
                 </div>
               </div>
               <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#E9B1C8]/15 border border-[#CC8BA6]/50">
                 <Smartphone className="w-5 h-5 text-[#904C6B] shrink-0" />
                 <div className="text-[12.5px] text-[#723351]">
-                  <p className="font-semibold text-[#371024]">Android App</p>
-                  <p>Capacitor (.apk)</p>
+                  <p className="font-semibold text-[#371024]">Mobile App</p>
+                  <p>Android App</p>
                 </div>
               </div>
             </div>

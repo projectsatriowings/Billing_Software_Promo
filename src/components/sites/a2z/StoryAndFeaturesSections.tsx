@@ -109,11 +109,11 @@ export function MultiDeviceSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-5">
             <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
-              Run on Web, Windows Desktop &amp; Android
+              Run on Web, Windows Desktop &amp; Mobile
             </h2>
             <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85 leading-relaxed">
               Access A2Z Billing from your counter PC using the Windows Desktop app, any modern web
-              browser, or the Android app — all connected to your central PostgreSQL database.
+              browser, or the Mobile App — all connected to your central PostgreSQL database.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <div className="px-5 py-3.5 rounded-xl bg-[#E9B1C8]/25 border border-[#CC8BA6]">
@@ -121,7 +121,7 @@ export function MultiDeviceSection() {
                 <div className="text-[13px] font-medium text-[#551F3A]">Central Live Database</div>
               </div>
               <div className="px-5 py-3.5 rounded-xl bg-[#E9B1C8]/15 border border-[#E9B1C8]">
-                <div className="text-[20px] font-extrabold text-[#371024]">Android &amp; Scanner</div>
+                <div className="text-[20px] font-extrabold text-[#371024]">Mobile &amp; Scanner</div>
                 <div className="text-[13px] font-medium text-[#551F3A]">Mobile App &amp; Camera Bridge</div>
               </div>
             </div>
@@ -130,7 +130,7 @@ export function MultiDeviceSection() {
           <div className="lg:col-span-6 flex justify-center">
             <img
               src="/sites/vyapar/images/Multi-Device-feature-of-Vyapar-1024x605.webp"
-              alt="A2Z Billing across Web, Windows Desktop, and Android"
+              alt="A2Z Billing across Web, Windows Desktop, and Mobile App"
               className="w-full max-w-[540px] h-auto object-contain rounded-2xl"
             />
           </div>

@@ -3,8 +3,8 @@
 import { use } from "react";
 import Link from "next/link";
 import { CheckCircle2, ArrowRight } from "lucide-react";
-import { PageShell } from "@/components/sites/vyapar/PageShell";
-import { getSolutionPage } from "@/components/sites/vyapar/pageContent";
+import { PageShell } from "@/components/sites/a2z/PageShell";
+import { getSolutionPage } from "@/components/sites/a2z/pageContent";
 
 export default function SolutionDetailPage({
   params,

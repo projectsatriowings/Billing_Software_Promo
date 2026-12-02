@@ -12,7 +12,7 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
     <>
       <section
         id="top"
-        className="w-full bg-gradient-to-b from-[#E9B1C8]/30 via-[#E9B1C8]/10 to-white pt-8 pb-10 md:pt-12 md:pb-14"
+        className="w-full overflow-hidden bg-gradient-to-b from-[#E9B1C8]/30 via-[#E9B1C8]/10 to-white pt-8 pb-10 md:pt-12 md:pb-14"
       >
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -50,7 +50,7 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
               <img
                 src="/sites/vyapar/images/hero-billing-transparent.png"
                 alt="A2Z Billing POS and Inventory Software Overview"
-                className="w-full max-w-[760px] lg:scale-110 lg:origin-right lg:translate-x-8 h-auto object-contain"
+                className="w-full max-w-[480px] sm:max-w-[580px] md:max-w-[640px] lg:max-w-full lg:scale-105 xl:scale-110 lg:origin-right xl:translate-x-6 h-auto object-contain"
               />
             </div>
           </div>
@@ -60,9 +60,9 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
       {/* Trust Strip */}
       <section className="w-full bg-[#E9B1C8]/25 border-y border-[#CC8BA6]/50 py-5">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 items-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 items-center">
             {TRUST_STRIP_ITEMS.map((item) => (
-              <div key={item.label} className="flex items-center gap-3 justify-center md:justify-start">
+              <div key={item.label} className="flex items-center gap-3 justify-start sm:justify-center lg:justify-start">
                 <span className="w-9 h-9 rounded-full bg-[#904C6B] text-white flex items-center justify-center shrink-0 shadow-xs">
                   <ThemedIcon name={item.icon} className="w-4.5 h-4.5" />
                 </span>

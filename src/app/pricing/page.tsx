@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Check, Minus } from "lucide-react";
-import { PageShell } from "@/components/sites/vyapar/PageShell";
+import { PageShell } from "@/components/sites/a2z/PageShell";
 
 const COMPARISON_ROWS = [
   { feature: "Unlimited GST & Non-GST Invoices", silver: true, gold: true },

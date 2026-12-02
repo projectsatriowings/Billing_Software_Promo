@@ -1,5 +1,5 @@
-import { VyaparPage } from "@/components/sites/vyapar/VyaparPage";
+import { A2ZPage } from "@/components/sites/a2z/A2ZPage";
 
 export default function Home() {
-  return <VyaparPage />;
+  return <A2ZPage />;
 }

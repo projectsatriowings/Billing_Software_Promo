@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Monitor, CheckCircle2, WifiOff, Printer, FileSpreadsheet, Shield } from "lucide-react";
-import { PageShell } from "@/components/sites/vyapar/PageShell";
+import { PageShell } from "@/components/sites/a2z/PageShell";
 
 const DESKTOP_HIGHLIGHTS = [
   {

@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { VyaparHeader } from "./VyaparHeader";
-import { VyaparFooter } from "./IndustriesFaqAndFooter";
+import { A2ZHeader } from "./A2ZHeader";
+import { A2ZFooter } from "./IndustriesFaqAndFooter";
 import { DownloadModal } from "./DownloadModal";
 
 interface PageShellProps {
@@ -19,10 +19,10 @@ export function PageShell({ children }: PageShellProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#371024]">
-      <VyaparHeader onOpenDownload={openDownload} />
+    <div className="min-h-screen flex flex-col bg-white text-[#371024] overflow-x-hidden">
+      <A2ZHeader onOpenDownload={openDownload} />
       <main className="flex-1">{children}</main>
-      <VyaparFooter />
+      <A2ZFooter />
       {downloadModalOpen && (
         <DownloadModal
           key={prefilledPhone}

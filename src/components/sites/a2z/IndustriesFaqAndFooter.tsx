@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Building2, ChevronDown, ChevronUp, Database, FileText, Mail, MapPin, MonitorSmartphone, Phone, ScanBarcode, Star } from "lucide-react";
+import { Building2, ChevronDown, ChevronUp, Database, FileText, Mail, MapPin, MonitorSmartphone, Phone, ScanBarcode } from "lucide-react";
 import {
   INDUSTRIES,
   WHO_CAN_USE,
@@ -59,11 +59,11 @@ export function MobileAppSection({ onOpenDownload }: MobileAppSectionProps) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6">
             <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
-              Manage Billing Across Desktop, Web &amp; Android
+              Manage Billing Across Desktop, Web &amp; Mobile
             </h2>
             <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85 leading-relaxed">
               Run A2Z Billing on your counter PC with the Windows Desktop app, open it in any web
-              browser, or use the Android app and mobile camera scanner.
+              browser, or use the Mobile App and mobile camera scanner.
             </p>
 
             <div className="space-y-4">
@@ -73,11 +73,11 @@ export function MobileAppSection({ onOpenDownload }: MobileAppSectionProps) {
                 </span>
                 <div>
                   <h3 className="text-[15.5px] font-bold text-[#371024]">
-                    Windows Desktop (.exe) &amp; Android (.apk)
+                    Windows Desktop &amp; Mobile App
                   </h3>
                   <p className="text-[13.5px] text-[#551F3A]/80">
-                    Includes silent thermal receipt printing on Windows Electron and a native
-                    Capacitor Android app.
+                    Includes silent thermal receipt printing on Windows Desktop and a native
+                    Android Mobile App.
                   </p>
                 </div>
               </div>
@@ -120,7 +120,7 @@ export function MobileAppSection({ onOpenDownload }: MobileAppSectionProps) {
                 Request App &amp; Demo
               </button>
               <span className="px-4 py-2.5 rounded-xl bg-white border border-[#CC8BA6]/60 text-[13px] font-semibold text-[#551F3A]">
-                Windows (.exe) &middot; Android (.apk) &middot; Web
+                Windows Desktop &middot; Mobile App &middot; Web
               </span>
             </div>
           </div>
@@ -128,7 +128,7 @@ export function MobileAppSection({ onOpenDownload }: MobileAppSectionProps) {
           <div className="lg:col-span-6 flex justify-center">
             <img
               src="/sites/vyapar/images/Phone-Screen-without-buttons-1-867x1024.webp"
-              alt="A2Z Billing Android App and Mobile Scanner"
+              alt="A2Z Billing Mobile App and Camera Scanner"
               className="w-full max-w-[380px] h-auto object-contain"
             />
           </div>
@@ -192,8 +192,6 @@ interface FaqSectionProps {
 export function FaqSection({ onOpenDownload }: FaqSectionProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const [showAllFaqs, setShowAllFaqs] = useState(false);
-  const [rating, setRating] = useState(0);
-  const [hoverRating, setHoverRating] = useState(0);
 
   const visibleFaqs = showAllFaqs ? FAQS : FAQS.slice(0, 6);
 
@@ -258,46 +256,12 @@ export function FaqSection({ onOpenDownload }: FaqSectionProps) {
             Request App &amp; Demo
           </button>
         </div>
-
-        {/* User Rating Widget */}
-        <div className="mt-14 bg-white border border-[#E9B1C8] rounded-2xl p-6 sm:p-8 text-center shadow-xs">
-          <h3 className="text-[20px] sm:text-[24px] font-bold text-[#371024] mb-4">
-            How Useful is A2Z Billing for Your Business?
-          </h3>
-          <div className="flex items-center justify-center gap-2">
-            {[1, 2, 3, 4, 5].map((star) => {
-              const filled = star <= (hoverRating || rating);
-              return (
-                <button
-                  key={star}
-                  type="button"
-                  onMouseEnter={() => setHoverRating(star)}
-                  onMouseLeave={() => setHoverRating(0)}
-                  onClick={() => setRating(star)}
-                  aria-label={`Rate ${star} stars`}
-                  className="p-1 transition-transform hover:scale-110 cursor-pointer"
-                >
-                  <Star
-                    className={`w-9 h-9 ${
-                      filled ? "fill-[#904C6B] text-[#904C6B]" : "text-[#E9B1C8]"
-                    }`}
-                  />
-                </button>
-              );
-            })}
-          </div>
-          {rating > 0 && (
-            <p className="mt-3 text-[14px] font-semibold text-[#723351]">
-              Thank you for rating A2Z Billing {rating}/5!
-            </p>
-          )}
-        </div>
       </div>
     </section>
   );
 }
 
-export function VyaparFooter() {
+export function A2ZFooter() {
   return (
     <footer id="footer-new" className="w-full bg-[#371024] text-white">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-10">
@@ -328,10 +292,10 @@ export function VyaparFooter() {
                 Web Browser
               </span>
               <span className="px-3 py-1.5 rounded-lg bg-[#551F3A]/60 border border-[#723351]">
-                Windows Desktop (.exe)
+                Windows Desktop
               </span>
               <span className="px-3 py-1.5 rounded-lg bg-[#551F3A]/60 border border-[#723351]">
-                Android (.apk)
+                Mobile App
               </span>
             </div>
           </div>
