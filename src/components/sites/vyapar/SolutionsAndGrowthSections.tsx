@@ -57,8 +57,6 @@ export function BillingSolutionSection() {
                     {active && (
                       <a
                         href={item.ctaHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#904C6B] pt-1 hover:text-[#723351] hover:underline"
                       >

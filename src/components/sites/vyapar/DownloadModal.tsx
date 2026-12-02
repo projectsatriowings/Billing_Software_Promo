@@ -125,9 +125,7 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
             </p>
             <div className="flex items-center justify-center gap-3 pt-2">
               <a
-                href="https://vyaparapp.in/desktop-download"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="/desktop"
                 className="px-5 py-2.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white text-[14px] font-semibold transition-colors"
               >
                 Download for Windows

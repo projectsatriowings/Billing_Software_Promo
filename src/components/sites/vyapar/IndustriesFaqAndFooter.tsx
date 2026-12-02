@@ -413,8 +413,6 @@ export function VyaparFooter() {
                   <li key={link.label}>
                     <a
                       href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
                       className="hover:text-white transition-colors"
                     >
                       {link.label}
@@ -435,16 +433,16 @@ export function VyaparFooter() {
             </h3>
             <ul className="space-y-2 text-[13.5px] text-[#E9B1C8]/85">
               {[
-                { label: "About Us", href: "https://vyaparapp.in/about-us" },
-                { label: "Partner with Vyapar", href: "https://vyaparapp.in/distributor/create" },
-                { label: "Career", href: "https://vyaparapp.in/careers" },
-                { label: "Contact Us", href: "https://vyaparapp.in/contact-us" },
-                { label: "Desktop App", href: "https://vyaparapp.in/gst-accounting-pc" },
-                { label: "Terms & Condition", href: "https://vyaparapp.in/terms" },
-                { label: "Privacy Policy", href: "https://vyaparapp.in/privacy" },
+                { label: "About Us", href: "/about-us" },
+                { label: "Partner with Vyapar", href: "/partner" },
+                { label: "Career", href: "/company/careers" },
+                { label: "Contact Us", href: "/company/contact-us" },
+                { label: "Desktop App", href: "/desktop" },
+                { label: "Terms & Condition", href: "/company/terms" },
+                { label: "Privacy Policy", href: "/company/privacy" },
               ].map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                  <a href={l.href} className="hover:text-white">
                     {l.label}
                   </a>
                 </li>
@@ -524,8 +522,6 @@ export function VyaparFooter() {
               <a
                 key={tool.label}
                 href={tool.href}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#551F3A]/60 border border-[#723351] text-[12.5px] text-[#E9B1C8]/90 hover:text-white hover:border-[#CC8BA6] transition-colors"
               >
                 <img src={tool.icon} alt="" className="w-3.5 h-3.5 object-contain" />
@@ -543,8 +539,6 @@ export function VyaparFooter() {
               <a
                 key={fmt.label}
                 href={fmt.href}
-                target="_blank"
-                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#551F3A]/60 border border-[#723351] text-[12.5px] text-[#E9B1C8]/90 hover:text-white hover:border-[#CC8BA6] transition-colors"
               >
                 <img src="/sites/vyapar/images/invoice.webp" alt="" className="w-3.5 h-3.5 object-contain" />

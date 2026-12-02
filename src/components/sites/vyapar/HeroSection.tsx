@@ -113,9 +113,9 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
             {/* Right Hero Visual */}
             <div className="lg:col-span-6 flex justify-center lg:justify-end">
               <img
-                src="/sites/vyapar/images/hero-image-home-page.webp"
+                src="/sites/vyapar/images/hero-image-themed.jpg"
                 alt="Vyapar GST Billing Software Dashboard"
-                className="w-full max-w-[560px] h-auto object-contain rounded-2xl"
+                className="w-full max-w-[560px] h-auto object-contain rounded-2xl shadow-[0_12px_32px_rgba(55,16,36,0.08)]"
               />
             </div>
           </div>

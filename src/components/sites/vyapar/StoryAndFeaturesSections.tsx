@@ -221,8 +221,6 @@ export function TestimonialsSection() {
                   </div>
                   <a
                     href={t.storyLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
                     className="text-[13px] font-semibold text-[#904C6B] hover:text-[#723351] hover:underline"
                   >
                     Read story &rsaquo;
@@ -264,8 +262,6 @@ export function TestimonialsSection() {
             </p>
             <a
               href={activeStory.storyLink}
-              target="_blank"
-              rel="noopener noreferrer"
               className="inline-block px-5 py-2.5 rounded-xl bg-[#904C6B] text-white text-[14px] font-semibold hover:bg-[#723351]"
             >
               Read Full Story on Vyapar

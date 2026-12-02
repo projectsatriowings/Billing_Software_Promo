@@ -1,0 +1,35 @@
+"use client";
+
+import { useState } from "react";
+import { VyaparHeader } from "./VyaparHeader";
+import { VyaparFooter } from "./IndustriesFaqAndFooter";
+import { DownloadModal } from "./DownloadModal";
+
+interface PageShellProps {
+  children: React.ReactNode;
+}
+
+export function PageShell({ children }: PageShellProps) {
+  const [downloadModalOpen, setDownloadModalOpen] = useState(false);
+  const [prefilledPhone, setPrefilledPhone] = useState("");
+
+  function openDownload(phone = "") {
+    setPrefilledPhone(phone);
+    setDownloadModalOpen(true);
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-white text-[#371024]">
+      <VyaparHeader onOpenDownload={openDownload} />
+      <main className="flex-1">{children}</main>
+      <VyaparFooter />
+      {downloadModalOpen && (
+        <DownloadModal
+          key={prefilledPhone}
+          initialPhone={prefilledPhone}
+          onClose={() => setDownloadModalOpen(false)}
+        />
+      )}
+    </div>
+  );
+}
