@@ -7,6 +7,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Overview", href: "#overview" },
   { label: "Workflow", href: "#workflow" },
   { label: "Features", href: "#features" },
+  { label: "Screens", href: "#screenshots" },
   { label: "Platforms", href: "#platforms" },
   { label: "Industries", href: "#industries" },
   { label: "FAQ", href: "#faq" },
@@ -21,8 +22,6 @@ export const TRUST_STRIP_ITEMS = [
 
 export const KEY_HIGHLIGHTS = [
   { value: "4 Formats", label: "58mm, 80mm, A4 & A5 Bills" },
-  { value: "3 Languages", label: "English, Tamil & Hindi" },
-  { value: "5 Roles", label: "Owner to Counter Control" },
   { value: "Paise-Exact", label: "Integer GST & Ledger Math" },
 ];
 
@@ -36,6 +35,8 @@ export interface OverviewTab {
   previewTitle: string;
   previewRows: { label: string; value: string }[];
   previewHighlight: string;
+  image: string;
+  imageAlt: string;
 }
 
 export const OVERVIEW_TABS: OverviewTab[] = [
@@ -58,6 +59,8 @@ export const OVERVIEW_TABS: OverviewTab[] = [
       { label: "Bill Languages", value: "English · Tamil · Hindi" },
     ],
     previewHighlight: "Immutable invoices with linked Credit Notes for returns",
+    image: "/images/a2z/overview/gst-billing.svg",
+    imageAlt: "A2Z Billing GST and Non-GST tax invoice and 80mm thermal receipt preview",
   },
   {
     id: "inventory",
@@ -78,6 +81,8 @@ export const OVERVIEW_TABS: OverviewTab[] = [
       { label: "Bulk Operations", value: "Excel / CSV Import & Export" },
     ],
     previewHighlight: "Auto out-of-stock deactivation & reorder alerts",
+    image: "/images/a2z/overview/inventory-variants.svg",
+    imageAlt: "A2Z Billing textile variant stock matrix and EAN-13 barcode label preview",
   },
   {
     id: "pos",
@@ -98,6 +103,8 @@ export const OVERVIEW_TABS: OverviewTab[] = [
       { label: "Tailoring Orders", value: "Measurements & Job Works" },
     ],
     previewHighlight: "Live Customer-Facing Display sync per billing counter",
+    image: "/images/a2z/overview/pos-payments.jpg",
+    imageAlt: "A2Z Billing desktop, mobile invoice, and instant UPI payment overview",
   },
   {
     id: "reports",
@@ -118,6 +125,8 @@ export const OVERVIEW_TABS: OverviewTab[] = [
       { label: "Database", value: "PostgreSQL with CLI Backup/Restore" },
     ],
     previewHighlight: "Role-based dashboards for Owner, Manager & Cashier",
+    image: "/images/a2z/overview/reports-shifts.svg",
+    imageAlt: "A2Z Billing GSTR-1, 2B, 3B reports and shift closing reconciliation preview",
   },
 ];
 
@@ -254,24 +263,105 @@ export const FEATURES: FeatureItem[] = [
   },
 ];
 
+export interface ScreenshotItem {
+  id: string;
+  label: string;
+  badge: string;
+  title: string;
+  desc: string;
+  urlLabel: string;
+  image: string;
+  imageAlt: string;
+  highlights: string[];
+}
+
+export const SCREENSHOT_SHOWCASE: ScreenshotItem[] = [
+  {
+    id: "pos",
+    label: "Counter POS",
+    badge: "Live Counter Checkout",
+    title: "Fast Barcode POS & Split Payment Screen",
+    desc: "Search or scan EAN-13 barcodes, pick item size/colour variants, apply coupon promotions, and split bills across UPI QR, Cash, Card, or Customer Credit with live Customer-Facing Display sync.",
+    urlLabel: "app.a2zbilling.in/pos",
+    image: "/images/a2z/screenshots/pos-counter.svg",
+    imageAlt: "A2Z Billing Counter POS and split payment screen preview",
+    highlights: [
+      "Instant barcode lookup & hotkeys",
+      "Dynamic UPI QR + split tender support",
+      "Customer-Facing Display live sync",
+    ],
+  },
+  {
+    id: "variants",
+    label: "Variant Matrix",
+    badge: "Apparel & Inventory",
+    title: "Stock Ledger & Size-Colour Variant Matrix",
+    desc: "View real-time stock quantities across sizes, colours, materials, and patterns at a glance. Track low-stock alerts and print 40×20mm to 60×40mm thermal barcode labels in one click.",
+    urlLabel: "app.a2zbilling.in/inventory/variants",
+    image: "/images/a2z/screenshots/variant-inventory.jpg",
+    imageAlt: "A2Z Billing stock table and size-colour variant matrix interface",
+    highlights: [
+      "Per-variant SKU, barcode & MRP",
+      "Low-stock alerts & reorder status",
+      "Bulk thermal barcode label printing",
+    ],
+  },
+  {
+    id: "invoice",
+    label: "GST & Thermal Print",
+    badge: "Invoicing & Formats",
+    title: "Multi-Format GST Tax Invoice & 80mm Receipt",
+    desc: "Generate paise-exact GST and Non-GST invoices across A4, A5, Wholesale A4, 58mm, and 80mm thermal layouts in English, Tamil, or Hindi—ready for silent printing or WhatsApp sharing.",
+    urlLabel: "app.a2zbilling.in/invoices/preview",
+    image: "/images/a2z/screenshots/gst-invoice.svg",
+    imageAlt: "A2Z Billing GST A4 tax invoice and 80mm thermal receipt preview",
+    highlights: [
+      "CGST/SGST & IGST with HSN/SAC lookup",
+      "English, Tamil & Hindi bill templates",
+      "A4 PDF reveal & WhatsApp summary",
+    ],
+  },
+  {
+    id: "gstr",
+    label: "GSTR & Shifts",
+    badge: "Reports & Closing",
+    title: "GSTR-1 / 2B / 3B Reports & Shift Reconciliation",
+    desc: "Monitor monthly revenue, item-wise profit margins, and GST liabilities from the owner dashboard while reconciling every cashier shift by cash denomination.",
+    urlLabel: "app.a2zbilling.in/reports/gstr",
+    image: "/images/a2z/screenshots/gstr-dashboard.jpg",
+    imageAlt: "A2Z Billing GSTR reports and shift cash reconciliation dashboard",
+    highlights: [
+      "GSTR-1, GSTR-2B ITC & GSTR-3B exports",
+      "Item & bill-wise profit margin charts",
+      "Denomination-verified shift closing",
+    ],
+  },
+];
+
 export const PLATFORMS = [
   {
     title: "Web Application",
     subtitle: "Any Modern Browser",
     desc: "Access your billing, inventory, and reports from any counter PC or back-office browser connected to your central server.",
     icon: "monitor-smartphone",
+    image: "/images/a2z/platforms/web-app.jpg",
+    imageAlt: "A2Z Billing web application running in a modern browser with cloud sync",
   },
   {
     title: "Windows Desktop",
     subtitle: "Electron Desktop App",
     desc: "Dedicated Windows desktop client with silent thermal receipt printing and direct local PDF reveal for WhatsApp bill sharing.",
     icon: "monitor",
+    image: "/images/a2z/platforms/windows-desktop.svg",
+    imageAlt: "A2Z Billing Windows desktop client with 80mm silent thermal printing",
   },
   {
     title: "Mobile App & Scanner",
     subtitle: "Android App + Camera Bridge",
     desc: "Run the Android Mobile App or pair your phone camera to your POS counter over LAN or tunnel for instant barcode scanning.",
     icon: "smartphone",
+    image: "/images/a2z/platforms/mobile-scanner.svg",
+    imageAlt: "A2Z Billing Android app and wireless barcode camera bridge",
   },
 ];
 
@@ -350,6 +440,7 @@ export const FOOTER_COLUMNS = [
       { label: "Overview", href: "#overview" },
       { label: "Daily Workflow", href: "#workflow" },
       { label: "All Features", href: "#features" },
+      { label: "Product Screens", href: "#screenshots" },
       { label: "Platforms", href: "#platforms" },
       { label: "Industries", href: "#industries" },
       { label: "FAQ", href: "#faq" },

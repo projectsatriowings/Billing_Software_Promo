@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" fill="none">
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#371024" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- App Background -->
+  <rect width="1280" height="800" fill="#FBF5F8"/>
+
+  <!-- Left Sidebar (matches A2Z Billing dark plum sidebar) -->
+  <rect width="236" height="800" fill="#2D0C1D"/>
+  <rect x="24" y="26" width="32" height="32" rx="8" fill="#904C6B"/>
+  <text x="40" y="47" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">A2Z</text>
+  <text x="68" y="48" font-family="Poppins, Segoe UI, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF">A2Z Billing</text>
+
+  <!-- Sidebar Menu -->
+  <text x="56" y="114" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#E9B1C8">Dashboard</text>
+  <rect x="16" y="138" width="204" height="44" rx="10" fill="#904C6B"/>
+  <text x="56" y="165" font-family="Poppins, Segoe UI, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">POS Billing</text>
+  <text x="56" y="216" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#E9B1C8">Invoices</text>
+  <text x="56" y="264" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#E9B1C8">Stock &amp; Variants</text>
+  <text x="56" y="312" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#E9B1C8">Customers (B2B)</text>
+  <text x="56" y="360" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#E9B1C8">GST &amp; Analytics</text>
+  <text x="56" y="408" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="500" fill="#E9B1C8">Shift Closing</text>
+
+  <!-- Top Header -->
+  <text x="272" y="54" font-family="Poppins, Segoe UI, sans-serif" font-size="24" font-weight="800" fill="#371024">Counter POS &amp; Split Payments</text>
+  <rect x="920" y="28" width="166" height="36" rx="10" fill="#FFFFFF" stroke="#E9B1C8" stroke-width="1.5"/>
+  <text x="1003" y="51" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#551F3A">Counter #01 · Active</text>
+  <rect x="1100" y="28" width="144" height="36" rx="10" fill="#E9F7EF" stroke="#8BD3AC" stroke-width="1.5"/>
+  <text x="1172" y="51" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#1F7A4D">● CFD Synced</text>
+
+  <!-- Search & Barcode Bar -->
+  <rect x="272" y="88" width="548" height="46" rx="12" fill="#FFFFFF" stroke="#CC8BA6" stroke-width="1.5"/>
+  <text x="296" y="116" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" fill="#904C6B">Scan EAN-13 barcode or search item / SKU / HSN...</text>
+
+  <!-- Category Pills -->
+  <rect x="272" y="150" width="96" height="32" rx="16" fill="#904C6B"/>
+  <text x="320" y="170" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">All Items</text>
+  <rect x="378" y="150" width="94" height="32" rx="16" fill="#FFFFFF" stroke="#E9B1C8" stroke-width="1.2"/>
+  <text x="425" y="170" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#551F3A">Apparel</text>
+  <rect x="482" y="150" width="110" height="32" rx="16" fill="#FFFFFF" stroke="#E9B1C8" stroke-width="1.2"/>
+  <text x="537" y="170" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#551F3A">Accessories</text>
+  <rect x="602" y="150" width="106" height="32" rx="16" fill="#FFFFFF" stroke="#E9B1C8" stroke-width="1.2"/>
+  <text x="655" y="170" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#551F3A">Wholesale</text>
+
+  <!-- Product Grid Cards (2x3) -->
+  <g filter="url(#cardShadow)">
+    <!-- Card 1 -->
+    <rect x="272" y="200" width="172" height="172" rx="16" fill="#FFFFFF" stroke="#904C6B" stroke-width="2"/>
+    <rect x="288" y="216" width="140" height="68" rx="10" fill="#F9EEF3"/>
+    <text x="358" y="256" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#904C6B">LS-204 · M / Rose</text>
+    <text x="288" y="308" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#371024">Slim Linen Shirt</text>
+    <text x="288" y="328" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" fill="#723351">HSN 6205 · GST 12%</text>
+    <text x="288" y="354" font-family="Poppins, Segoe UI, sans-serif" font-size="15" font-weight="800" fill="#904C6B">₹1,899</text>
+    <rect x="372" y="336" width="56" height="24" rx="8" fill="#E9F7EF"/>
+    <text x="400" y="352" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#1F7A4D">24 left</text>
+
+    <!-- Card 2 -->
+    <rect x="460" y="200" width="172" height="172" rx="16" fill="#FFFFFF" stroke="#E9B1C8" stroke-width="1.5"/>
+    <rect x="476" y="216" width="140" height="68" rx="10" fill="#F9EEF3"/>
+    <text x="546" y="256" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#723351">CK-108 · L / Ivory</text>
+    <text x="476" y="308" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#371024">Cotton Kurta Set</text>
+    <text x="476" y="328" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" fill="#723351">HSN 6204 · GST 5%</text>
+    <text x="476" y="354" font-family="Poppins, Segoe UI, sans-serif" font-size="15" font-weight="800" fill="#904C6B">₹1,499</text>
+    <rect x="560" y="336" width="56" height="24" rx="8" fill="#E9F7EF"/>
+    <text x="588" y="352" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#1F7A4D">18 left</text>
+
+    <!-- Card 3 -->
+    <rect x="648" y="200" width="172" height="172" rx="16" fill="#FFFFFF" stroke="#E9B1C8" stroke-width="1.5"/>
+    <rect x="664" y="216" width="140" height="68" rx="10" fill="#F9EEF3"/>
+    <text x="734" y="256" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#723351">SR-502 · Maroon</text>
+    <text x="664" y="308" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#371024">Festive Silk Saree</text>
+    <text x="664" y="328" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" fill="#723351">HSN 5007 · GST 5%</text>
+    <text x="664" y="354" font-family="Poppins, Segoe UI, sans-serif" font-size="15" font-weight="800" fill="#904C6B">₹3,450</text>
+    <rect x="748" y="336" width="56" height="24" rx="8" fill="#E9F7EF"/>
+    <text x="776" y="352" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#1F7A4D">12 left</text>
+
+    <!-- Card 4 -->
+    <rect x="272" y="390" width="172" height="172" rx="16" fill="#FFFFFF" stroke="#E9B1C8" stroke-width="1.5"/>
+    <rect x="288" y="406" width="140" height="68" rx="10" fill="#F9EEF3"/>
+    <text x="358" y="446" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#723351">DN-301 · 32 / Navy</text>
+    <text x="288" y="498" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#371024">Stretch Denim</text>
+    <text x="288" y="518" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" fill="#723351">HSN 6203 · GST 12%</text>
+    <text x="288" y="544" font-family="Poppins, Segoe UI, sans-serif" font-size="15" font-weight="800" fill="#904C6B">₹2,199</text>
+
+    <!-- Card 5 -->
+    <rect x="460" y="390" width="172" height="172" rx="16" fill="#FFFFFF" stroke="#E9B1C8" stroke-width="1.5"/>
+    <rect x="476" y="406" width="140" height="68" rx="10" fill="#F9EEF3"/>
+    <text x="546" y="446" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#723351">PT-112 · XL / Sand</text>
+    <text x="476" y="498" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#371024">Chino Trouser</text>
+    <text x="476" y="518" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" fill="#723351">HSN 6203 · GST 12%</text>
+    <text x="476" y="544" font-family="Poppins, Segoe UI, sans-serif" font-size="15" font-weight="800" fill="#904C6B">₹1,650</text>
+
+    <!-- Card 6 -->
+    <rect x="648" y="390" width="172" height="172" rx="16" fill="#FFFFFF" stroke="#E9B1C8" stroke-width="1.5"/>
+    <rect x="664" y="406" width="140" height="68" rx="10" fill="#F9EEF3"/>
+    <text x="734" y="446" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#723351">BL-044 · Free Size</text>
+    <text x="664" y="498" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#371024">Leather Belt</text>
+    <text x="664" y="518" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" fill="#723351">HSN 4203 · GST 18%</text>
+    <text x="664" y="544" font-family="Poppins, Segoe UI, sans-serif" font-size="15" font-weight="800" fill="#904C6B">₹799</text>
+  </g>
+
+  <!-- Quick Hotkeys Bar -->
+  <rect x="272" y="586" width="548" height="178" rx="16" fill="#FFFFFF" stroke="#E9B1C8" stroke-width="1.5"/>
+  <text x="296" y="618" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#723351">QUICK COUNTER ACTIONS &amp; PROMOTIONS</text>
+  <rect x="296" y="636" width="156" height="44" rx="10" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1"/>
+  <text x="374" y="663" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#371024">Apply Coupon [F4]</text>
+  <rect x="468" y="636" width="156" height="44" rx="10" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1"/>
+  <text x="546" y="663" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#371024">Hold / Late Sale</text>
+  <rect x="640" y="636" width="156" height="44" rx="10" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1"/>
+  <text x="718" y="663" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#371024">Tailoring Job Link</text>
+  <rect x="296" y="698" width="500" height="44" rx="10" fill="#FDF8FA" stroke="#CC8BA6" stroke-width="1.2"/>
+  <text x="316" y="725" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#723351">Customer: Ananya Textiles (B2B) · Credit Limit ₹1,50,000 · Wallet ₹2,400</text>
+
+  <!-- Right Checkout & Split Payment Panel -->
+  <g filter="url(#cardShadow)">
+    <rect x="844" y="88" width="400" height="676" rx="20" fill="#FFFFFF" stroke="#CC8BA6" stroke-width="1.8"/>
+    <text x="872" y="128" font-family="Poppins, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#371024">Current Bill #A2Z-418</text>
+    <rect x="1136" y="106" width="82" height="28" rx="14" fill="#F9EEF3"/>
+    <text x="1177" y="124" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#904C6B">GST Mode</text>
+    <line x1="872" y1="148" x2="1216" y2="148" stroke="#E9B1C8" stroke-width="1.2"/>
+
+    <!-- Cart Items -->
+    <text x="872" y="180" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#371024">Slim Linen Shirt (M · Rose)</text>
+    <text x="872" y="198" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" fill="#723351">Qty: 1 × ₹1,899</text>
+    <text x="1216" y="186" text-anchor="end" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#371024">₹1,899.00</text>
+    <line x1="872" y1="214" x2="1216" y2="214" stroke="#F4DFE8" stroke-width="1.2"/>
+
+    <text x="872" y="244" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#371024">Cotton Kurta Set (L · Ivory)</text>
+    <text x="872" y="262" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" fill="#723351">Qty: 2 × ₹1,499</text>
+    <text x="1216" y="250" text-anchor="end" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#371024">₹2,998.00</text>
+    <line x1="872" y1="278" x2="1216" y2="278" stroke="#F4DFE8" stroke-width="1.2"/>
+
+    <!-- Totals -->
+    <rect x="872" y="302" width="344" height="142" rx="14" fill="#FDF8FA" stroke="#E9B1C8" stroke-width="1.2"/>
+    <text x="892" y="330" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" fill="#723351">Taxable Subtotal</text>
+    <text x="1196" y="330" text-anchor="end" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#371024">₹4,519.12</text>
+    <text x="892" y="358" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" fill="#723351">CGST + SGST (Split)</text>
+    <text x="1196" y="358" text-anchor="end" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#371024">₹377.88</text>
+    <text x="892" y="386" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" fill="#1F7A4D">Discount (FESTIVE5)</text>
+    <text x="1196" y="386" text-anchor="end" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="700" fill="#1F7A4D">-₹200.00</text>
+    <line x1="892" y1="402" x2="1196" y2="402" stroke="#E9B1C8" stroke-width="1.2"/>
+    <text x="892" y="428" font-family="Poppins, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#371024">Payable Total</text>
+    <text x="1196" y="428" text-anchor="end" font-family="Poppins, Segoe UI, sans-serif" font-size="18" font-weight="800" fill="#904C6B">₹4,697.00</text>
+
+    <!-- Split Payments -->
+    <text x="872" y="476" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#723351">SPLIT PAYMENT MODES</text>
+    <rect x="872" y="492" width="108" height="48" rx="10" fill="#904C6B"/>
+    <text x="926" y="514" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">UPI QR</text>
+    <text x="926" y="530" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11" fill="#F9EEF3">₹3,000</text>
+
+    <rect x="990" y="492" width="108" height="48" rx="10" fill="#F9EEF3" stroke="#904C6B" stroke-width="1.5"/>
+    <text x="1044" y="514" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#371024">Cash</text>
+    <text x="1044" y="530" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#723351">₹1,697</text>
+
+    <rect x="1108" y="492" width="108" height="48" rx="10" fill="#FFFFFF" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="1162" y="520" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" font-weight="600" fill="#551F3A">+ Card / Credit</text>
+
+    <!-- UPI QR Preview Box -->
+    <rect x="872" y="556" width="344" height="72" rx="12" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1.2"/>
+    <rect x="888" y="568" width="48" height="48" rx="8" fill="#FFFFFF" stroke="#CC8BA6" stroke-width="1.2"/>
+    <rect x="896" y="576" width="12" height="12" rx="2" fill="#371024"/>
+    <rect x="916" y="576" width="12" height="12" rx="2" fill="#371024"/>
+    <rect x="896" y="596" width="12" height="12" rx="2" fill="#371024"/>
+    <rect x="916" y="596" width="10" height="10" rx="2" fill="#904C6B"/>
+    <text x="952" y="588" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#371024">Dynamic UPI QR Ready</text>
+    <text x="952" y="608" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" fill="#723351">Synced to Customer-Facing Display</text>
+
+    <!-- Primary CTA -->
+    <rect x="872" y="646" width="344" height="50" rx="12" fill="#371024"/>
+    <text x="1044" y="677" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="14.5" font-weight="700" fill="#FFFFFF">Save &amp; Print 80mm Bill [Ctrl+P]</text>
+    <rect x="872" y="708" width="344" height="36" rx="10" fill="#F9EEF3" stroke="#CC8BA6" stroke-width="1.2"/>
+    <text x="1044" y="731" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#723351">Share Summary on WhatsApp</text>
+  </g>
+</svg>

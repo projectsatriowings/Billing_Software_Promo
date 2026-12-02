@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronUp, Database, Mail, MapPin, Phone } from "lucide-react";
+import { ChevronDown, Database, Mail, MapPin, Phone } from "lucide-react";
 import { BUSINESS_TYPES, FAQS, FOOTER_COLUMNS, PLATFORMS } from "./data";
 import { ThemedIcon } from "./ThemedIcon";
 
@@ -35,15 +35,26 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
             {PLATFORMS.map((p) => (
               <div
                 key={p.title}
-                className="bg-white border border-[#E9B1C8] rounded-2xl p-6 sm:p-7 shadow-[0_4px_18px_rgba(55,16,36,0.04)] hover:border-[#904C6B] transition-colors flex flex-col justify-between space-y-4"
+                className="group bg-white border border-[#E9B1C8] rounded-2xl overflow-hidden shadow-[0_4px_18px_rgba(55,16,36,0.04)] hover:-translate-y-1.5 hover:border-[#904C6B] hover:shadow-[0_14px_30px_-8px_rgba(144,76,107,0.2)] transition-all duration-300 ease-out flex flex-col"
               >
-                <div className="space-y-3">
-                  <div className="w-12 h-12 rounded-xl bg-[#904C6B] text-white flex items-center justify-center">
-                    <ThemedIcon name={p.icon} className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-[18px] font-bold text-[#371024]">{p.title}</h3>
-                    <p className="text-[12.5px] font-semibold text-[#904C6B]">{p.subtitle}</p>
+                <div className="relative bg-[#F9EEF3] border-b border-[#E9B1C8]/70 overflow-hidden">
+                  <img
+                    src={p.image}
+                    alt={p.imageAlt}
+                    className="w-full aspect-[16/10] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-6 sm:p-7 space-y-3 flex-1 flex flex-col">
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-[#904C6B] text-white flex items-center justify-center shrink-0 transition-all duration-300 ease-out group-hover:scale-110 group-hover:bg-[#723351] group-hover:shadow-[0_6px_14px_rgba(114,51,81,0.28)]">
+                      <ThemedIcon name={p.icon} className="w-5.5 h-5.5" />
+                    </div>
+                    <div>
+                      <h3 className="text-[18px] font-bold text-[#371024] transition-colors duration-300 group-hover:text-[#723351]">
+                        {p.title}
+                      </h3>
+                      <p className="text-[12.5px] font-semibold text-[#904C6B]">{p.subtitle}</p>
+                    </div>
                   </div>
                   <p className="text-[14px] text-[#551F3A]/80 leading-relaxed">{p.desc}</p>
                 </div>
@@ -96,12 +107,14 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
             {BUSINESS_TYPES.map((biz) => (
               <div
                 key={biz.title}
-                className="bg-white border border-[#E9B1C8] rounded-2xl p-6 shadow-[0_2px_10px_rgba(55,16,36,0.03)] hover:border-[#904C6B] transition-colors"
+                className="group bg-white border border-[#E9B1C8] rounded-2xl p-6 shadow-[0_2px_10px_rgba(55,16,36,0.03)] hover:-translate-y-1.5 hover:border-[#904C6B] hover:bg-[#FDF8FA] hover:shadow-[0_14px_30px_-8px_rgba(144,76,107,0.2)] transition-all duration-300 ease-out"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-3.5">
+                <div className="w-11 h-11 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-3.5 transition-all duration-300 ease-out group-hover:scale-110 group-hover:bg-[#904C6B] group-hover:text-white group-hover:shadow-[0_6px_14px_rgba(144,76,107,0.28)]">
                   <ThemedIcon name={biz.icon} className="w-5.5 h-5.5" />
                 </div>
-                <h3 className="text-[17px] font-bold text-[#371024] mb-2">{biz.title}</h3>
+                <h3 className="text-[17px] font-bold text-[#371024] mb-2 transition-colors duration-300 group-hover:text-[#723351]">
+                  {biz.title}
+                </h3>
                 <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{biz.desc}</p>
               </div>
             ))}
@@ -119,6 +132,9 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
     <section id="faq" className="w-full bg-[#E9B1C8]/15 py-14 md:py-20">
       <div className="max-w-[920px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="text-center mb-10 space-y-3">
+          <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-white border border-[#E9B1C8] px-3.5 py-1 rounded-full">
+            Got Questions?
+          </span>
           <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024]">
             Frequently Asked Questions
           </h2>
@@ -128,32 +144,66 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
           </p>
         </div>
 
-        <div className="space-y-3">
+        <div className="space-y-3.5">
           {FAQS.map((faq, idx) => {
             const isOpen = openIndex === idx;
+            const num = String(idx + 1).padStart(2, "0");
             return (
               <div
                 key={faq.q}
-                className="bg-white border border-[#E9B1C8] rounded-xl overflow-hidden shadow-xs"
+                className={`group bg-white border rounded-2xl overflow-hidden transition-all duration-300 ease-out ${
+                  isOpen
+                    ? "border-[#904C6B] shadow-[0_12px_28px_-8px_rgba(144,76,107,0.18)]"
+                    : "border-[#E9B1C8] shadow-[0_2px_10px_rgba(55,16,36,0.03)] hover:-translate-y-0.5 hover:border-[#904C6B] hover:shadow-[0_10px_24px_-8px_rgba(144,76,107,0.16)]"
+                }`}
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer hover:bg-[#E9B1C8]/15"
+                  className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer transition-colors duration-200 hover:bg-[#FDF8FA]"
                 >
-                  <h3 className="text-[15.5px] font-semibold text-[#371024]">{faq.q}</h3>
-                  {isOpen ? (
-                    <ChevronUp className="w-5 h-5 text-[#904C6B] shrink-0" />
-                  ) : (
-                    <ChevronDown className="w-5 h-5 text-[#AE6987] shrink-0" />
-                  )}
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-4 text-[14px] text-[#551F3A]/85 leading-relaxed border-t border-[#E9B1C8]/40 pt-3">
-                    {faq.a}
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span
+                      className={`text-[12px] font-bold px-2.5 py-1 rounded-lg shrink-0 transition-all duration-300 ease-out ${
+                        isOpen
+                          ? "bg-[#904C6B] text-white"
+                          : "bg-[#E9B1C8]/35 text-[#723351] group-hover:bg-[#904C6B] group-hover:text-white"
+                      }`}
+                    >
+                      {num}
+                    </span>
+                    <h3
+                      className={`text-[15.5px] font-semibold transition-colors duration-200 ${
+                        isOpen
+                          ? "text-[#723351]"
+                          : "text-[#371024] group-hover:text-[#723351]"
+                      }`}
+                    >
+                      {faq.q}
+                    </h3>
                   </div>
-                )}
+                  <span
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ease-out ${
+                      isOpen
+                        ? "bg-[#904C6B] text-white rotate-180"
+                        : "bg-[#E9B1C8]/25 text-[#904C6B] group-hover:bg-[#E9B1C8]/45"
+                    }`}
+                  >
+                    <ChevronDown className="w-4.5 h-4.5" />
+                  </span>
+                </button>
+                <div
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <div className="px-5 pb-4 pt-3 ml-0 sm:ml-[50px] text-[14px] text-[#551F3A]/85 leading-relaxed border-t border-[#E9B1C8]/40">
+                      {faq.a}
+                    </div>
+                  </div>
+                </div>
               </div>
             );
           })}
@@ -173,7 +223,7 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
           <button
             type="button"
             onClick={onOpenDownload}
-            className="px-6 py-3 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white text-[14.5px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
+            className="px-6 py-3 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white text-[14.5px] font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(144,76,107,0.35)] active:translate-y-0 whitespace-nowrap cursor-pointer"
           >
             Request App &amp; Demo
           </button>

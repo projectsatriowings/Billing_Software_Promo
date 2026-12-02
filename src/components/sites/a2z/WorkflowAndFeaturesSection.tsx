@@ -39,21 +39,20 @@ export function WorkflowAndFeaturesSection() {
             {WORKFLOW_STEPS.map((step) => (
               <div
                 key={step.num}
-                className="bg-white border border-[#E9B1C8] rounded-2xl p-6 flex flex-col justify-between shadow-[0_2px_12px_rgba(55,16,36,0.04)] hover:border-[#904C6B] hover:shadow-[0_6px_22px_rgba(144,76,107,0.12)] transition-all"
+                className="group bg-white border border-[#E9B1C8] rounded-2xl p-6 flex flex-col justify-between shadow-[0_2px_12px_rgba(55,16,36,0.04)] hover:-translate-y-1.5 hover:border-[#904C6B] hover:shadow-[0_14px_30px_-8px_rgba(144,76,107,0.2)] transition-all duration-300 ease-out"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-[12px] font-bold text-[#723351] bg-[#E9B1C8]/35 px-2.5 py-1 rounded-md">
+                    <span className="text-[12px] font-bold text-[#723351] bg-[#E9B1C8]/35 px-2.5 py-1 rounded-md transition-all duration-300 ease-out group-hover:bg-[#904C6B] group-hover:text-white group-hover:scale-105">
                       {step.num}
                     </span>
                     <span className="text-[11px] font-semibold text-[#904C6B] tracking-wide uppercase">
                       {step.phase}
                     </span>
                   </div>
-                  <div className="w-11 h-11 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-4">
-                    <ThemedIcon name={step.icon} className="w-5.5 h-5.5" />
-                  </div>
-                  <h3 className="text-[17px] font-bold text-[#371024] mb-2">{step.title}</h3>
+                  <h3 className="text-[17px] font-bold text-[#371024] mb-2 transition-colors duration-300 group-hover:text-[#723351]">
+                    {step.title}
+                  </h3>
                   <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{step.desc}</p>
                 </div>
               </div>
@@ -83,10 +82,10 @@ export function WorkflowAndFeaturesSection() {
                   key={f.id}
                   type="button"
                   onClick={() => setCategory(f.id)}
-                  className={`px-4 py-2 rounded-full text-[13.5px] font-semibold transition-all cursor-pointer ${
+                  className={`px-4 py-2 rounded-full text-[13.5px] font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${
                     active
                       ? "bg-[#904C6B] text-white shadow-[0_4px_14px_rgba(114,51,81,0.22)]"
-                      : "bg-[#F9EEF3]/70 text-[#551F3A] border border-[#E9B1C8] hover:border-[#904C6B]"
+                      : "bg-[#F9EEF3]/70 text-[#551F3A] border border-[#E9B1C8] hover:border-[#904C6B] hover:bg-[#F9EEF3]"
                   }`}
                 >
                   {f.label}
@@ -100,12 +99,14 @@ export function WorkflowAndFeaturesSection() {
             {visibleFeatures.map((feat) => (
               <div
                 key={feat.title}
-                className="bg-white border border-[#E9B1C8] rounded-2xl p-6 shadow-[0_2px_10px_rgba(55,16,36,0.03)] hover:border-[#904C6B] hover:shadow-[0_6px_18px_rgba(144,76,107,0.1)] transition-all"
+                className="group bg-white border border-[#E9B1C8] rounded-2xl p-6 shadow-[0_2px_10px_rgba(55,16,36,0.03)] hover:-translate-y-1.5 hover:border-[#904C6B] hover:bg-[#FDF8FA] hover:shadow-[0_14px_30px_-8px_rgba(144,76,107,0.2)] transition-all duration-300 ease-out"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-4">
+                <div className="w-11 h-11 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-4 transition-all duration-300 ease-out group-hover:scale-110 group-hover:bg-[#904C6B] group-hover:text-white group-hover:shadow-[0_6px_14px_rgba(144,76,107,0.28)]">
                   <ThemedIcon name={feat.icon} className="w-5.5 h-5.5" />
                 </div>
-                <h3 className="text-[16.5px] font-bold text-[#371024] mb-2">{feat.title}</h3>
+                <h3 className="text-[16.5px] font-bold text-[#371024] mb-2 transition-colors duration-300 group-hover:text-[#723351]">
+                  {feat.title}
+                </h3>
                 <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{feat.desc}</p>
               </div>
             ))}

@@ -26,12 +26,12 @@ export function ProductOverviewSection() {
           </p>
         </div>
 
-        {/* 4 Key Highlights */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+        {/* Key Highlights */}
+        <div className="grid grid-cols-2 max-w-[600px] mx-auto gap-4 mb-12">
           {KEY_HIGHLIGHTS.map((stat) => (
             <div
               key={stat.label}
-              className="bg-[#F9EEF3]/60 border border-[#E9B1C8] rounded-2xl p-5 text-center hover:border-[#904C6B] transition-colors"
+              className="bg-[#F9EEF3]/60 border border-[#E9B1C8] rounded-2xl p-5 text-center hover:-translate-y-1 hover:border-[#904C6B] hover:bg-[#F9EEF3] hover:shadow-[0_10px_24px_-6px_rgba(144,76,107,0.18)] transition-all duration-300 ease-out"
             >
               <div className="text-[22px] sm:text-[26px] font-extrabold text-[#904C6B] leading-tight">
                 {stat.value}
@@ -52,10 +52,10 @@ export function ProductOverviewSection() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                className={`px-4 sm:px-5 py-2.5 rounded-full text-[13.5px] sm:text-[14px] font-semibold transition-all cursor-pointer ${
+                className={`px-4 sm:px-5 py-2.5 rounded-full text-[13.5px] sm:text-[14px] font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${
                   active
                     ? "bg-[#904C6B] text-white shadow-[0_4px_14px_rgba(114,51,81,0.28)]"
-                    : "bg-white text-[#551F3A] border border-[#CC8BA6] hover:border-[#904C6B]"
+                    : "bg-white text-[#551F3A] border border-[#CC8BA6] hover:border-[#904C6B] hover:bg-[#F9EEF3]/60"
                 }`}
               >
                 {tab.tabLabel}
@@ -65,7 +65,10 @@ export function ProductOverviewSection() {
         </div>
 
         {/* Active Tab Card */}
-        <div className="bg-[#F9EEF3]/40 border border-[#E9B1C8] rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div
+          key={current.id}
+          className="bg-[#F9EEF3]/40 border border-[#E9B1C8] rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-in fade-in duration-300"
+        >
           <div className="lg:col-span-6 space-y-4">
             <span className="inline-block text-[11.5px] font-bold uppercase tracking-wider text-[#723351] bg-[#E9B1C8]/40 px-3 py-1 rounded-full">
               {current.badge}
@@ -82,27 +85,45 @@ export function ProductOverviewSection() {
                 </li>
               ))}
             </ul>
+
+            {/* Compact Spec Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+              {current.previewRows.map((row) => (
+                <div
+                  key={row.label}
+                  className="bg-white/90 border border-[#E9B1C8]/80 rounded-xl px-3.5 py-2.5"
+                >
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-[#904C6B]">
+                    {row.label}
+                  </div>
+                  <div className="text-[13px] font-bold text-[#371024] mt-0.5">{row.value}</div>
+                </div>
+              ))}
+            </div>
           </div>
 
-          {/* Clean Structured Product Spec Card */}
+          {/* Framed Product Visual Card */}
           <div className="lg:col-span-6">
-            <div className="bg-white border border-[#CC8BA6]/70 rounded-2xl p-5 sm:p-6 shadow-[0_8px_28px_rgba(55,16,36,0.07)] space-y-4">
-              <div className="flex items-center justify-between border-b border-[#E9B1C8]/60 pb-3.5">
-                <span className="text-[15px] font-bold text-[#371024]">{current.previewTitle}</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-[#904C6B]" />
+            <div className="group bg-white border border-[#CC8BA6]/70 rounded-2xl overflow-hidden shadow-[0_14px_34px_-10px_rgba(55,16,36,0.12)] hover:border-[#904C6B] hover:shadow-[0_18px_40px_-10px_rgba(144,76,107,0.22)] transition-all duration-300 ease-out">
+              <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-[#E9B1C8]/60 bg-[#FDF8FA]">
+                <div className="flex items-center gap-2">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#904C6B]" />
+                  <span className="text-[13.5px] font-bold text-[#371024]">
+                    {current.previewTitle}
+                  </span>
+                </div>
+                <span className="text-[11px] font-semibold text-[#723351] bg-[#E9B1C8]/35 px-2.5 py-0.5 rounded-full">
+                  Live Module
+                </span>
               </div>
-              <div className="divide-y divide-[#E9B1C8]/40">
-                {current.previewRows.map((row) => (
-                  <div
-                    key={row.label}
-                    className="py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1"
-                  >
-                    <span className="text-[13px] font-medium text-[#723351]">{row.label}</span>
-                    <span className="text-[13.5px] font-bold text-[#371024]">{row.value}</span>
-                  </div>
-                ))}
+              <div className="relative overflow-hidden bg-[#FDF8FA]">
+                <img
+                  src={current.image}
+                  alt={current.imageAlt}
+                  className="w-full aspect-[16/11] object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                />
               </div>
-              <div className="bg-[#F9EEF3] border border-[#E9B1C8] rounded-xl px-4 py-2.5 text-[12.5px] font-semibold text-[#723351]">
+              <div className="px-4 sm:px-5 py-3 bg-[#F9EEF3]/70 border-t border-[#E9B1C8]/60 text-[12.5px] font-semibold text-[#723351]">
                 {current.previewHighlight}
               </div>
             </div>

@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 540" width="800" height="540" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="540" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDF7FA"/>
+      <stop offset="100%" stop-color="#F6E6EE"/>
+    </linearGradient>
+    <linearGradient id="plum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#904C6B"/>
+      <stop offset="100%" stop-color="#6A2D4A"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#371024" flood-opacity="0.10"/>
+    </filter>
+    <filter id="softShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#904C6B" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="540" rx="28" fill="url(#bg)"/>
+  <circle cx="140" cy="110" r="120" fill="#E9B1C8" fill-opacity="0.22"/>
+  <circle cx="680" cy="420" r="120" fill="#CC8BA6" fill-opacity="0.16"/>
+
+  <!-- Variant Matrix Card -->
+  <g filter="url(#shadow)">
+    <rect x="74" y="68" width="460" height="398" rx="22" fill="#FFFFFF" stroke="#E9B1C8" stroke-width="2"/>
+    <text x="104" y="108" font-family="Poppins, Segoe UI, sans-serif" font-size="16" font-weight="800" fill="#371024">Variant Stock Matrix</text>
+    <rect x="378" y="86" width="130" height="28" rx="14" fill="#F9EEF3" stroke="#CC8BA6" stroke-width="1"/>
+    <text x="443" y="104" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#723351">Size × Colour</text>
+
+    <!-- Sizes Header -->
+    <text x="236" y="146" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#723351">S</text>
+    <text x="314" y="146" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#723351">M</text>
+    <text x="392" y="146" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#723351">L</text>
+    <text x="470" y="146" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#723351">XL</text>
+
+    <!-- Row 1: Dusty Rose -->
+    <circle cx="114" cy="186" r="12" fill="#904C6B"/>
+    <text x="134" y="190" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#371024">Rose</text>
+    <rect x="206" y="166" width="60" height="40" rx="10" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="236" y="191" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#371024">18</text>
+    <rect x="284" y="166" width="60" height="40" rx="10" fill="url(#plum)"/>
+    <text x="314" y="191" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">24</text>
+    <rect x="362" y="166" width="60" height="40" rx="10" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="392" y="191" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#371024">15</text>
+    <rect x="440" y="166" width="60" height="40" rx="10" fill="#FEF2E6" stroke="#F5C08A" stroke-width="1.5"/>
+    <text x="470" y="191" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#B25900">3 Low</text>
+
+    <!-- Row 2: Wine -->
+    <circle cx="114" cy="248" r="12" fill="#371024"/>
+    <text x="134" y="252" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#371024">Wine</text>
+    <rect x="206" y="228" width="60" height="40" rx="10" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="236" y="253" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#371024">12</text>
+    <rect x="284" y="228" width="60" height="40" rx="10" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="314" y="253" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#371024">20</text>
+    <rect x="362" y="228" width="60" height="40" rx="10" fill="url(#plum)"/>
+    <text x="392" y="253" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">28</text>
+    <rect x="440" y="228" width="60" height="40" rx="10" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="470" y="253" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#371024">14</text>
+
+    <!-- Row 3: Blush -->
+    <circle cx="114" cy="310" r="12" fill="#E9B1C8" stroke="#CC8BA6" stroke-width="1.5"/>
+    <text x="134" y="314" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#371024">Blush</text>
+    <rect x="206" y="290" width="60" height="40" rx="10" fill="#FEF2E6" stroke="#F5C08A" stroke-width="1.5"/>
+    <text x="236" y="315" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#B25900">2 Low</text>
+    <rect x="284" y="290" width="60" height="40" rx="10" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="314" y="315" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#371024">16</text>
+    <rect x="362" y="290" width="60" height="40" rx="10" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="392" y="315" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#371024">19</text>
+    <rect x="440" y="290" width="60" height="40" rx="10" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="470" y="315" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#371024">11</text>
+
+    <!-- Bottom Ledger Strip -->
+    <rect x="104" y="356" width="398" height="82" rx="14" fill="#FDF8FA" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="124" y="382" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#723351">LIVE STOCK MOVEMENTS</text>
+    <rect x="124" y="396" width="84" height="26" rx="8" fill="#E9B1C8" fill-opacity="0.35"/>
+    <text x="166" y="413" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#371024">Purchase</text>
+    <rect x="218" y="396" width="84" height="26" rx="8" fill="#E9B1C8" fill-opacity="0.35"/>
+    <text x="260" y="413" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#371024">Transfer</text>
+    <rect x="312" y="396" width="84" height="26" rx="8" fill="#E9B1C8" fill-opacity="0.35"/>
+    <text x="354" y="413" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#371024">OCR Inward</text>
+    <rect x="406" y="396" width="80" height="26" rx="8" fill="#904C6B"/>
+    <text x="446" y="413" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">Sync Live</text>
+  </g>
+
+  <!-- Floating Barcode Tag Card -->
+  <g filter="url(#softShadow)">
+    <rect x="556" y="130" width="176" height="236" rx="18" fill="#FFFFFF" stroke="#CC8BA6" stroke-width="2"/>
+    <circle cx="644" cy="154" r="7" fill="#F6E6EE" stroke="#CC8BA6" stroke-width="1.5"/>
+    <text x="644" y="186" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="800" fill="#371024">EAN-13 LABEL</text>
+    <text x="644" y="204" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#904C6B">40×20mm · 60×40mm</text>
+
+    <!-- Barcode Bars -->
+    <g fill="#371024">
+      <rect x="582" y="224" width="4" height="58"/>
+      <rect x="590" y="224" width="2" height="58"/>
+      <rect x="596" y="224" width="6" height="58"/>
+      <rect x="606" y="224" width="3" height="58"/>
+      <rect x="614" y="224" width="5" height="58"/>
+      <rect x="623" y="224" width="2" height="58"/>
+      <rect x="630" y="224" width="6" height="58"/>
+      <rect x="640" y="224" width="3" height="58"/>
+      <rect x="647" y="224" width="5" height="58"/>
+      <rect x="656" y="224" width="2" height="58"/>
+      <rect x="663" y="224" width="6" height="58"/>
+      <rect x="673" y="224" width="3" height="58"/>
+      <rect x="681" y="224" width="4" height="58"/>
+      <rect x="689" y="224" width="2" height="58"/>
+      <rect x="696" y="224" width="5" height="58"/>
+    </g>
+    <text x="644" y="302" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#551F3A">8904120048219</text>
+    <rect x="580" y="318" width="128" height="30" rx="9" fill="url(#plum)"/>
+    <text x="644" y="337" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">MRP ₹1,899</text>
+  </g>
+</svg>

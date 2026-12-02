@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F9EEF3"/>
+      <stop offset="100%" stop-color="#F2DCE7"/>
+    </linearGradient>
+    <linearGradient id="plum" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#904C6B"/>
+      <stop offset="100%" stop-color="#551F3A"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#371024" flood-opacity="0.14"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <circle cx="200" cy="140" r="130" fill="#E9B1C8" fill-opacity="0.32"/>
+
+  <!-- Wireless Bridge Arcs -->
+  <path d="M 380 210 Q 430 175 480 210" stroke="#904C6B" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"/>
+  <path d="M 398 232 Q 430 208 462 232" stroke="#CC8BA6" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Android Smartphone -->
+  <g filter="url(#shadow)">
+    <rect x="166" y="64" width="204" height="372" rx="30" fill="#371024"/>
+    <rect x="178" y="78" width="180" height="344" rx="22" fill="#FFFFFF"/>
+    <rect x="234" y="88" width="68" height="10" rx="5" fill="#371024"/>
+
+    <!-- Mobile App Top Bar -->
+    <rect x="178" y="106" width="180" height="44" fill="#904C6B"/>
+    <text x="268" y="133" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">A2Z Scanner</text>
+
+    <!-- Camera Viewfinder -->
+    <rect x="196" y="168" width="144" height="126" rx="14" fill="#2D0C1D"/>
+    <path d="M 212 192 V 180 H 226 M 324 192 V 180 H 310 M 212 270 V 282 H 226 M 324 270 V 282 H 310" stroke="#E9B1C8" stroke-width="3" stroke-linecap="round"/>
+    <line x1="212" y1="231" x2="324" y2="231" stroke="#E9B1C8" stroke-width="2.5"/>
+    <g fill="#FFFFFF">
+      <rect x="228" y="206" width="4" height="44"/>
+      <rect x="236" y="206" width="2" height="44"/>
+      <rect x="242" y="206" width="6" height="44"/>
+      <rect x="252" y="206" width="3" height="44"/>
+      <rect x="260" y="206" width="5" height="44"/>
+      <rect x="270" y="206" width="2" height="44"/>
+      <rect x="276" y="206" width="6" height="44"/>
+      <rect x="286" y="206" width="3" height="44"/>
+      <rect x="294" y="206" width="5" height="44"/>
+      <rect x="304" y="206" width="4" height="44"/>
+    </g>
+
+    <!-- Scanned Product Card -->
+    <rect x="196" y="310" width="144" height="92" rx="12" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="210" y="334" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#371024">Linen Shirt · M</text>
+    <text x="210" y="352" font-family="Poppins, Segoe UI, sans-serif" font-size="10.5" font-weight="600" fill="#904C6B">Synced to POS ✓</text>
+    <rect x="210" y="366" width="116" height="24" rx="7" fill="url(#plum)"/>
+    <text x="268" y="382" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF">Added · ₹1,899</text>
+  </g>
+
+  <!-- Product Hangtag & POS Target -->
+  <g filter="url(#shadow)">
+    <rect x="478" y="128" width="184" height="244" rx="20" fill="#FFFFFF" stroke="#CC8BA6" stroke-width="2"/>
+    <rect x="498" y="152" width="144" height="46" rx="12" fill="#F9EEF3"/>
+    <text x="570" y="173" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" font-weight="800" fill="#371024">LAN / Tunnel</text>
+    <text x="570" y="189" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="10" font-weight="600" fill="#904C6B">Instant Camera Bridge</text>
+
+    <rect x="506" y="218" width="128" height="62" rx="10" fill="#FDF8FA" stroke="#E9B1C8" stroke-width="1.5"/>
+    <g fill="#371024">
+      <rect x="524" y="232" width="4" height="32"/>
+      <rect x="532" y="232" width="2" height="32"/>
+      <rect x="538" y="232" width="6" height="32"/>
+      <rect x="548" y="232" width="3" height="32"/>
+      <rect x="556" y="232" width="5" height="32"/>
+      <rect x="566" y="232" width="2" height="32"/>
+      <rect x="572" y="232" width="6" height="32"/>
+      <rect x="582" y="232" width="3" height="32"/>
+      <rect x="590" y="232" width="5" height="32"/>
+      <rect x="600" y="232" width="4" height="32"/>
+      <rect x="608" y="232" width="3" height="32"/>
+    </g>
+
+    <rect x="506" y="302" width="128" height="42" rx="12" fill="#371024"/>
+    <text x="570" y="328" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Live Stock Sync</text>
+  </g>
+</svg>

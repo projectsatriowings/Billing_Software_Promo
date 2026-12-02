@@ -6,6 +6,7 @@ import { DownloadModal } from "./DownloadModal";
 import { HeroSection } from "./HeroSection";
 import { ProductOverviewSection } from "./ProductOverviewSection";
 import { WorkflowAndFeaturesSection } from "./WorkflowAndFeaturesSection";
+import { AppShowcaseSection } from "./AppShowcaseSection";
 import {
   PlatformsAndIndustriesSection,
   FaqSection,
@@ -28,6 +29,7 @@ export function A2ZPage() {
         <HeroSection onOpenDownload={openDownload} />
         <ProductOverviewSection />
         <WorkflowAndFeaturesSection />
+        <AppShowcaseSection />
         <PlatformsAndIndustriesSection onOpenDownload={() => openDownload()} />
         <FaqSection onOpenDownload={() => openDownload()} />
       </main>
