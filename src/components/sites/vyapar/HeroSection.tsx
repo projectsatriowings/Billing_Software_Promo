@@ -27,22 +27,22 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
     <>
       <section
         id="top"
-        className="w-full bg-gradient-to-b from-[#fff8f8] via-white to-white pt-8 pb-10 md:pt-12 md:pb-14"
+        className="w-full bg-gradient-to-b from-[#E9B1C8]/30 via-[#E9B1C8]/10 to-white pt-8 pb-10 md:pt-12 md:pb-14"
       >
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Copy & CTA */}
             <div className="lg:col-span-6 space-y-5 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#fff5f5] border border-[#ffd6dc] text-[#ed1a3b] text-[13px] font-semibold">
-                <span className="w-2 h-2 rounded-full bg-[#ed1a3b]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E9B1C8]/35 border border-[#CC8BA6] text-[#723351] text-[13px] font-semibold">
+                <span className="w-2 h-2 rounded-full bg-[#904C6B]" />
                 <span>Retail, Supermarket, Textile &amp; Wholesale POS</span>
               </div>
 
-              <h1 className="text-[30px] sm:text-[38px] lg:text-[44px] font-extrabold text-[#111111] leading-[1.18] tracking-[-0.02em]">
+              <h1 className="text-[30px] sm:text-[38px] lg:text-[44px] font-extrabold text-[#371024] leading-[1.18] tracking-[-0.02em]">
                 GST Billing, Inventory &amp; POS Software for Growing Businesses
               </h1>
 
-              <p className="text-[15.5px] sm:text-[16.5px] text-[#555555] leading-[1.65] max-w-[540px] mx-auto lg:mx-0">
+              <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-[1.65] max-w-[540px] mx-auto lg:mx-0">
                 Manage GST and non-GST invoicing, barcode POS, size and colour variants, customer
                 khata, UPI/card payments, and GSTR reports with A2Z Billing.
               </p>
@@ -52,8 +52,8 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
                 onSubmit={handleHeroSubmit}
                 className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-[500px] mx-auto lg:mx-0 pt-1"
               >
-                <div className="flex items-center flex-1 bg-white border border-[#d1d5db] rounded-xl overflow-hidden focus-within:border-[#ed1a3b] focus-within:ring-2 focus-within:ring-[#ed1a3b]/20 shadow-xs">
-                  <span className="px-3.5 py-3 bg-[#f9fafb] text-[#111827] text-[14px] font-semibold border-r border-[#e5e7eb] shrink-0">
+                <div className="flex items-center flex-1 bg-white border border-[#CC8BA6] rounded-xl overflow-hidden focus-within:border-[#904C6B] focus-within:ring-2 focus-within:ring-[#904C6B]/20 shadow-xs">
+                  <span className="px-3.5 py-3 bg-[#E9B1C8]/20 text-[#551F3A] text-[14px] font-semibold border-r border-[#E9B1C8] shrink-0">
                     +91
                   </span>
                   <input
@@ -65,32 +65,32 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
                       if (phoneError) setPhoneError("");
                     }}
                     placeholder="Enter your phone number"
-                    className="w-full px-3.5 py-3 text-[14.5px] text-[#111111] outline-none bg-transparent"
+                    className="w-full px-3.5 py-3 text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none bg-transparent"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="px-6 py-3.5 rounded-xl bg-[#ed1a3b] hover:bg-[#c41530] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(237,26,59,0.28)] transition-all whitespace-nowrap cursor-pointer"
+                  className="px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.28)] transition-all whitespace-nowrap cursor-pointer"
                 >
                   Request App &amp; Demo
                 </button>
               </form>
               {phoneError && (
-                <p className="text-[12.5px] text-[#ed1a3b] font-medium">{phoneError}</p>
+                <p className="text-[12.5px] text-[#723351] font-medium">{phoneError}</p>
               )}
 
               {/* Platform Availability Row */}
               <div className="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#f9fafb] border border-[#e8e8e8] text-[13px] font-semibold text-[#111111]">
-                  <Globe className="w-4 h-4 text-[#ed1a3b]" />
+                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#E9B1C8]/15 border border-[#CC8BA6]/50 text-[13px] font-semibold text-[#371024]">
+                  <Globe className="w-4 h-4 text-[#904C6B]" />
                   <span>Web Browser</span>
                 </div>
-                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#f9fafb] border border-[#e8e8e8] text-[13px] font-semibold text-[#111111]">
-                  <Monitor className="w-4 h-4 text-[#ed1a3b]" />
+                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#E9B1C8]/15 border border-[#CC8BA6]/50 text-[13px] font-semibold text-[#371024]">
+                  <Monitor className="w-4 h-4 text-[#904C6B]" />
                   <span>Windows Desktop (.exe)</span>
                 </div>
-                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#f9fafb] border border-[#e8e8e8] text-[13px] font-semibold text-[#111111]">
-                  <Smartphone className="w-4 h-4 text-[#ed1a3b]" />
+                <div className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#E9B1C8]/15 border border-[#CC8BA6]/50 text-[13px] font-semibold text-[#371024]">
+                  <Smartphone className="w-4 h-4 text-[#904C6B]" />
                   <span>Android App (.apk)</span>
                 </div>
               </div>
@@ -99,9 +99,9 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
             {/* Right Hero Visual */}
             <div className="lg:col-span-6 flex justify-center lg:justify-end">
               <img
-                src="/sites/vyapar/images/hero-image-home-page.webp"
+                src="/sites/vyapar/images/hero-image-themed.jpg"
                 alt="A2Z Billing POS and Inventory Software Overview"
-                className="w-full max-w-[560px] h-auto object-contain rounded-2xl"
+                className="w-full max-w-[560px] h-auto object-contain rounded-2xl shadow-[0_12px_32px_rgba(55,16,36,0.08)]"
               />
             </div>
           </div>
@@ -109,7 +109,7 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
       </section>
 
       {/* Trust Strip */}
-      <section className="w-full bg-[#fff5f5] border-y border-[#ffe0e5] py-5">
+      <section className="w-full bg-[#E9B1C8]/25 border-y border-[#CC8BA6]/50 py-5">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 items-center">
             {TRUST_STRIP_ITEMS.map((item) => (
@@ -121,7 +121,7 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
                   height={36}
                   className="w-9 h-9 object-contain shrink-0"
                 />
-                <span className="text-[13px] sm:text-[14px] font-semibold text-[#111827] leading-snug">
+                <span className="text-[13px] sm:text-[14px] font-semibold text-[#551F3A] leading-snug">
                   {item.label}
                 </span>
               </div>

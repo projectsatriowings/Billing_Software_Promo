@@ -16,13 +16,13 @@ export function BillingSolutionSection() {
   const current = BILLING_SOLUTIONS[activeIdx];
 
   return (
-    <section id="solutions" className="w-full bg-[#f9fafb] py-14 md:py-20">
+    <section id="solutions" className="w-full bg-[#E9B1C8]/15 py-14 md:py-20">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="text-center max-w-[760px] mx-auto mb-12 space-y-3">
-          <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#111111] leading-tight">
+          <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
             Complete Billing Solution for Better Business Management
           </h2>
-          <p className="text-[15px] sm:text-[16px] text-[#666666]">
+          <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85">
             Manage invoicing, inventory, wholesale orders, and GST compliance from one unified
             platform.
           </p>
@@ -40,8 +40,8 @@ export function BillingSolutionSection() {
                   onClick={() => setActiveIdx(idx)}
                   className={`w-full text-left p-5 rounded-2xl border transition-all flex items-start gap-4 cursor-pointer ${
                     active
-                      ? "bg-white border-[#ed1a3b] shadow-[0_6px_20px_rgba(237,26,59,0.1)]"
-                      : "bg-white/70 border-[#e8e8e8] hover:border-[#ed1a3b]/50"
+                      ? "bg-white border-[#904C6B] shadow-[0_6px_20px_rgba(144,76,107,0.14)]"
+                      : "bg-white/80 border-[#E9B1C8] hover:border-[#AE6987]"
                   }`}
                 >
                   <img
@@ -52,13 +52,13 @@ export function BillingSolutionSection() {
                     className="w-11 h-11 object-contain shrink-0"
                   />
                   <div className="space-y-1">
-                    <h3 className="text-[16px] font-bold text-[#111111]">{item.title}</h3>
-                    <p className="text-[13.5px] text-[#666666] leading-relaxed">{item.desc}</p>
+                    <h3 className="text-[16px] font-bold text-[#371024]">{item.title}</h3>
+                    <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{item.desc}</p>
                     {active && (
                       <a
                         href={item.ctaHref}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#ed1a3b] pt-1 hover:underline"
+                        className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#904C6B] pt-1 hover:text-[#723351] hover:underline"
                       >
                         <span>{item.ctaText}</span>
                         <ArrowRight className="w-3.5 h-3.5" />
@@ -72,7 +72,7 @@ export function BillingSolutionSection() {
 
           {/* Right Preview Image */}
           <div className="lg:col-span-7 flex justify-center">
-            <div className="bg-white rounded-3xl border border-[#e8e8e8] p-4 sm:p-6 shadow-[0_8px_30px_rgba(0,0,0,0.06)] max-w-[560px] w-full">
+            <div className="bg-white rounded-3xl border border-[#E9B1C8] p-4 sm:p-6 shadow-[0_8px_30px_rgba(55,16,36,0.07)] max-w-[560px] w-full">
               <img
                 src={current.previewImg}
                 alt={current.title}
@@ -93,13 +93,13 @@ export function SetupSection() {
     <section className="w-full bg-white py-14 md:py-20">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="text-center max-w-[740px] mx-auto mb-12 space-y-3">
-          <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#ed1a3b] bg-[#fff5f5] px-3 py-1 rounded-full">
+          <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-[#E9B1C8]/35 px-3 py-1 rounded-full">
             Quick Onboarding
           </span>
-          <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#111111] leading-tight">
+          <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
             How to Set Up A2Z Billing Software Quickly
           </h2>
-          <p className="text-[15px] sm:text-[16px] text-[#666666]">
+          <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85">
             Start billing in 4 structured steps—from configuring your store and importing items to
             printing receipts and tracking reports.
           </p>
@@ -117,16 +117,16 @@ export function SetupSection() {
                   onMouseEnter={() => setActiveStep(idx)}
                   className={`w-full text-left flex items-start gap-4 p-4 rounded-2xl border-[1.5px] transition-all cursor-pointer ${
                     isActive
-                      ? "bg-white border-[#ed1a3b] shadow-[0_4px_14px_rgba(237,26,59,0.14)]"
-                      : "bg-white border-[#e8e8e8] shadow-[0_2px_10px_rgba(0,0,0,0.04)] hover:border-[#ed1a3b]"
+                      ? "bg-white border-[#904C6B] shadow-[0_4px_14px_rgba(144,76,107,0.16)]"
+                      : "bg-white border-[#E9B1C8] shadow-[0_2px_10px_rgba(55,16,36,0.04)] hover:border-[#904C6B]"
                   }`}
                 >
-                  <span className="w-9 h-9 rounded-lg bg-[#ed1a3b] text-white font-extrabold text-[15px] flex items-center justify-center shrink-0">
+                  <span className="w-9 h-9 rounded-lg bg-[#904C6B] text-white font-extrabold text-[15px] flex items-center justify-center shrink-0">
                     {s.step}
                   </span>
                   <div className="space-y-1">
-                    <h3 className="text-[15.5px] font-bold text-[#111111]">{s.title}</h3>
-                    <p className="text-[13.5px] text-[#666666] leading-relaxed">{s.desc}</p>
+                    <h3 className="text-[15.5px] font-bold text-[#371024]">{s.title}</h3>
+                    <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{s.desc}</p>
                   </div>
                 </button>
               );
@@ -137,7 +137,7 @@ export function SetupSection() {
             <img
               src={SETUP_STEPS[activeStep].image}
               alt={SETUP_STEPS[activeStep].title}
-              className="w-full max-w-[500px] h-auto rounded-[32px] border border-[#e8e8e8] shadow-[0_10px_30px_rgba(0,0,0,0.06)] object-contain"
+              className="w-full max-w-[500px] h-auto rounded-[32px] border border-[#E9B1C8] shadow-[0_10px_30px_rgba(55,16,36,0.07)] object-contain"
             />
           </div>
         </div>
@@ -149,18 +149,18 @@ export function SetupSection() {
 export function GuideAndImpactSection() {
   return (
     <>
-      <section className="w-full bg-[#f9fafb] py-14 md:py-20">
+      <section className="w-full bg-[#E9B1C8]/15 py-14 md:py-20">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-[740px] mx-auto mb-10 space-y-3">
-            <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#111111] leading-tight">
+            <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
               Create GST and Non-GST Bills for Your Business
             </h2>
-            <p className="text-[15px] sm:text-[16px] text-[#666666]">
+            <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85">
               Switch GST mode per store configuration and generate accurate CGST, SGST, IGST, or
               non-GST bills across thermal and A4/A5 formats.
             </p>
           </div>
-          <div className="max-w-[900px] mx-auto rounded-3xl overflow-hidden border border-[#e8e8e8] shadow-[0_10px_30px_rgba(0,0,0,0.06)] bg-white">
+          <div className="max-w-[900px] mx-auto rounded-3xl overflow-hidden border border-[#E9B1C8] shadow-[0_10px_30px_rgba(55,16,36,0.07)] bg-white">
             <img
               src="/sites/vyapar/images/GST-and-non-gst-bill-creation-guide-on-Vyapar.webp"
               alt="GST and Non-GST bill creation workflow in A2Z Billing"
@@ -173,13 +173,13 @@ export function GuideAndImpactSection() {
       <section className="w-full bg-white py-14 md:py-20">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-[780px] mx-auto mb-12 space-y-3">
-            <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#ed1a3b] bg-[#fff5f5] px-3 py-1 rounded-full">
+            <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-[#E9B1C8]/35 px-3 py-1 rounded-full">
               Engineered for Accuracy
             </span>
-            <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#111111] leading-tight">
+            <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
               How A2Z Billing Simplifies Daily Operations
             </h2>
-            <p className="text-[15px] sm:text-[16px] text-[#666666]">
+            <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85">
               Replace manual spreadsheets and paper bill books with integer-exact tax math,
               immutable invoice records, and central branch visibility.
             </p>
@@ -189,7 +189,7 @@ export function GuideAndImpactSection() {
             {IMPACT_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="bg-[#fff5f5]/60 border border-[#ffd6dc] rounded-2xl p-7 text-center flex flex-col items-center space-y-3"
+                className="bg-[#E9B1C8]/20 border border-[#CC8BA6] rounded-2xl p-7 text-center flex flex-col items-center space-y-3"
               >
                 <img
                   src={stat.icon}
@@ -198,10 +198,10 @@ export function GuideAndImpactSection() {
                   height={56}
                   className="w-14 h-14 object-contain"
                 />
-                <div className="text-[30px] sm:text-[34px] font-extrabold text-[#ed1a3b] leading-tight">
+                <div className="text-[30px] sm:text-[34px] font-extrabold text-[#723351] leading-tight">
                   {stat.value}
                 </div>
-                <div className="text-[15px] font-semibold text-[#111827]">{stat.label}</div>
+                <div className="text-[15px] font-semibold text-[#371024]">{stat.label}</div>
               </div>
             ))}
           </div>
@@ -216,10 +216,10 @@ export function SmartGrowthSection() {
   const current = SMART_GROWTH_TABS[activeTab];
 
   return (
-    <section id="growth" className="w-full bg-[#f9fafb] py-14 md:py-20">
+    <section id="growth" className="w-full bg-[#E9B1C8]/15 py-14 md:py-20">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="text-center max-w-[760px] mx-auto mb-8 space-y-3">
-          <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#111111] leading-tight">
+          <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
             Built for Modern Retail, Textile &amp; Wholesale Operations
           </h2>
         </div>
@@ -233,8 +233,8 @@ export function SmartGrowthSection() {
               onClick={() => setActiveTab(idx)}
               className={`px-5 py-2.5 rounded-full text-[14px] font-semibold transition-all cursor-pointer ${
                 idx === activeTab
-                  ? "bg-[#ed1a3b] text-white shadow-[0_4px_14px_rgba(237,26,59,0.28)]"
-                  : "bg-white text-[#374151] border border-[#e5e7eb] hover:border-[#ed1a3b]"
+                  ? "bg-[#904C6B] text-white shadow-[0_4px_14px_rgba(114,51,81,0.28)]"
+                  : "bg-white text-[#551F3A] border border-[#CC8BA6] hover:border-[#904C6B]"
               }`}
             >
               {t.tabLabel}
@@ -243,15 +243,15 @@ export function SmartGrowthSection() {
         </div>
 
         {/* Active Tab Content */}
-        <div className="bg-white border border-[#e8e8e8] rounded-3xl p-6 sm:p-10 shadow-[0_6px_24px_rgba(0,0,0,0.04)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-10 shadow-[0_6px_24px_rgba(55,16,36,0.05)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-5 space-y-4">
-            <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-[#ed1a3b] bg-[#fff5f5] px-3 py-1 rounded-full">
+            <span className="inline-block text-[12px] font-bold uppercase tracking-wider text-[#723351] bg-[#E9B1C8]/35 px-3 py-1 rounded-full">
               {current.tabLabel}
             </span>
-            <h3 className="text-[24px] sm:text-[28px] font-bold text-[#111111] leading-snug">
+            <h3 className="text-[24px] sm:text-[28px] font-bold text-[#371024] leading-snug">
               {current.title}
             </h3>
-            <p className="text-[15px] text-[#666666] leading-relaxed">{current.desc}</p>
+            <p className="text-[15px] text-[#551F3A]/85 leading-relaxed">{current.desc}</p>
           </div>
           <div className="lg:col-span-7 flex justify-center">
             <img
@@ -272,13 +272,13 @@ export function MultiLanguageSection() {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-5">
-            <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#ed1a3b] bg-[#fff5f5] px-3 py-1 rounded-full">
+            <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-[#E9B1C8]/35 px-3 py-1 rounded-full">
               3-Language Bill &amp; Share Support
             </span>
-            <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#111111] leading-tight">
+            <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
               Multi-Language Invoices &amp; WhatsApp Bills
             </h2>
-            <p className="text-[15px] text-[#666666] leading-relaxed">
+            <p className="text-[15px] text-[#551F3A]/85 leading-relaxed">
               Generate printed receipts and click-to-chat WhatsApp bill summaries in English, Tamil,
               or Hindi so your customers can read their invoices clearly in their preferred
               language.
@@ -287,13 +287,13 @@ export function MultiLanguageSection() {
               {INDIAN_LANGUAGES.map((lang) => (
                 <span
                   key={lang}
-                  className="px-4 py-2 rounded-xl bg-[#f9fafb] border border-[#e5e7eb] text-[14px] font-semibold text-[#111827]"
+                  className="px-4 py-2 rounded-xl bg-[#E9B1C8]/15 border border-[#CC8BA6]/60 text-[14px] font-semibold text-[#551F3A]"
                 >
                   {lang}
                 </span>
               ))}
             </div>
-            <p className="text-[13px] font-medium text-[#6b7280] pt-1">
+            <p className="text-[13px] font-medium text-[#904C6B] pt-1">
               Supported across 58mm/80mm thermal receipts, A4/A5 bills, and WhatsApp bill sharing.
             </p>
           </div>
@@ -313,9 +313,9 @@ export function MultiLanguageSection() {
 
 export function PublicationsSection() {
   return (
-    <section className="w-full bg-[#f9fafb] py-12 md:py-16 border-y border-[#e8e8e8] overflow-hidden">
+    <section className="w-full bg-[#E9B1C8]/15 py-12 md:py-16 border-y border-[#CC8BA6]/50 overflow-hidden">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 mb-8 text-center">
-        <h2 className="text-[24px] sm:text-[28px] font-extrabold text-[#111111]">
+        <h2 className="text-[24px] sm:text-[28px] font-extrabold text-[#371024]">
           Built With Proven Technologies &amp; Integrations
         </h2>
       </div>
@@ -325,9 +325,9 @@ export function PublicationsSection() {
           {[...TECH_BADGES, ...TECH_BADGES].map((item, idx) => (
             <div
               key={`${item.name}-${idx}`}
-              className="shrink-0 bg-white border border-[#e8e8e8] rounded-xl px-6 py-4 flex items-center justify-center shadow-xs"
+              className="shrink-0 bg-white border border-[#E9B1C8] rounded-xl px-6 py-4 flex items-center justify-center shadow-xs"
             >
-              <span className="text-[14.5px] font-bold text-[#111827] whitespace-nowrap">
+              <span className="text-[14.5px] font-bold text-[#371024] whitespace-nowrap">
                 {item.name}
               </span>
             </div>
