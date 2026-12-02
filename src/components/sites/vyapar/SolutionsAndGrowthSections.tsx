@@ -8,7 +8,7 @@ import {
   IMPACT_STATS,
   SMART_GROWTH_TABS,
   INDIAN_LANGUAGES,
-  PUBLICATIONS,
+  TECH_BADGES,
 } from "./data";
 
 export function BillingSolutionSection() {
@@ -16,14 +16,14 @@ export function BillingSolutionSection() {
   const current = BILLING_SOLUTIONS[activeIdx];
 
   return (
-    <section className="w-full bg-[#f9fafb] py-14 md:py-20">
+    <section id="solutions" className="w-full bg-[#f9fafb] py-14 md:py-20">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="text-center max-w-[760px] mx-auto mb-12 space-y-3">
           <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#111111] leading-tight">
             Complete Billing Solution for Better Business Management
           </h2>
           <p className="text-[15px] sm:text-[16px] text-[#666666]">
-            Everything you expect from the best billing software, integrated into one seamless
+            Manage invoicing, inventory, wholesale orders, and GST compliance from one unified
             platform.
           </p>
         </div>
@@ -57,8 +57,6 @@ export function BillingSolutionSection() {
                     {active && (
                       <a
                         href={item.ctaHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         onClick={(e) => e.stopPropagation()}
                         className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#ed1a3b] pt-1 hover:underline"
                       >
@@ -96,14 +94,14 @@ export function SetupSection() {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="text-center max-w-[740px] mx-auto mb-12 space-y-3">
           <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#ed1a3b] bg-[#fff5f5] px-3 py-1 rounded-full">
-            Start Billing in Minutes
+            Quick Onboarding
           </span>
           <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#111111] leading-tight">
-            How to Set Up Vyapar Billing Software Quickly?
+            How to Set Up A2Z Billing Software Quickly
           </h2>
           <p className="text-[15px] sm:text-[16px] text-[#666666]">
-            Start billing with 4 simple steps using our user-friendly, simple and fast billing
-            software for small businesses.
+            Start billing in 4 structured steps—from configuring your store and importing items to
+            printing receipts and tracking reports.
           </p>
         </div>
 
@@ -158,14 +156,14 @@ export function GuideAndImpactSection() {
               Create GST and Non-GST Bills for Your Business
             </h2>
             <p className="text-[15px] sm:text-[16px] text-[#666666]">
-              Watch how Vyapar helps businesses to create GST and Non-GST bills easily as per their
-              requirement in minutes.
+              Switch GST mode per store configuration and generate accurate CGST, SGST, IGST, or
+              non-GST bills across thermal and A4/A5 formats.
             </p>
           </div>
           <div className="max-w-[900px] mx-auto rounded-3xl overflow-hidden border border-[#e8e8e8] shadow-[0_10px_30px_rgba(0,0,0,0.06)] bg-white">
             <img
               src="/sites/vyapar/images/GST-and-non-gst-bill-creation-guide-on-Vyapar.webp"
-              alt="GST and Non-GST bill creation guide on Vyapar"
+              alt="GST and Non-GST bill creation workflow in A2Z Billing"
               className="w-full h-auto object-cover"
             />
           </div>
@@ -176,14 +174,14 @@ export function GuideAndImpactSection() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-[780px] mx-auto mb-12 space-y-3">
             <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#ed1a3b] bg-[#fff5f5] px-3 py-1 rounded-full">
-              High-Tech Innovation
+              Engineered for Accuracy
             </span>
             <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#111111] leading-tight">
-              How is Vyapar GST Billing Software Making a Difference?
+              How A2Z Billing Simplifies Daily Operations
             </h2>
             <p className="text-[15px] sm:text-[16px] text-[#666666]">
-              See how upgrading from manual processes to our digital billing software in India
-              accelerates operational efficiency across businesses of all sizes.
+              Replace manual spreadsheets and paper bill books with integer-exact tax math,
+              immutable invoice records, and central branch visibility.
             </p>
           </div>
 
@@ -218,11 +216,11 @@ export function SmartGrowthSection() {
   const current = SMART_GROWTH_TABS[activeTab];
 
   return (
-    <section className="w-full bg-[#f9fafb] py-14 md:py-20">
+    <section id="growth" className="w-full bg-[#f9fafb] py-14 md:py-20">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="text-center max-w-[760px] mx-auto mb-8 space-y-3">
           <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#111111] leading-tight">
-            Smart GST Billing Software for Growing Businesses
+            Built for Modern Retail, Textile &amp; Wholesale Operations
           </h2>
         </div>
 
@@ -275,16 +273,15 @@ export function MultiLanguageSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-6 space-y-5">
             <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#ed1a3b] bg-[#fff5f5] px-3 py-1 rounded-full">
-              9+ Language Support
+              3-Language Bill &amp; Share Support
             </span>
             <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#111111] leading-tight">
-              Multi-Language Support Across India
+              Multi-Language Invoices &amp; WhatsApp Bills
             </h2>
             <p className="text-[15px] text-[#666666] leading-relaxed">
-              Whether you are in a Metro city (Delhi, Mumbai, Bengaluru, Hyderabad, Chennai), a
-              small town, or a rural area, our free billing software customer support is available
-              in your native language. Download the app and get a free product demo from the support
-              team in a language you speak.
+              Generate printed receipts and click-to-chat WhatsApp bill summaries in English, Tamil,
+              or Hindi so your customers can read their invoices clearly in their preferred
+              language.
             </p>
             <div className="flex flex-wrap gap-2.5 pt-1">
               {INDIAN_LANGUAGES.map((lang) => (
@@ -297,15 +294,14 @@ export function MultiLanguageSection() {
               ))}
             </div>
             <p className="text-[13px] font-medium text-[#6b7280] pt-1">
-              Priority Support &middot; 9+ Languages. Empowering millions of MSMEs to digitize
-              their operations without language barriers.
+              Supported across 58mm/80mm thermal receipts, A4/A5 bills, and WhatsApp bill sharing.
             </p>
           </div>
 
           <div className="lg:col-span-6 flex justify-center">
             <img
               src="/sites/vyapar/images/Multi-Language-Support-Across-India-1-1024x716.webp"
-              alt="Multi-Language Support Across India"
+              alt="Multi-language invoice and WhatsApp bill support in English, Tamil, and Hindi"
               className="w-full max-w-[540px] h-auto object-contain rounded-2xl"
             />
           </div>
@@ -320,22 +316,20 @@ export function PublicationsSection() {
     <section className="w-full bg-[#f9fafb] py-12 md:py-16 border-y border-[#e8e8e8] overflow-hidden">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 mb-8 text-center">
         <h2 className="text-[24px] sm:text-[28px] font-extrabold text-[#111111]">
-          Vyapar Covered in Top Publications
+          Built With Proven Technologies &amp; Integrations
         </h2>
       </div>
 
       <div className="relative overflow-hidden">
-        <div className="animate-vyh-marquee flex items-center gap-12 px-6">
-          {[...PUBLICATIONS, ...PUBLICATIONS].map((pub, idx) => (
+        <div className="animate-vyh-marquee flex items-center gap-6 px-6">
+          {[...TECH_BADGES, ...TECH_BADGES].map((item, idx) => (
             <div
-              key={`${pub.name}-${idx}`}
+              key={`${item.name}-${idx}`}
               className="shrink-0 bg-white border border-[#e8e8e8] rounded-xl px-6 py-4 flex items-center justify-center shadow-xs"
             >
-              <img
-                src={pub.logo}
-                alt={pub.name}
-                className="h-9 w-auto object-contain"
-              />
+              <span className="text-[14.5px] font-bold text-[#111827] whitespace-nowrap">
+                {item.name}
+              </span>
             </div>
           ))}
         </div>

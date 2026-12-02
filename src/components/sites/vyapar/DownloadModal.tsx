@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2, X } from "lucide-react";
+import { Info, Monitor, Smartphone, X } from "lucide-react";
 
 interface DownloadModalProps {
   initialPhone?: string;
@@ -45,16 +45,17 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
         {!submitted ? (
           <>
             <h2 className="text-[22px] font-bold text-[#111111] mb-2 pr-6">
-              Enter Phone Number to Download
+              Request A2Z Billing Demo &amp; Access
             </h2>
             <p className="text-[14px] text-[#666666] mb-5">
-              Start your free trial of Vyapar GST Billing Software on Mobile or Desktop.
+              Enter your 10-digit mobile number to request access details for Web, Windows Desktop,
+              or Android.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-3">
               <div className="flex items-center border border-[#d1d5db] rounded-xl overflow-hidden focus-within:border-[#ed1a3b] focus-within:ring-2 focus-within:ring-[#ed1a3b]/20">
                 <span className="px-3.5 py-3 bg-[#f9fafb] text-[#111827] text-[14px] font-semibold border-r border-[#e5e7eb]">
-                  🇮🇳 +91
+                  +91
                 </span>
                 <input
                   type="tel"
@@ -70,77 +71,48 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
                 type="submit"
                 className="w-full py-3 rounded-xl bg-[#ed1a3b] hover:bg-[#c41530] text-white font-semibold text-[15px] transition-colors cursor-pointer"
               >
-                Download Vyapar Now
+                Request App &amp; Demo
               </button>
             </form>
 
-            <div className="mt-6 pt-5 border-t border-[#e5e7eb] flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <img
-                  src="/sites/vyapar/images/QR-code.webp"
-                  alt="Scan QR to download Vyapar"
-                  width={68}
-                  height={68}
-                  className="w-[68px] h-[68px] rounded-lg border border-[#e5e7eb] p-1"
-                />
+            <div className="mt-6 pt-5 border-t border-[#e5e7eb] grid grid-cols-2 gap-3">
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#f9fafb] border border-[#e5e7eb]">
+                <Monitor className="w-5 h-5 text-[#ed1a3b] shrink-0" />
                 <div className="text-[12.5px] text-[#4b5563]">
-                  <p className="font-semibold text-[#111827]">Scan QR Code</p>
-                  <p>to install Vyapar App</p>
+                  <p className="font-semibold text-[#111111]">Windows Desktop</p>
+                  <p>Electron (.exe)</p>
                 </div>
               </div>
-              <div className="flex items-center gap-2">
-                <a
-                  href="https://play.google.com/store/apps/details?id=in.android.vyapar"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    src="/sites/vyapar/images/Google_Play.webp"
-                    alt="Get it on Google Play"
-                    className="h-9 w-auto"
-                  />
-                </a>
-                <a
-                  href="https://apps.apple.com/in/app/vyapar-billing-invoice-app/id6478382307"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    src="/sites/vyapar/images/App_Store.webp"
-                    alt="Download on the App Store"
-                    className="h-9 w-auto"
-                  />
-                </a>
+              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#f9fafb] border border-[#e5e7eb]">
+                <Smartphone className="w-5 h-5 text-[#ed1a3b] shrink-0" />
+                <div className="text-[12.5px] text-[#4b5563]">
+                  <p className="font-semibold text-[#111111]">Android App</p>
+                  <p>Capacitor (.apk)</p>
+                </div>
               </div>
             </div>
           </>
         ) : (
           <div className="text-center py-4 space-y-4">
-            <CheckCircle2 className="w-12 h-12 text-[#16a34a] mx-auto" />
-            <h2 className="text-[22px] font-bold text-[#111111]">
-              Thank you for downloading Vyapar App
+            <Info className="w-12 h-12 text-[#ed1a3b] mx-auto" />
+            <h2 className="text-[20px] font-bold text-[#111111]">
+              Backend Integration Required
             </h2>
-            <p className="text-[14px] text-[#666666]">
-              Download link has been prepared for <strong>+91 {phone}</strong>. You can also get the app directly below:
+            <p className="text-[14px] text-[#666666] leading-relaxed">
+              Your number (<strong>+91 {phone}</strong>) was validated, but this promotional site is
+              not yet connected to a backend enquiry API or live installer download endpoint.
             </p>
-            <div className="flex items-center justify-center gap-3 pt-2">
-              <a
-                href="https://vyaparapp.in/desktop-download"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-xl bg-[#ed1a3b] hover:bg-[#c41530] text-white text-[14px] font-semibold transition-colors"
-              >
-                Download for Windows
-              </a>
-              <a
-                href="https://play.google.com/store/apps/details?id=in.android.vyapar"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-5 py-2.5 rounded-xl border border-[#d1d5db] text-[#111827] text-[14px] font-semibold hover:bg-[#f9fafb] transition-colors"
-              >
-                Google Play
-              </a>
-            </div>
+            <p className="text-[13px] text-[#4b5563] bg-[#f9fafb] border border-[#e5e7eb] rounded-xl p-3">
+              Connect this form to your enquiry endpoint or configure direct Windows (.exe) and
+              Android (.apk) release links to complete setup.
+            </p>
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-6 py-2.5 rounded-xl bg-[#ed1a3b] hover:bg-[#c41530] text-white text-[14px] font-semibold transition-colors cursor-pointer"
+            >
+              Close
+            </button>
           </div>
         )}
       </div>

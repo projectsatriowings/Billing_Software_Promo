@@ -38,14 +38,15 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#e8e8e8] shadow-[0_2px_10px_rgba(0,0,0,0.04)]">
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 h-[70px] flex items-center justify-between gap-4">
         {/* Brand Logo */}
-        <a href="#top" className="flex items-center shrink-0" aria-label="Vyapar App">
-          <img
-            src="/sites/vyapar/images/logo.webp"
-            alt="Vyapar App"
-            width={136}
-            height={38}
-            className="h-[36px] w-auto object-contain"
-          />
+        <a href="#top" className="flex items-center gap-2.5 shrink-0" aria-label="A2Z Billing">
+          <span className="w-9 h-9 rounded-xl bg-[#ed1a3b] text-white flex items-center justify-center shadow-xs shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+            </svg>
+          </span>
+          <span className="text-[18px] font-extrabold tracking-tight text-[#111111]">
+            A2Z <span className="text-[#ed1a3b]">Billing</span>
+          </span>
         </a>
 
         {/* Desktop Nav */}
@@ -62,7 +63,7 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
               height={16}
               className="w-4 h-4 object-contain"
             />
-            <span>Try Mobile App</span>
+            <span>Android &amp; Desktop</span>
           </button>
 
           {/* Solution Mega Dropdown Trigger */}
@@ -75,7 +76,7 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
                 solutionOpen ? "text-[#ed1a3b]" : "text-[#111827] hover:text-[#ed1a3b]"
               }`}
             >
-              <span>Solution</span>
+              <span>Modules</span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform duration-200 ${solutionOpen ? "rotate-180" : ""}`}
               />
@@ -86,7 +87,7 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
                 <button
                   type="button"
                   onClick={() => setSolutionOpen(false)}
-                  aria-label="Close solutions menu"
+                  aria-label="Close modules menu"
                   className="absolute right-4 top-4 p-1 rounded-md text-[#6b7280] hover:text-[#111111] hover:bg-[#f4f4f5] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
@@ -105,8 +106,6 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
                           <a
                             key={item.label}
                             href={item.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             onClick={() => setSolutionOpen(false)}
                             className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-[14px] font-normal text-[#111827] hover:bg-[#f4f4f5] transition-colors"
                           >
@@ -131,46 +130,25 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
           <a href="#top" className="text-[#ed1a3b] font-semibold">
             Home
           </a>
-          <a
-            href="https://vyaparapp.in/pricing"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[#ed1a3b] transition-colors"
-          >
-            Pricing
+          <a href="#features" className="hover:text-[#ed1a3b] transition-colors">
+            Features
           </a>
-          <a
-            href="https://vyaparapp.in/about-us"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[#ed1a3b] transition-colors"
-          >
-            About Us
+          <a href="#solutions" className="hover:text-[#ed1a3b] transition-colors">
+            Solutions
           </a>
-          <a
-            href="https://vyaparapp.in/gst-accounting-pc"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[#ed1a3b] transition-colors"
-          >
-            Desktop
+          <a href="#platforms" className="hover:text-[#ed1a3b] transition-colors">
+            Platforms
           </a>
-          <a
-            href="https://vyaparapp.in/distributor/create"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-[#ed1a3b] transition-colors"
-          >
-            Partner With Us
+          <a href="#industries" className="hover:text-[#ed1a3b] transition-colors">
+            Industries
           </a>
-          <a
-            href="https://vyaparapp.in/login"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#ed1a3b] text-[#ed1a3b] font-semibold hover:bg-[#ed1a3b] hover:text-white transition-colors"
+          <button
+            type="button"
+            onClick={() => onOpenDownload()}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#ed1a3b] text-[#ed1a3b] font-semibold hover:bg-[#ed1a3b] hover:text-white transition-colors cursor-pointer"
           >
-            <span>Login</span>
-          </a>
+            <span>Request Demo</span>
+          </button>
         </nav>
 
         {/* Mobile Actions */}
@@ -180,7 +158,7 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
             onClick={() => onOpenDownload()}
             className="px-3 py-1.5 rounded-lg bg-[#ed1a3b] text-white text-[12.5px] font-semibold cursor-pointer"
           >
-            Download
+            Get App
           </button>
           <button
             type="button"
@@ -206,7 +184,7 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
               className="flex items-center gap-2 py-2.5 px-3 rounded-lg hover:bg-[#f4f4f5] text-left cursor-pointer"
             >
               <img src="/sites/vyapar/images/mobile-icon-01-01.png" alt="" className="w-4 h-4" />
-              <span>Try Mobile App</span>
+              <span>Android &amp; Desktop</span>
             </button>
 
             <button
@@ -214,7 +192,7 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
               onClick={() => setMobileSolutionOpen((prev) => !prev)}
               className="flex items-center justify-between py-2.5 px-3 rounded-lg hover:bg-[#f4f4f5] cursor-pointer"
             >
-              <span>Solution</span>
+              <span>Modules</span>
               <ChevronDown
                 className={`w-4 h-4 transition-transform ${mobileSolutionOpen ? "rotate-180" : ""}`}
               />
@@ -232,8 +210,7 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
                         <a
                           key={item.label}
                           href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          onClick={() => setMobileMenuOpen(false)}
                           className="flex items-center gap-2 py-1.5 px-2 rounded text-[13px] hover:bg-[#f4f4f5]"
                         >
                           <img src={item.icon} alt="" className="w-4 h-4 object-contain" />
@@ -254,45 +231,43 @@ export function VyaparHeader({ onOpenDownload }: VyaparHeaderProps) {
               Home
             </a>
             <a
-              href="https://vyaparapp.in/pricing"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#features"
+              onClick={() => setMobileMenuOpen(false)}
               className="py-2.5 px-3 rounded-lg hover:bg-[#f4f4f5]"
             >
-              Pricing
+              Features
             </a>
             <a
-              href="https://vyaparapp.in/about-us"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#solutions"
+              onClick={() => setMobileMenuOpen(false)}
               className="py-2.5 px-3 rounded-lg hover:bg-[#f4f4f5]"
             >
-              About Us
+              Solutions
             </a>
             <a
-              href="https://vyaparapp.in/gst-accounting-pc"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#platforms"
+              onClick={() => setMobileMenuOpen(false)}
               className="py-2.5 px-3 rounded-lg hover:bg-[#f4f4f5]"
             >
-              Desktop
+              Platforms
             </a>
             <a
-              href="https://vyaparapp.in/distributor/create"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#industries"
+              onClick={() => setMobileMenuOpen(false)}
               className="py-2.5 px-3 rounded-lg hover:bg-[#f4f4f5]"
             >
-              Partner With Us
+              Industries
             </a>
-            <a
-              href="https://vyaparapp.in/login"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-2 py-2.5 px-4 rounded-lg bg-[#ed1a3b] text-white text-center font-semibold"
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenDownload();
+              }}
+              className="mt-2 py-2.5 px-4 rounded-lg bg-[#ed1a3b] text-white text-center font-semibold cursor-pointer"
             >
-              Login
-            </a>
+              Request Demo
+            </button>
           </div>
         </div>
       )}
