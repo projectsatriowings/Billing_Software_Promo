@@ -1,406 +1,310 @@
-export interface SolutionLink {
+export interface NavItem {
   label: string;
   href: string;
-  icon: string;
 }
 
-export interface SolutionColumn {
-  heading: string;
-  items: SolutionLink[];
-}
-
-export const SOLUTION_COLUMNS: SolutionColumn[] = [
-  {
-    heading: "Core Modules",
-    items: [
-      { label: "POS Billing", href: "/#features", icon: "monitor" },
-      { label: "GST & Non-GST Invoicing", href: "/#solutions", icon: "receipt" },
-      { label: "Inventory & Stock", href: "/#solutions", icon: "layers" },
-      { label: "Receivables & Credit", href: "/#features", icon: "wallet" },
-      { label: "Returns & Credit Notes", href: "/#features", icon: "refresh" },
-      { label: "Supplier Invoice OCR", href: "/#growth", icon: "file-text" },
-    ],
-  },
-  {
-    heading: "Business Types",
-    items: [
-      { label: "Retail Shops", href: "/#industries", icon: "store" },
-      { label: "Textile & Apparel", href: "/#industries", icon: "shirt" },
-      { label: "Supermarkets", href: "/#who-can-use", icon: "cart" },
-      { label: "Wholesale & B2B", href: "/#industries", icon: "building" },
-      { label: "Boutiques & Tailoring", href: "/#who-can-use", icon: "sparkles" },
-      { label: "Electronics & Hardware", href: "/#who-can-use", icon: "wrench" },
-    ],
-  },
-  {
-    heading: "Platforms & Printing",
-    items: [
-      { label: "Web Application", href: "/#platforms", icon: "monitor-smartphone" },
-      { label: "Windows Desktop", href: "/#platforms", icon: "monitor" },
-      { label: "Mobile App", href: "/#mobile-app", icon: "smartphone" },
-      { label: "Thermal & A4/A5 Print", href: "/#features", icon: "printer" },
-    ],
-  },
-  {
-    heading: "Compliance & Control",
-    items: [
-      { label: "GSTR-1, 2B & 3B", href: "/#solutions", icon: "file-spreadsheet" },
-      { label: "HSN / SAC Lookup", href: "/#features", icon: "calculator" },
-      { label: "Role-Based Access", href: "/#journey", icon: "shield" },
-      { label: "Shifts & Day Closing", href: "/#journey", icon: "clock" },
-    ],
-  },
+export const NAV_ITEMS: NavItem[] = [
+  { label: "Overview", href: "#overview" },
+  { label: "Workflow", href: "#workflow" },
+  { label: "Features", href: "#features" },
+  { label: "Platforms", href: "#platforms" },
+  { label: "Industries", href: "#industries" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 export const TRUST_STRIP_ITEMS = [
-  {
-    label: "GST & Non-GST Billing",
-    icon: "receipt",
-  },
-  {
-    label: "Role-Based Access Control",
-    icon: "shield",
-  },
-  {
-    label: "Thermal, A4 & A5 Printing",
-    icon: "printer",
-  },
-  {
-    label: "Multi-Branch & Wholesale Ready",
-    icon: "store",
-  },
+  { label: "GST & Non-GST Billing", icon: "receipt" },
+  { label: "Role-Based Access Control", icon: "shield" },
+  { label: "Thermal, A4 & A5 Printing", icon: "printer" },
+  { label: "Multi-Branch & Wholesale Ready", icon: "store" },
 ];
 
-export const LOCAL_STATS = [
+export const KEY_HIGHLIGHTS = [
   { value: "4 Formats", label: "58mm, 80mm, A4 & A5 Bills" },
   { value: "3 Languages", label: "English, Tamil & Hindi" },
   { value: "5 Roles", label: "Owner to Counter Control" },
-  { value: "Multi-Mode", label: "Cash, UPI QR, Card & Credit" },
+  { value: "Paise-Exact", label: "Integer GST & Ledger Math" },
 ];
 
-export const JOURNEY_STEPS = [
+export interface OverviewTab {
+  id: string;
+  tabLabel: string;
+  badge: string;
+  title: string;
+  desc: string;
+  points: string[];
+  previewTitle: string;
+  previewRows: { label: string; value: string }[];
+  previewHighlight: string;
+}
+
+export const OVERVIEW_TABS: OverviewTab[] = [
+  {
+    id: "gst",
+    tabLabel: "GST & Non-GST Billing",
+    badge: "Tax & Compliance",
+    title: "Accurate GST & Non-GST Invoicing",
+    desc: "Enable or disable GST per store configuration. Calculate CGST/SGST for intra-state sales and IGST for inter-state sales with HSN/SAC lookup and automated sequential bill numbering.",
+    points: [
+      "Tax-inclusive and tax-exclusive pricing modes",
+      "Line-level and bill-level discounts & promotions",
+      "58mm/80mm thermal receipts, A4, A5 & Wholesale A4 PDFs",
+    ],
+    previewTitle: "Tax & Invoice Engine (IN-GST-1.0)",
+    previewRows: [
+      { label: "Intra-State Tax", value: "CGST + SGST Split" },
+      { label: "Inter-State Tax", value: "IGST Calculation" },
+      { label: "HSN / SAC Search", value: "Built-in Local Directory" },
+      { label: "Bill Languages", value: "English · Tamil · Hindi" },
+    ],
+    previewHighlight: "Immutable invoices with linked Credit Notes for returns",
+  },
+  {
+    id: "inventory",
+    tabLabel: "Inventory & Variants",
+    badge: "Stock & Textile Control",
+    title: "Real-Time Stock Ledger & Variant Matrix",
+    desc: "Track every stock movement across purchases, sales, returns, physical stock counts, and inter-branch transfers. Built with full size, colour, material, and pattern variants for apparel stores.",
+    points: [
+      "Per-variant SKU, EAN-13/custom barcode, MRP & stock",
+      "Size-ratio purchase inwarding & OCR supplier bill converter",
+      "Damaged stock tracking, supplier returns & replacements",
+    ],
+    previewTitle: "Inventory & Variant Ledger",
+    previewRows: [
+      { label: "Stock Movements", value: "Sale · Purchase · Return · Transfer" },
+      { label: "Variant Matrix", value: "Size · Colour · Material · Pattern" },
+      { label: "Barcode Labels", value: "40×20mm to 60×40mm Thermal" },
+      { label: "Bulk Operations", value: "Excel / CSV Import & Export" },
+    ],
+    previewHighlight: "Auto out-of-stock deactivation & reorder alerts",
+  },
+  {
+    id: "pos",
+    tabLabel: "POS, Wholesale & Payments",
+    badge: "Checkout & Receivables",
+    title: "Fast Counter POS & B2B Wholesale Billing",
+    desc: "Speed up counter checkout with barcode scanning, Customer-Facing Display (CFD) sync, late-sale entry, and split payments across Cash, UPI QR, Card terminals, and customer credit.",
+    points: [
+      "Dynamic/static UPI QR (Razorpay, Paytm, PhonePe, manual)",
+      "Card terminal adapters & Customer-Facing Display bridge",
+      "B2B wholesale directory, credit limits & advance wallets",
+    ],
+    previewTitle: "Checkout & Payment Modes",
+    previewRows: [
+      { label: "Payment Modes", value: "Cash · UPI QR · Card · Bank · Cheque" },
+      { label: "Split Tenders", value: "Multi-mode per invoice" },
+      { label: "Customer Sharing", value: "WhatsApp Click-to-Chat & SMS" },
+      { label: "Tailoring Orders", value: "Measurements & Job Works" },
+    ],
+    previewHighlight: "Live Customer-Facing Display sync per billing counter",
+  },
+  {
+    id: "reports",
+    tabLabel: "GSTR & Shift Reports",
+    badge: "Analytics & Control",
+    title: "GSTR Reporting, Shifts & Role-Based Access",
+    desc: "Keep every counter accountable with shift open/close cash reconciliation, item and bill profit tracking, and built-in GSTR-1, GSTR-2B ITC reconciliation, and GSTR-3B reports.",
+    points: [
+      "5 roles (Owner, Manager, Cashier, Accountant, Counter)",
+      "Per-role module toggles & branch-scoped permissions",
+      "Denomination variance & cash refund shift reconciliation",
+    ],
+    previewTitle: "Compliance & Store Control",
+    previewRows: [
+      { label: "GST Returns", value: "GSTR-1 · GSTR-2B ITC · GSTR-3B" },
+      { label: "Profit Tracking", value: "Item-wise & Bill-wise Margins" },
+      { label: "Shift Closing", value: "Cash-in/out & Denomination Check" },
+      { label: "Database", value: "PostgreSQL with CLI Backup/Restore" },
+    ],
+    previewHighlight: "Role-based dashboards for Owner, Manager & Cashier",
+  },
+];
+
+export const WORKFLOW_STEPS = [
   {
     num: "01",
-    time: "SHIFT OPENING · COUNTER READY",
+    phase: "Shift Opening",
     title: "Open Cashier Shift",
-    desc: "Start the counter with opening cash tracking, role-based staff logins, and branch-scoped access permissions.",
-    tag: "Shift & Role Control",
+    desc: "Staff sign in with role-based permissions, record opening counter cash, and load branch-scoped inventory.",
     icon: "clock",
   },
   {
     num: "02",
-    time: "BUSY HOURS · FAST CHECKOUT",
+    phase: "Counter Checkout",
     title: "POS & Barcode Billing",
-    desc: "Scan item or variant barcodes, apply line or bill discounts, and accept split Cash, UPI QR, or Card payments.",
-    tag: "POS & Payments",
+    desc: "Scan item or variant barcodes, apply discounts, sync the Customer-Facing Display, and accept split Cash/UPI/Card.",
     icon: "barcode",
   },
   {
     num: "03",
-    time: "RETURNS & DUES · ACCURATE",
-    title: "Returns, Exchanges & Credit",
-    desc: "Process partial or full returns with credit notes, handle exchanges, and track customer dues and advance balances.",
-    tag: "Credit & Returns",
+    phase: "Post-Sale & Stock",
+    title: "Returns, Credit & Inwarding",
+    desc: "Issue credit notes for partial/full returns, process atomic exchanges, and inward supplier bills via OCR or Excel.",
     icon: "refresh",
   },
   {
     num: "04",
-    time: "CLOSING TIME · FULL CLARITY",
-    title: "Day Closing & GST Reports",
-    desc: "Reconcile cash denominations, review branch-wise sales and margins, and prepare GSTR-1, GSTR-2B, and GSTR-3B data.",
-    tag: "Closing & Reports",
+    phase: "Day Closing",
+    title: "Reconcile & Export GSTR",
+    desc: "Verify cash denominations, review branch sales and profit margins, and prepare GSTR-1, 2B, and 3B reports.",
     icon: "file-spreadsheet",
   },
 ];
 
-export const FEATURES = [
+export type FeatureCategory = "all" | "billing" | "inventory" | "gst";
+
+export interface FeatureItem {
+  title: string;
+  desc: string;
+  icon: string;
+  category: Exclude<FeatureCategory, "all">;
+}
+
+export const FEATURES: FeatureItem[] = [
   {
     title: "Multiple Payment Modes & UPI QR",
-    desc: "Accept Cash, UPI, Card, Bank Transfer, Cheque, and Advance wallet payments, including split payments. Supports Razorpay, Paytm, PhonePe, and manual UPI QR codes.",
+    desc: "Accept Cash, UPI, Card, Bank Transfer, Cheque, and Advance wallet payments, including split tenders and Razorpay, Paytm, PhonePe, or manual UPI QR.",
     icon: "wallet",
-  },
-  {
-    title: "GST & Non-GST Tax Handling",
-    desc: "Supports both GST-enabled and non-GST billing with integer-exact CGST/SGST and IGST calculation, inclusive or exclusive tax, HSN/SAC lookup, and item or bill discounts.",
-    icon: "percent",
+    category: "billing",
   },
   {
     title: "Returns, Exchanges & Credit Notes",
-    desc: "Keep invoices immutable while handling partial or full returns through linked credit notes and atomic exchanges that automatically reverse stock, tax, and customer dues.",
+    desc: "Keep issued invoices immutable while handling partial or full returns via linked credit notes and atomic exchanges that update stock and dues.",
     icon: "refresh",
+    category: "billing",
   },
   {
-    title: "Automated Bill Numbering",
-    desc: "Automatically assigns sequential invoice and credit note numbers with status and void tracking to keep your sales register organized and audit-ready.",
-    icon: "hash",
+    title: "Thermal, A4 & A5 Print Formats",
+    desc: "Print 58mm/80mm thermal receipts, A4, A5, and Wholesale A4 invoices, plus server-generated PDFs and silent Windows Desktop printing.",
+    icon: "printer",
+    category: "billing",
   },
   {
     title: "WhatsApp & SMS Bill Sharing",
-    desc: "Share formatted bill summaries via WhatsApp click-to-chat in English, Tamil, or Hindi, and send transaction alerts using configurable SMS gateways.",
+    desc: "Share formatted bill summaries via WhatsApp click-to-chat in English, Tamil, or Hindi (with PDF reveal on Windows Desktop) and SMS gateways.",
     icon: "message",
-  },
-  {
-    title: "Barcode Generator & Scanner",
-    desc: "Generate EAN-13 or custom barcodes, print thermal barcode labels (40x20mm to 60x40mm), and scan with hardware scanners or the mobile camera scanner bridge.",
-    icon: "barcode",
-  },
-  {
-    title: "MRP, Cost & Margin Tracking",
-    desc: "Track MRP, purchase cost, selling price, and offer percentages per item or variant to monitor item-wise and bill-wise profit margins.",
-    icon: "tag",
-  },
-  {
-    title: "Size, Colour & Pattern Variants",
-    desc: "Built for textile and apparel stores with a full variant matrix covering size, colour, material, and pattern, each with its own SKU, barcode, stock, and reorder level.",
-    icon: "shirt",
-  },
-  {
-    title: "Thermal, A4 & A5 Invoice Formats",
-    desc: "Print 58mm and 80mm thermal receipts, A4, A5, and Wholesale A4 invoices, plus server-generated PDF invoices and silent Electron desktop printing.",
-    icon: "printer",
+    category: "billing",
   },
   {
     title: "Card Terminal & Customer Display",
-    desc: "Includes terminal adapters for major POS card machines and a live Customer-Facing Display (CFD) bridge showing cart items, totals, and UPI QR at the counter.",
+    desc: "Supports POS card terminal adapters and a live Customer-Facing Display (CFD) showing cart items, totals, and UPI QR at the counter.",
     icon: "credit-card",
+    category: "billing",
   },
   {
-    title: "Shifts & Day Closing Reconciliation",
-    desc: "Manage cashier shifts with opening cash, cash-in/cash-out entries, cash refund deductions, and end-of-day denomination and variance reconciliation.",
-    icon: "clock",
+    title: "Barcode Generator & Scanner",
+    desc: "Generate EAN-13 or custom barcodes, print thermal labels (40×20mm to 60×40mm), and scan via hardware scanners or mobile camera bridge.",
+    icon: "barcode",
+    category: "inventory",
+  },
+  {
+    title: "Size, Colour & Pattern Variants",
+    desc: "Full textile and apparel variant matrix with per-variant SKU, barcode, MRP, cost, selling price, stock, and reorder levels.",
+    icon: "shirt",
+    category: "inventory",
   },
   {
     title: "Inter-Branch Stock Transfers",
-    desc: "Track every stock movement across opening balances, purchases, sales, returns, physical stock counts, adjustments, and inter-branch transfers.",
+    desc: "Track stock ledger movements across purchases, sales, returns, physical stock counts, damaged stock, and inter-branch transfers.",
     icon: "layers",
+    category: "inventory",
   },
   {
     title: "OCR Supplier Invoice Converter",
-    desc: "Upload supplier PDF or image bills to extract line items via OCR and AI matching, review corrections, inward stock, and export spreadsheets to Excel.",
+    desc: "Upload supplier PDF or image bills to extract line items via OCR and AI matching, review corrections, inward stock, and export to Excel.",
     icon: "file-text",
+    category: "inventory",
   },
   {
-    title: "Role-Based Access & Module Control",
-    desc: "Assign Owner, Manager, Cashier, Accountant, or Counter roles with branch-scoped permissions and per-role module toggles tailored to your store size.",
+    title: "Tailoring & Job Works",
+    desc: "Record customer measurements, manage tailoring orders, and track worker job works alongside regular retail billing.",
+    icon: "sparkles",
+    category: "inventory",
+  },
+  {
+    title: "GST & Non-GST Tax Engine",
+    desc: "Integer-exact CGST/SGST and IGST calculations, inclusive/exclusive tax modes, HSN/SAC search, and item or bill discounts.",
+    icon: "percent",
+    category: "gst",
+  },
+  {
+    title: "GSTR-1, GSTR-2B & GSTR-3B",
+    desc: "Generate GSTR-1 sales registers with 9B credit/debit notes, reconcile GSTR-2B JSON/CSV ITC, and prepare GSTR-3B summaries.",
+    icon: "file-spreadsheet",
+    category: "gst",
+  },
+  {
+    title: "Shifts & Day Closing",
+    desc: "Track cashier shift opening cash, cash-in/out entries, cash refund deductions, and end-of-day denomination reconciliation.",
+    icon: "clock",
+    category: "gst",
+  },
+  {
+    title: "Role-Based Access & Module Toggles",
+    desc: "Assign Owner, Manager, Cashier, Accountant, or Counter roles with branch-scoped access and per-role module toggles.",
     icon: "shield",
+    category: "gst",
   },
   {
     title: "Receivables, Credit & Loyalty",
-    desc: "Track customer credit limits, advance wallets, multi-invoice payment allocations, supplier payables, expenses, and configurable loyalty reward points.",
+    desc: "Manage B2B/retail credit limits, advance wallets, multi-invoice payment allocations, payables, expenses, and loyalty points.",
     icon: "award",
+    category: "gst",
   },
 ];
 
-export const BILLING_SOLUTIONS = [
+export const PLATFORMS = [
   {
-    id: "gst",
-    title: "Accurate GST Billing & Reporting",
-    desc: "Create GST and non-GST bills with automated CGST/SGST/IGST calculation, HSN/SAC search, and built-in GSTR-1, GSTR-2B ITC reconciliation, and GSTR-3B reports.",
-    ctaText: "View GST Features",
-    ctaHref: "#features",
-    icon: "receipt",
-    previewImg: "/sites/vyapar/images/Accurate-GST-Billing-Invoicing-1024x1024.webp",
-    bannerImg: "/sites/vyapar/images/vyh-img-accurate-gst-billing-and-invoicing.webp",
+    title: "Web Application",
+    subtitle: "Any Modern Browser",
+    desc: "Access your billing, inventory, and reports from any counter PC or back-office browser connected to your central server.",
+    icon: "monitor-smartphone",
   },
   {
-    id: "inventory",
-    title: "Inventory, Variants & Damaged Stock",
-    desc: "Manage products, size/colour variants, bulk Excel imports, physical stock counts, reorder alerts, damaged stock, and supplier returns from one ledger.",
-    ctaText: "Explore Inventory Control",
-    ctaHref: "#features",
-    icon: "layers",
-    previewImg: "/sites/vyapar/images/Smart-Inventory-Management-1024x1024.webp",
-    bannerImg: "/sites/vyapar/images/vyh-img-smart-inventory-management.webp",
-  },
-  {
-    id: "pos",
-    title: "Retail POS & Wholesale Billing",
-    desc: "Speed up counter checkout with barcode scanning, late-sale entry, temporary product sales, wholesale B2B billing, and live Customer-Facing Display sync.",
-    ctaText: "See POS Workflow",
-    ctaHref: "#platforms",
+    title: "Windows Desktop",
+    subtitle: "Electron Desktop App",
+    desc: "Dedicated Windows desktop client with silent thermal receipt printing and direct local PDF reveal for WhatsApp bill sharing.",
     icon: "monitor",
-    previewImg: "/sites/vyapar/images/Vyapar-POS-Billing-1024x1024.webp",
-    bannerImg: "/sites/vyapar/images/vyh-img-vyapar-pos-billing.webp",
   },
   {
-    id: "reports",
-    title: "Financial, Shift & Profit Reports",
-    desc: "Monitor daily sales, item/bill profit margins, receivables, payables, expenses, and cashier shift closings with role-based dashboards.",
-    ctaText: "Explore Reporting",
-    ctaHref: "#features",
-    icon: "trending",
-    previewImg: "/sites/vyapar/images/Financial-Reports-1-1024x1024.webp",
-    bannerImg: "/sites/vyapar/images/vyh-img-financial-reports.webp",
+    title: "Mobile App & Scanner",
+    subtitle: "Android App + Camera Bridge",
+    desc: "Run the Android Mobile App or pair your phone camera to your POS counter over LAN or tunnel for instant barcode scanning.",
+    icon: "smartphone",
   },
 ];
 
-export const SETUP_STEPS = [
+export const BUSINESS_TYPES = [
   {
-    step: 1,
-    title: "Launch on Web, Windows or Mobile",
-    desc: "Access A2Z Billing in your browser, install the Windows Desktop app, or run the Mobile App connected to your PostgreSQL server.",
-    image: "/sites/vyapar/images/Accurate-GST-Billing-Invoicing-1024x1024.webp",
+    title: "Textile & Apparel Stores",
+    desc: "Size, colour, material, and pattern variants, size-ratio purchase inwarding, thermal barcode labels, and damaged stock tracking.",
+    icon: "shirt",
   },
   {
-    step: 2,
-    title: "Add Store Details, Items & Variants",
-    desc: "Configure GST settings, branches, HSN codes, and import your product catalog and size/colour variants via bulk Excel upload.",
-    image: "/sites/vyapar/images/Smart-Inventory-Management-1024x1024.webp",
-  },
-  {
-    step: 3,
-    title: "Set Roles, Printers & Payments",
-    desc: "Assign staff permissions, configure 58mm/80mm thermal or A4/A5 printers, and enable UPI QR or card terminal settings.",
-    image: "/sites/vyapar/images/Vyapar-POS-Billing-1024x1024.webp",
-  },
-  {
-    step: 4,
-    title: "Bill Customers & Track Reports",
-    desc: "Start generating GST/non-GST bills, managing customer dues, reconciling shifts, and reviewing GSTR and profit reports.",
-    image: "/sites/vyapar/images/Financial-Reports-1-1024x1024.webp",
-  },
-];
-
-export const IMPACT_STATS = [
-  {
-    value: "GSTR-1, 2B & 3B",
-    label: "Built-in GST Reporting & ITC",
-    icon: "file-spreadsheet",
-  },
-  {
-    value: "Paise-Exact",
-    label: "Integer Tax & Ledger Math",
-    icon: "calculator",
-  },
-  {
-    value: "Multi-Branch",
-    label: "Central PostgreSQL Architecture",
-    icon: "database",
-  },
-];
-
-export const SMART_GROWTH_TABS = [
-  {
-    id: "wholesale",
-    tabLabel: "Wholesale & B2B",
-    title: "Manage B2B Wholesale Billing & Credit",
-    desc: "Dedicated wholesale customer directory, credit limit tracking, advance wallets, multi-invoice payment allocations, and Wholesale A4 invoice formats.",
-    image: "/sites/vyapar/images/vyh-img-sell-your-products-online-easily.webp",
-    showcaseImg: "/sites/vyapar/images/Sell-Your-Products-Online-Easily-1024x571.webp",
-  },
-  {
-    id: "whatsapp",
-    tabLabel: "WhatsApp & SMS",
-    title: "Share Bills Directly via WhatsApp & SMS",
-    desc: "Send formatted bill summaries in English, Tamil, or Hindi via WhatsApp click-to-chat (with local PDF reveal on Windows Desktop) and automated SMS alerts.",
-    image: "/sites/vyapar/images/vyh-img-connect-with-customers-directly.webp",
-    showcaseImg: "/sites/vyapar/images/vyh-img-connect-with-customers-directly.webp",
-  },
-  {
-    id: "ocr-tailoring",
-    tabLabel: "OCR & Tailoring",
-    title: "Supplier Invoice OCR & Tailoring Orders",
-    desc: "Convert supplier PDF/image bills into stock entries using OCR and AI matching, and manage customer measurements, tailoring orders, and worker job works.",
-    image: "/sites/vyapar/images/vyh-img-promote-your-business-easily.webp",
-    showcaseImg: "/sites/vyapar/images/vyh-img-promote-your-business-easily.webp",
-  },
-];
-
-export const INDIAN_LANGUAGES = [
-  "English",
-  "தமிழ் (Tamil)",
-  "हिन्दी (Hindi)",
-];
-
-export const TECH_BADGES = [
-  { name: "PostgreSQL Database" },
-  { name: "Windows Desktop (Electron)" },
-  { name: "Mobile App (Android)" },
-  { name: "Razorpay / Paytm / PhonePe QR" },
-  { name: "Thermal 58mm & 80mm" },
-  { name: "A4 & A5 PDF Invoices" },
-  { name: "GSTR-1, 2B & 3B" },
-  { name: "Excel Import & Export" },
-];
-
-export const INDUSTRIES = [
-  {
-    title: "Retailers & Kirana Stores",
-    desc: "Handle fast counter checkout with barcode scanning, GST and non-GST bills, split payments, customer credit, and daily shift closing.",
+    title: "Retail & Kirana Stores",
+    desc: "Fast barcode checkout, GST and non-GST bills, split Cash/UPI/Card payments, customer credit balances, and daily shift closing.",
     icon: "store",
   },
   {
-    title: "Textile, Apparel & Boutiques",
-    desc: "Manage size, colour, and pattern variants, size-ratio purchase inwarding, barcode labels, damaged stock, and tailoring measurements and job works.",
-    icon: "shirt",
-  },
-  {
-    title: "Wholesalers & Distributors",
-    desc: "Manage B2B wholesale customers, Wholesale A4 tax invoices, multi-branch stock transfers, credit limits, receivables, payables, and supplier returns.",
-    icon: "building",
-  },
-];
-
-export const WHO_CAN_USE = [
-  {
-    title: "Textile & Garment Stores",
-    desc: "Track size, colour, material, and pattern variants with per-variant SKUs, barcodes, size-ratio inwarding, and thermal price labels.",
-    icon: "shirt",
-  },
-  {
-    title: "Supermarkets",
-    desc: "Handle high-volume counter billing, EAN-13 barcode scanning, promotion rules, Customer-Facing Display sync, and cashier shift closing.",
+    title: "Supermarkets & Chains",
+    desc: "High-volume counter POS, EAN-13 scanning, promotion coupons, Customer-Facing Display sync, and inter-branch stock transfers.",
     icon: "cart",
   },
   {
-    title: "Grocery & Kirana Stores",
-    desc: "Create GST and non-GST bills quickly, record cash/UPI/credit payments, track low-stock items, and manage daily customer credit balances.",
-    icon: "shopping-bag",
-  },
-  {
-    title: "Boutiques & Tailoring Shops",
-    desc: "Record customer measurements, manage tailoring orders and worker job works alongside regular retail billing and alterations.",
-    icon: "sparkles",
-  },
-  {
-    title: "Wholesale Traders",
-    desc: "Bill B2B buyers with Wholesale A4 invoices, manage IGST/CGST/SGST tax slabs, track receivables and advance balances, and allocate payments.",
+    title: "Wholesalers & Distributors",
+    desc: "Dedicated B2B customer directory, Wholesale A4 tax invoices, credit limits, receivables, payables, and supplier returns.",
     icon: "building",
   },
   {
-    title: "Electronics & Mobile Shops",
-    desc: "Manage item-wise MRP, cost, and selling prices, barcode labels, supplier purchases, returns, and card/UPI terminal payments.",
-    icon: "smartphone",
+    title: "Boutiques & Tailoring",
+    desc: "Store customer measurements, manage tailoring orders and worker job works, and process exchanges or credit notes cleanly.",
+    icon: "sparkles",
   },
   {
-    title: "Multi-Branch Retail Chains",
-    desc: "Operate multiple branches under one tenant with branch-scoped staff roles, inter-branch stock transfers, and consolidated dashboards.",
-    icon: "store",
-  },
-  {
-    title: "Footwear & Fashion Accessories",
-    desc: "Organize products by size and colour variants, run seasonal discount rules, and process customer exchanges and credit notes cleanly.",
-    icon: "tag",
-  },
-  {
-    title: "Home Furnishing & Fabrics",
-    desc: "Bill by unit, track material and design patterns, convert supplier PDF invoices via OCR, and monitor slow- or fast-moving stock.",
-    icon: "layers",
-  },
-  {
-    title: "Hardware & Electrical Shops",
-    desc: "Search HSN codes, manage supplier payables and purchase invoices, track physical stock counts, and print A4/A5 tax invoices.",
+    title: "Electronics & Hardware",
+    desc: "HSN/SAC lookup, item-wise MRP and margin tracking, supplier invoice OCR inwarding, and A4/A5 tax invoice printing.",
     icon: "wrench",
-  },
-  {
-    title: "Departmental Stores",
-    desc: "Use multiple billing counters with cashier shift reconciliation, loyalty points, promotion coupons, and mobile camera barcode scanning.",
-    icon: "users",
-  },
-  {
-    title: "Distributors & Stockists",
-    desc: "Track bulk inwarding, supplier returns and replacements, overdue receivables, and GSTR-1/2B/3B compliance reports.",
-    icon: "truck",
   },
 ];
 
@@ -422,103 +326,55 @@ export const FAQS = [
     a: "A2Z Billing uses a central PostgreSQL database, so counters, branches, and devices stay connected to live data. It requires network connectivity to the server (either hosted or on your local network) rather than an offline-only local database.",
   },
   {
-    q: "How are returns and exchanges handled?",
-    a: "Issued invoices remain immutable for audit accuracy. Partial or full returns create linked credit notes, and exchanges atomically process the return and new sale while reversing or updating stock, tax, and customer dues.",
+    q: "How are returns, exchanges, and variants handled?",
+    a: "Issued invoices remain immutable for audit accuracy. Partial or full returns create linked credit notes, and exchanges atomically update stock, tax, and dues. Textile stores can also manage size, colour, material, and pattern variants with per-variant SKUs and barcodes.",
   },
   {
-    q: "Does it support size, colour, and textile variants?",
-    a: "Yes. The textile-extended edition supports product variants across size, colour, material, and pattern—each with its own SKU, barcode, MRP, cost, selling price, and stock level—along with tailoring measurements and job works.",
-  },
-  {
-    q: "What GST reports are included?",
-    a: "A2Z Billing includes a GST overview, GSTR-1 sales register and 9B credit/debit notes, GSTR-2B JSON/CSV import for ITC reconciliation, and GSTR-3B preparation. NIC/IRP e-invoice IRN and e-way bill APIs are not currently included.",
-  },
-  {
-    q: "What invoice and receipt print formats are supported?",
-    a: "You can print 58mm and 80mm thermal receipts, A4, A5, and Wholesale A4 invoices, plus server-generated A4 PDFs and thermal barcode labels in multiple sizes (40x20mm to 60x40mm).",
-  },
-  {
-    q: "What payment modes can we accept at the counter?",
-    a: "You can record Cash, UPI, Card, Bank Transfer, Cheque, Advance wallet, and split payments. It also supports dynamic/static UPI QR via Razorpay, Paytm, PhonePe, or manual UPI, plus POS card terminal adapters.",
+    q: "What GST reports and print formats are included?",
+    a: "A2Z Billing includes GSTR-1 (with 9B notes), GSTR-2B ITC reconciliation, and GSTR-3B preparation (NIC/IRP e-invoice IRN and e-way bill APIs are not included). Print formats include 58mm/80mm thermal receipts, A4, A5, Wholesale A4, PDFs, and thermal barcode labels.",
   },
   {
     q: "Can we share bills on WhatsApp and SMS?",
     a: "Yes. You can share formatted bill summaries via WhatsApp click-to-chat in English, Tamil, or Hindi (with local PDF reveal on Windows Desktop), and configure SMS gateways such as MSG91, Fast2SMS, SMSLocal, or Twilio.",
   },
   {
-    q: "How does staff access and security work?",
-    a: "Access is controlled through five roles—Owner, Manager, Cashier, Accountant, and Counter—with branch-scoped permissions and per-role module toggles so smaller shops can hide unused modules.",
-  },
-  {
-    q: "How is database backup and restore handled?",
-    a: "PostgreSQL database backup and restore are supported via dedicated CLI scripts in the server package, allowing scheduled or manual backups by your administrator.",
+    q: "How do staff roles and database backups work?",
+    a: "Access is controlled through five roles—Owner, Manager, Cashier, Accountant, and Counter—with branch-scoped permissions and per-role module toggles. PostgreSQL backup and restore are supported via dedicated CLI scripts.",
   },
 ];
 
 export const FOOTER_COLUMNS = [
   {
-    title: "Core Features",
+    title: "Product",
+    links: [
+      { label: "Overview", href: "#overview" },
+      { label: "Daily Workflow", href: "#workflow" },
+      { label: "All Features", href: "#features" },
+      { label: "Platforms", href: "#platforms" },
+      { label: "Industries", href: "#industries" },
+      { label: "FAQ", href: "#faq" },
+    ],
+  },
+  {
+    title: "Key Capabilities",
     links: [
       { label: "POS & Wholesale Billing", href: "#features" },
-      { label: "GST & Non-GST Invoicing", href: "#solutions" },
-      { label: "Inventory & Variants", href: "#solutions" },
+      { label: "GST & Non-GST Invoicing", href: "#overview" },
+      { label: "Inventory & Variants", href: "#overview" },
       { label: "Returns & Credit Notes", href: "#features" },
-      { label: "Receivables & Loyalty", href: "#features" },
-      { label: "Shifts & Day Closing", href: "#journey" },
+      { label: "OCR Supplier Invoices", href: "#features" },
+      { label: "Tailoring & Job Works", href: "#features" },
     ],
   },
   {
-    title: "Advanced Modules",
+    title: "Print & Reports",
     links: [
-      { label: "OCR Supplier Invoice Converter", href: "#growth" },
-      { label: "Tailoring & Job Works", href: "#growth" },
-      { label: "Inter-Branch Stock Transfers", href: "#features" },
-      { label: "Damaged Stock & Supplier Returns", href: "#solutions" },
-      { label: "UPI QR & Card Terminals", href: "#features" },
-      { label: "Mobile Scanner Bridge", href: "#mobile-app" },
+      { label: "58mm & 80mm Thermal", href: "#features" },
+      { label: "A4 & A5 Tax Invoices", href: "#features" },
+      { label: "Wholesale A4 Format", href: "#overview" },
+      { label: "Thermal Barcode Labels", href: "#features" },
+      { label: "GSTR-1, 2B & 3B", href: "#overview" },
+      { label: "Shifts & Day Closing", href: "#workflow" },
     ],
   },
-  {
-    title: "Industries",
-    links: [
-      { label: "Retail & Kirana Stores", href: "#industries" },
-      { label: "Textile & Apparel Shops", href: "#industries" },
-      { label: "Supermarkets", href: "#who-can-use" },
-      { label: "Wholesale & Distributors", href: "#industries" },
-      { label: "Boutiques & Tailoring", href: "#who-can-use" },
-      { label: "Multi-Branch Chains", href: "#who-can-use" },
-    ],
-  },
-  {
-    title: "Platforms & Compliance",
-    links: [
-      { label: "Web Application", href: "#platforms" },
-      { label: "Windows Desktop", href: "#platforms" },
-      { label: "Mobile App", href: "#mobile-app" },
-      { label: "GSTR-1, 2B & 3B Reports", href: "#solutions" },
-      { label: "Frequently Asked Questions", href: "#faq" },
-    ],
-  },
-];
-
-export const FOOTER_TOOLS = [
-  { label: "GST & Non-GST Calculator", href: "#solutions", icon: "calculator" },
-  { label: "Thermal 58mm / 80mm Bills", href: "#features", icon: "printer" },
-  { label: "A4 & A5 PDF Invoices", href: "#features", icon: "file-text" },
-  { label: "Wholesale A4 Invoices", href: "#growth", icon: "receipt" },
-  { label: "Barcode Label Printer", href: "#features", icon: "barcode" },
-  { label: "UPI QR Generator", href: "#features", icon: "wallet" },
-  { label: "Mobile Camera Scanner", href: "#mobile-app", icon: "smartphone" },
-  { label: "Bulk Excel Importer", href: "#solutions", icon: "file-spreadsheet" },
-];
-
-export const FOOTER_FORMATS = [
-  { label: "58mm Thermal Receipt", href: "#features" },
-  { label: "80mm Thermal Receipt", href: "#features" },
-  { label: "A4 Tax Invoice", href: "#features" },
-  { label: "A5 Invoice", href: "#features" },
-  { label: "Wholesale A4 Invoice", href: "#growth" },
-  { label: "Credit Note Format", href: "#features" },
-  { label: "GSTR-1 / 2B / 3B", href: "#solutions" },
-  { label: "Barcode Labels", href: "#features" },
 ];

@@ -4,27 +4,13 @@ import { useState } from "react";
 import { A2ZHeader } from "./A2ZHeader";
 import { DownloadModal } from "./DownloadModal";
 import { HeroSection } from "./HeroSection";
+import { ProductOverviewSection } from "./ProductOverviewSection";
+import { WorkflowAndFeaturesSection } from "./WorkflowAndFeaturesSection";
 import {
-  LocalIndiaSection,
-  JourneySection,
-  MultiDeviceSection,
-  FeaturesSection,
-} from "./StoryAndFeaturesSections";
-import {
-  BillingSolutionSection,
-  SetupSection,
-  GuideAndImpactSection,
-  SmartGrowthSection,
-  MultiLanguageSection,
-  PublicationsSection,
-} from "./SolutionsAndGrowthSections";
-import {
-  IndustriesSection,
-  MobileAppSection,
-  WhoCanUseSection,
+  PlatformsAndIndustriesSection,
   FaqSection,
   A2ZFooter,
-} from "./IndustriesFaqAndFooter";
+} from "./PlatformsIndustriesAndFaq";
 
 export function A2ZPage() {
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
@@ -40,19 +26,9 @@ export function A2ZPage() {
       <A2ZHeader onOpenDownload={openDownload} />
       <main className="flex-1">
         <HeroSection onOpenDownload={openDownload} />
-        <LocalIndiaSection />
-        <JourneySection />
-        <MultiDeviceSection />
-        <FeaturesSection />
-        <BillingSolutionSection />
-        <SetupSection />
-        <GuideAndImpactSection />
-        <SmartGrowthSection />
-        <MultiLanguageSection />
-        <PublicationsSection />
-        <IndustriesSection />
-        <MobileAppSection onOpenDownload={() => openDownload()} />
-        <WhoCanUseSection />
+        <ProductOverviewSection />
+        <WorkflowAndFeaturesSection />
+        <PlatformsAndIndustriesSection onOpenDownload={() => openDownload()} />
         <FaqSection onOpenDownload={() => openDownload()} />
       </main>
       <A2ZFooter />

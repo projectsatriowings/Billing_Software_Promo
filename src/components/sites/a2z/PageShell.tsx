@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { A2ZHeader } from "./A2ZHeader";
-import { A2ZFooter } from "./IndustriesFaqAndFooter";
+import { A2ZFooter } from "./PlatformsIndustriesAndFaq";
 import { DownloadModal } from "./DownloadModal";
 
 interface PageShellProps {
