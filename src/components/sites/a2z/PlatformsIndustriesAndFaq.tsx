@@ -297,9 +297,9 @@ export function A2ZFooter() {
               <ul className="space-y-2 text-[13.5px] text-[#E9B1C8]/85">
                 {col.links.map((link) => (
                   <li key={link.label}>
-                    <a href={link.href} className="hover:text-white transition-colors">
+                    <Link href={link.href} className="hover:text-white transition-colors">
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
