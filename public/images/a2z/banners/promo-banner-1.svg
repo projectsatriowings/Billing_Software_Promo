@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2B0B1B"/>
+      <stop offset="55%" stop-color="#551F3A"/>
+      <stop offset="100%" stop-color="#904C6B"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#14030B" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg1)"/>
+  <circle cx="1100" cy="120" r="240" fill="#E9B1C8" fill-opacity="0.16"/>
+  <circle cx="160" cy="640" r="200" fill="#CC8BA6" fill-opacity="0.14"/>
+
+  <!-- Left Copy -->
+  <rect x="76" y="108" width="276" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.14" stroke="#E9B1C8" stroke-opacity="0.4"/>
+  <text x="214" y="132" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#F9EEF3">A2Z BILLING · LIVE DEMO</text>
+
+  <text x="76" y="218" font-family="Poppins, Segoe UI, sans-serif" font-size="48" font-weight="800" fill="#FFFFFF">Faster Counter POS</text>
+  <text x="76" y="276" font-family="Poppins, Segoe UI, sans-serif" font-size="48" font-weight="800" fill="#E9B1C8">&amp; Variant Inventory</text>
+
+  <text x="76" y="336" font-family="Poppins, Segoe UI, sans-serif" font-size="20" font-weight="500" fill="#F9EEF3" fill-opacity="0.9">Built for Retail, Supermarkets &amp; Textile Stores.</text>
+  <text x="76" y="368" font-family="Poppins, Segoe UI, sans-serif" font-size="20" font-weight="500" fill="#F9EEF3" fill-opacity="0.9">GST, Thermal Printing &amp; Real-Time Stock Sync.</text>
+
+  <!-- Feature Pills -->
+  <rect x="76" y="424" width="182" height="44" rx="12" fill="#FFFFFF" fill-opacity="0.12" stroke="#E9B1C8" stroke-opacity="0.35"/>
+  <text x="167" y="451" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">✓ 58mm / 80mm / A4</text>
+
+  <rect x="272" y="424" width="186" height="44" rx="12" fill="#FFFFFF" fill-opacity="0.12" stroke="#E9B1C8" stroke-opacity="0.35"/>
+  <text x="365" y="451" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">✓ Size &amp; SKU Matrix</text>
+
+  <rect x="76" y="484" width="214" height="44" rx="12" fill="#FFFFFF" fill-opacity="0.12" stroke="#E9B1C8" stroke-opacity="0.35"/>
+  <text x="183" y="511" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">✓ GSTR-1, 2B &amp; 3B</text>
+
+  <rect x="304" y="484" width="194" height="44" rx="12" fill="#E9B1C8"/>
+  <text x="401" y="511" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="14.5" font-weight="800" fill="#371024">Book Free Demo →</text>
+
+  <text x="76" y="616" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#E9B1C8" fill-opacity="0.85">Replace with your 1280×720 (16:9) Promo Banner Image #1</text>
+
+  <!-- Right Floating Preview Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="650" y="106" width="554" height="508" rx="26" fill="#FFFFFF"/>
+    <rect x="650" y="106" width="554" height="54" rx="26" fill="#371024"/>
+    <rect x="650" y="138" width="554" height="22" fill="#371024"/>
+    <circle cx="684" cy="133" r="6" fill="#FB7185"/>
+    <circle cx="706" cy="133" r="6" fill="#FBBF24"/>
+    <circle cx="728" cy="133" r="6" fill="#34D399"/>
+    <text x="927" y="138" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#E9B1C8">A2Z Billing · Counter Terminal</text>
+
+    <!-- KPI Row -->
+    <rect x="682" y="186" width="154" height="92" rx="14" fill="#371024"/>
+    <text x="702" y="216" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#E9B1C8">TODAY'S SALES</text>
+    <text x="702" y="254" font-family="Poppins, Segoe UI, sans-serif" font-size="26" font-weight="800" fill="#FFFFFF">₹84,650</text>
+
+    <rect x="850" y="186" width="154" height="92" rx="14" fill="#FDF8FA" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="870" y="216" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#723351">BILLS ISSUED</text>
+    <text x="870" y="254" font-family="Poppins, Segoe UI, sans-serif" font-size="26" font-weight="800" fill="#371024">142</text>
+
+    <rect x="1018" y="186" width="154" height="92" rx="14" fill="#FDF8FA" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="1038" y="216" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="600" fill="#723351">SYNC STATUS</text>
+    <text x="1038" y="254" font-family="Poppins, Segoe UI, sans-serif" font-size="22" font-weight="800" fill="#1F7A4D">● Live</text>
+
+    <!-- Chart / Rows -->
+    <rect x="682" y="300" width="490" height="176" rx="16" fill="#FDF8FA" stroke="#E9B1C8" stroke-width="1.5"/>
+    <text x="706" y="332" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#371024">Split Tender &amp; GST Ready</text>
+    <rect x="706" y="354" width="442" height="44" rx="10" fill="#FFFFFF" stroke="#E9B1C8"/>
+    <text x="724" y="381" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#371024">Cotton Saree (Free Size · Sarees)</text>
+    <text x="1130" y="381" text-anchor="end" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#904C6B">₹1,000.00</text>
+    <rect x="706" y="410" width="442" height="44" rx="10" fill="#FFFFFF" stroke="#E9B1C8"/>
+    <text x="724" y="437" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" font-weight="600" fill="#371024">Boys Denim Shorts (Size 30 · HSN 6203)</text>
+    <text x="1130" y="437" text-anchor="end" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="800" fill="#904C6B">₹499.00</text>
+
+    <!-- Bottom Action -->
+    <rect x="682" y="498" width="490" height="82" rx="16" fill="#F9EEF3" stroke="#CC8BA6" stroke-width="1.5"/>
+    <text x="706" y="534" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#371024">Cash · UPI QR · Card · Split Payments</text>
+    <text x="706" y="558" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" font-weight="500" fill="#723351">Instant thermal print &amp; WhatsApp bill summary</text>
+  </g>
+</svg>

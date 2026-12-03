@@ -92,14 +92,16 @@ export default function DesktopPage() {
             </div>
 
             <div className="lg:col-span-6 flex justify-center">
-              <img
-                src="/sites/vyapar/images/Multi-Device-feature-of-Vyapar-1024x605.webp"
-                alt="Vyapar Desktop Billing Software"
-                className="w-full max-w-[560px] h-auto object-contain rounded-2xl border border-[#E9B1C8] bg-white p-2 shadow-[0_12px_32px_rgba(55,16,36,0.08)]"
-              />
+              <div className="group w-full max-w-[580px] rounded-2xl overflow-hidden shadow-[0_16px_40px_-10px_rgba(55,16,36,0.2)] hover:-translate-y-1 transition-all duration-300 ease-out">
+                  <img
+                    src="/images/a2z/real/desktop-app.jpeg"
+                    alt="A2Z Billing Windows Desktop Application"
+                    className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  />
+                </div>
+              </div>
             </div>
           </div>
-        </div>
       </section>
 
       <section className="w-full bg-white py-14 md:py-20 border-t border-[#E9B1C8]">

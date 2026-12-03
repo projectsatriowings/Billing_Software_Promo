@@ -4,13 +4,45 @@ export interface NavItem {
 }
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Overview", href: "#overview" },
-  { label: "Workflow", href: "#workflow" },
-  { label: "Features", href: "#features" },
-  { label: "Screens", href: "#screenshots" },
-  { label: "Platforms", href: "#platforms" },
-  { label: "Industries", href: "#industries" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Overview", href: "/#overview" },
+  { label: "Features", href: "/#features" },
+  { label: "Screens", href: "/#screenshots" },
+  { label: "Platforms", href: "/#platforms" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "FAQ", href: "/#faq" },
+];
+
+export interface SolutionNavLink {
+  label: string;
+  slug: string;
+  icon: string;
+}
+
+export interface SolutionMenuGroup {
+  title: string;
+  items: SolutionNavLink[];
+}
+
+export const SOLUTION_MENU_GROUPS: SolutionMenuGroup[] = [
+  {
+    title: "Business Management Solutions",
+    items: [
+      { label: "GSTR & Accounting", slug: "accounting", icon: "calculator" },
+      { label: "Inventory & Variants", slug: "inventory", icon: "layers" },
+      { label: "GST & Non-GST Invoicing", slug: "invoicing", icon: "receipt" },
+      { label: "Returns & Credit Notes", slug: "returns-credit-notes", icon: "refresh" },
+      { label: "POS & Barcode Billing", slug: "pos", icon: "barcode" },
+      { label: "OCR Supplier Bills", slug: "ocr", icon: "file-text" },
+    ],
+  },
+  {
+    title: "Industry Solutions",
+    items: [
+      { label: "Retail & Kirana", slug: "retail", icon: "store" },
+      { label: "Supermarkets & Chains", slug: "supermarket", icon: "cart" },
+      { label: "Textile & Apparel", slug: "clothing", icon: "shirt" },
+    ],
+  },
 ];
 
 export const TRUST_STRIP_ITEMS = [
@@ -56,11 +88,10 @@ export const OVERVIEW_TABS: OverviewTab[] = [
       { label: "Intra-State Tax", value: "CGST + SGST Split" },
       { label: "Inter-State Tax", value: "IGST Calculation" },
       { label: "HSN / SAC Search", value: "Built-in Local Directory" },
-      { label: "Bill Languages", value: "English · Tamil · Hindi" },
     ],
     previewHighlight: "Immutable invoices with linked Credit Notes for returns",
-    image: "/images/a2z/overview/gst-billing.svg",
-    imageAlt: "A2Z Billing GST and Non-GST tax invoice and 80mm thermal receipt preview",
+    image: "/images/a2z/real/tax-invoice-preview.jpeg",
+    imageAlt: "A2Z Billing GST Tax Invoice print and download preview",
   },
   {
     id: "inventory",
@@ -81,37 +112,37 @@ export const OVERVIEW_TABS: OverviewTab[] = [
       { label: "Bulk Operations", value: "Excel / CSV Import & Export" },
     ],
     previewHighlight: "Auto out-of-stock deactivation & reorder alerts",
-    image: "/images/a2z/overview/inventory-variants.svg",
-    imageAlt: "A2Z Billing textile variant stock matrix and EAN-13 barcode label preview",
+    image: "/images/a2z/real/product-variants.jpeg",
+    imageAlt: "A2Z Billing Product Catalogue and Size-SKU Variants Matrix",
   },
   {
     id: "pos",
-    tabLabel: "POS, Wholesale & Payments",
+    tabLabel: "POS, Checkout & Payments",
     badge: "Checkout & Receivables",
-    title: "Fast Counter POS & B2B Wholesale Billing",
+    title: "Fast Counter POS & Split Payment Billing",
     desc: "Speed up counter checkout with barcode scanning, Customer-Facing Display (CFD) sync, late-sale entry, and split payments across Cash, UPI QR, Card terminals, and customer credit.",
     points: [
       "Dynamic/static UPI QR (Razorpay, Paytm, PhonePe, manual)",
       "Card terminal adapters & Customer-Facing Display bridge",
-      "B2B wholesale directory, credit limits & advance wallets",
+      "Cash tender calculator, hold bills & customer credit",
     ],
     previewTitle: "Checkout & Payment Modes",
     previewRows: [
-      { label: "Payment Modes", value: "Cash · UPI QR · Card · Bank · Cheque" },
+      { label: "Payment Modes", value: "Cash · UPI QR · Card · Split" },
       { label: "Split Tenders", value: "Multi-mode per invoice" },
       { label: "Customer Sharing", value: "WhatsApp Click-to-Chat & SMS" },
-      { label: "Tailoring Orders", value: "Measurements & Job Works" },
+      { label: "Scanner Support", value: "USB Barcode · Camera · Phone Bridge" },
     ],
     previewHighlight: "Live Customer-Facing Display sync per billing counter",
-    image: "/images/a2z/overview/pos-payments.jpg",
-    imageAlt: "A2Z Billing desktop, mobile invoice, and instant UPI payment overview",
+    image: "/images/a2z/real/pos-terminal.jpeg",
+    imageAlt: "A2Z Billing Counter POS Billing Terminal with Barcode Scanner and Payment Settlement",
   },
   {
     id: "reports",
-    tabLabel: "GSTR & Shift Reports",
+    tabLabel: "GSTR & Sales Reports",
     badge: "Analytics & Control",
-    title: "GSTR Reporting, Shifts & Role-Based Access",
-    desc: "Keep every counter accountable with shift open/close cash reconciliation, item and bill profit tracking, and built-in GSTR-1, GSTR-2B ITC reconciliation, and GSTR-3B reports.",
+    title: "Sales Overview, GSTR Reporting & Shift Control",
+    desc: "Keep every counter accountable with live hourly sales tracking, item and bill profit margins, shift open/close cash reconciliation, and built-in GSTR-1, GSTR-2B ITC, and GSTR-3B reports.",
     points: [
       "5 roles (Owner, Manager, Cashier, Accountant, Counter)",
       "Per-role module toggles & branch-scoped permissions",
@@ -125,8 +156,8 @@ export const OVERVIEW_TABS: OverviewTab[] = [
       { label: "Database", value: "PostgreSQL with CLI Backup/Restore" },
     ],
     previewHighlight: "Role-based dashboards for Owner, Manager & Cashier",
-    image: "/images/a2z/overview/reports-shifts.svg",
-    imageAlt: "A2Z Billing GSTR-1, 2B, 3B reports and shift closing reconciliation preview",
+    image: "/images/a2z/real/sales-dashboard.jpeg",
+    imageAlt: "A2Z Billing Retail Sales Overview dashboard with hourly chart and payment modes",
   },
 ];
 
@@ -191,7 +222,7 @@ export const FEATURES: FeatureItem[] = [
   },
   {
     title: "WhatsApp & SMS Bill Sharing",
-    desc: "Share formatted bill summaries via WhatsApp click-to-chat in English, Tamil, or Hindi (with PDF reveal on Windows Desktop) and SMS gateways.",
+    desc: "Share formatted bill summaries via WhatsApp click-to-chat (with PDF reveal on Windows Desktop) and SMS gateways.",
     icon: "message",
     category: "billing",
   },
@@ -280,60 +311,75 @@ export const SCREENSHOT_SHOWCASE: ScreenshotItem[] = [
     id: "pos",
     label: "Counter POS",
     badge: "Live Counter Checkout",
-    title: "Fast Barcode POS & Split Payment Screen",
-    desc: "Search or scan EAN-13 barcodes, pick item size/colour variants, apply coupon promotions, and split bills across UPI QR, Cash, Card, or Customer Credit with live Customer-Facing Display sync.",
+    title: "Billing Terminal & Split Payment Checkout",
+    desc: "Scan barcodes via hardware scanner, camera, or Phone-as-Scanner bridge, apply quick item/bill discounts, handle exchanges or hold bills, and settle via Cash, UPI, Card, or Split tender.",
     urlLabel: "app.a2zbilling.in/pos",
-    image: "/images/a2z/screenshots/pos-counter.svg",
-    imageAlt: "A2Z Billing Counter POS and split payment screen preview",
+    image: "/images/a2z/real/pos-terminal.jpeg",
+    imageAlt: "A2Z Billing live POS Billing Terminal with Barcode Scanner and Cash/UPI/Card settlement",
     highlights: [
-      "Instant barcode lookup & hotkeys",
-      "Dynamic UPI QR + split tender support",
-      "Customer-Facing Display live sync",
+      "Open Camera & Phone as Scanner built-in",
+      "Return, Hold, Non-Inventory & Late Sale buttons",
+      "Instant cash tender & change calculator",
     ],
   },
   {
     id: "variants",
     label: "Variant Matrix",
-    badge: "Apparel & Inventory",
-    title: "Stock Ledger & Size-Colour Variant Matrix",
-    desc: "View real-time stock quantities across sizes, colours, materials, and patterns at a glance. Track low-stock alerts and print 40×20mm to 60×40mm thermal barcode labels in one click.",
-    urlLabel: "app.a2zbilling.in/inventory/variants",
-    image: "/images/a2z/screenshots/variant-inventory.jpg",
-    imageAlt: "A2Z Billing stock table and size-colour variant matrix interface",
+    badge: "Apparel & Catalogue",
+    title: "Product Catalogue & Size Variant Matrix",
+    desc: "Manage every item with HSN/SAC codes, expandable Size/SKU/Barcode variant rows, cost and selling price tracking, bulk barcode label printing, and supplier invoice import.",
+    urlLabel: "app.a2zbilling.in/products",
+    image: "/images/a2z/real/product-variants.jpeg",
+    imageAlt: "A2Z Billing Product Catalogue showing expandable Variants Matrix with Size, SKU, and Barcode",
     highlights: [
-      "Per-variant SKU, barcode & MRP",
-      "Low-stock alerts & reorder status",
-      "Bulk thermal barcode label printing",
+      "Expandable per-item Size & SKU matrix",
+      "Bulk Print Labels & Import from Supplier Invoice",
+      "Direct barcode & Excel catalog import",
+    ],
+  },
+  {
+    id: "inventory-hub",
+    label: "Inventory Hub",
+    badge: "Live Stock Control",
+    title: "Inventory Hub & Stock Movement Ledger",
+    desc: "Monitor real-time portfolio valuation, in-stock, low-stock, and out-of-stock alerts across branches, with dedicated tabs for stock movement, physical counts, damaged stock, and supplier returns.",
+    urlLabel: "app.a2zbilling.in/inventory",
+    image: "/images/a2z/real/inventory-hub.jpeg",
+    imageAlt: "A2Z Billing Inventory Hub with live portfolio valuation and restock status",
+    highlights: [
+      "Live valuation & multi-branch stock filter",
+      "Replenishment alerts & physical stock counts",
+      "Damaged stock, supplier returns & replacements",
     ],
   },
   {
     id: "invoice",
-    label: "GST & Thermal Print",
+    label: "Tax Invoice Print",
     badge: "Invoicing & Formats",
-    title: "Multi-Format GST Tax Invoice & 80mm Receipt",
-    desc: "Generate paise-exact GST and Non-GST invoices across A4, A5, Wholesale A4, 58mm, and 80mm thermal layouts in English, Tamil, or Hindi—ready for silent printing or WhatsApp sharing.",
+    title: "GST Tax Invoice Print & PDF Download",
+    desc: "Generate clean, compliant Tax Invoices with HSN/SAC breakup, CGST & SGST summary, amount in words, and one-click A4 print or PDF download.",
     urlLabel: "app.a2zbilling.in/invoices/preview",
-    image: "/images/a2z/screenshots/gst-invoice.svg",
-    imageAlt: "A2Z Billing GST A4 tax invoice and 80mm thermal receipt preview",
+    image: "/images/a2z/real/tax-invoice-preview.jpeg",
+    imageAlt: "A2Z Billing Tax Invoice preview modal with Print A4 Invoice and Download Invoice",
     highlights: [
-      "CGST/SGST & IGST with HSN/SAC lookup",
-      "English, Tamil & Hindi bill templates",
-      "A4 PDF reveal & WhatsApp summary",
+      "HSN code & CGST/SGST tax summary table",
+      "Print A4 Invoice & Download PDF in one click",
+      "Supports 58mm/80mm thermal, A4 & A5 formats",
     ],
   },
   {
-    id: "gstr",
-    label: "GSTR & Shifts",
-    badge: "Reports & Closing",
-    title: "GSTR-1 / 2B / 3B Reports & Shift Reconciliation",
-    desc: "Monitor monthly revenue, item-wise profit margins, and GST liabilities from the owner dashboard while reconciling every cashier shift by cash denomination.",
-    urlLabel: "app.a2zbilling.in/reports/gstr",
-    image: "/images/a2z/screenshots/gstr-dashboard.jpg",
-    imageAlt: "A2Z Billing GSTR reports and shift cash reconciliation dashboard",
+    id: "dashboard",
+    label: "Sales Analytics",
+    badge: "Owner Dashboard",
+    title: "Today's Retail Sales Overview & Profit Tracking",
+    desc: "Track daily revenue, bill count, average bill value, gross profit margin, hourly peak sales trends, payment mode split, and active billing counters in real time.",
+    urlLabel: "app.a2zbilling.in/dashboard",
+    image: "/images/a2z/real/sales-dashboard.jpeg",
+    imageAlt: "A2Z Billing Retail Sales Overview dashboard with hourly sales chart and payment donut",
     highlights: [
-      "GSTR-1, GSTR-2B ITC & GSTR-3B exports",
-      "Item & bill-wise profit margin charts",
-      "Denomination-verified shift closing",
+      "Live hourly Bills, Sales & Profit trend chart",
+      "Collection breakdown by Cash, UPI & Card",
+      "Per-counter status & reconciliation alerts",
     ],
   },
 ];
@@ -344,64 +390,55 @@ export const PLATFORMS = [
     subtitle: "Any Modern Browser",
     desc: "Access your billing, inventory, and reports from any counter PC or back-office browser connected to your central server.",
     icon: "monitor-smartphone",
-    image: "/images/a2z/platforms/web-app.jpg",
-    imageAlt: "A2Z Billing web application running in a modern browser with cloud sync",
+    image: "/images/a2z/real/sales-dashboard.jpeg",
+    imageAlt: "A2Z Billing Web Application Retail Sales Dashboard",
+    isPortrait: false,
   },
   {
     title: "Windows Desktop",
     subtitle: "Electron Desktop App",
     desc: "Dedicated Windows desktop client with silent thermal receipt printing and direct local PDF reveal for WhatsApp bill sharing.",
     icon: "monitor",
-    image: "/images/a2z/platforms/windows-desktop.svg",
-    imageAlt: "A2Z Billing Windows desktop client with 80mm silent thermal printing",
+    image: "/images/a2z/real/desktop-app.jpeg",
+    imageAlt: "A2Z Billing Windows Desktop application running the Billing Terminal",
+    isPortrait: false,
   },
   {
     title: "Mobile App & Scanner",
     subtitle: "Android App + Camera Bridge",
     desc: "Run the Android Mobile App or pair your phone camera to your POS counter over LAN or tunnel for instant barcode scanning.",
     icon: "smartphone",
-    image: "/images/a2z/platforms/mobile-scanner.svg",
-    imageAlt: "A2Z Billing Android app and wireless barcode camera bridge",
+    image: "/images/a2z/real/mobile-scanner.jpeg",
+    imageAlt: "A2Z Billing Mobile App with Live Camera Barcode Scanner and Phone as Scanner bridge",
+    isPortrait: true,
   },
 ];
 
 export const BUSINESS_TYPES = [
   {
-    title: "Textile & Apparel Stores",
-    desc: "Size, colour, material, and pattern variants, size-ratio purchase inwarding, thermal barcode labels, and damaged stock tracking.",
-    icon: "shirt",
-  },
-  {
     title: "Retail & Kirana Stores",
+    slug: "retail",
     desc: "Fast barcode checkout, GST and non-GST bills, split Cash/UPI/Card payments, customer credit balances, and daily shift closing.",
     icon: "store",
   },
   {
     title: "Supermarkets & Chains",
+    slug: "supermarket",
     desc: "High-volume counter POS, EAN-13 scanning, promotion coupons, Customer-Facing Display sync, and inter-branch stock transfers.",
     icon: "cart",
   },
   {
-    title: "Wholesalers & Distributors",
-    desc: "Dedicated B2B customer directory, Wholesale A4 tax invoices, credit limits, receivables, payables, and supplier returns.",
-    icon: "building",
-  },
-  {
-    title: "Boutiques & Tailoring",
-    desc: "Store customer measurements, manage tailoring orders and worker job works, and process exchanges or credit notes cleanly.",
-    icon: "sparkles",
-  },
-  {
-    title: "Electronics & Hardware",
-    desc: "HSN/SAC lookup, item-wise MRP and margin tracking, supplier invoice OCR inwarding, and A4/A5 tax invoice printing.",
-    icon: "wrench",
+    title: "Textile & Apparel Stores",
+    slug: "clothing",
+    desc: "Size, colour, material, and pattern variants, size-ratio purchase inwarding, thermal barcode labels, and damaged stock tracking.",
+    icon: "shirt",
   },
 ];
 
 export const FAQS = [
   {
     q: "What is A2Z Billing software?",
-    a: "A2Z Billing is a POS, inventory, and GST billing platform built for retail stores, supermarkets, textile/apparel shops, and wholesalers. It handles invoicing, stock tracking, customer receivables, supplier purchases, and GST reports in one system.",
+    a: "A2Z Billing is a POS, inventory, and GST billing platform built for retail stores, supermarkets, and textile & apparel shops. It handles invoicing, stock tracking, customer receivables, supplier purchases, and GST reports in one system.",
   },
   {
     q: "Does A2Z Billing support both GST and Non-GST billing?",
@@ -425,7 +462,7 @@ export const FAQS = [
   },
   {
     q: "Can we share bills on WhatsApp and SMS?",
-    a: "Yes. You can share formatted bill summaries via WhatsApp click-to-chat in English, Tamil, or Hindi (with local PDF reveal on Windows Desktop), and configure SMS gateways such as MSG91, Fast2SMS, SMSLocal, or Twilio.",
+    a: "Yes. You can share formatted bill summaries via WhatsApp click-to-chat (with local PDF reveal on Windows Desktop), and configure SMS gateways such as MSG91, Fast2SMS, SMSLocal, or Twilio.",
   },
   {
     q: "How do staff roles and database backups work?",
@@ -433,39 +470,67 @@ export const FAQS = [
   },
 ];
 
+export interface PromoBannerItem {
+  id: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  image: string;
+  imageAlt: string;
+}
+
+export const PROMO_BANNERS: PromoBannerItem[] = [
+  {
+    id: "banner-1",
+    badge: "Limited Demo Offer",
+    title: "See A2Z Billing Live for Your Store",
+    subtitle: "Get a personalized walkthrough for your retail, supermarket, or textile counter.",
+    ctaLabel: "Request Free Demo",
+    image: "/images/a2z/banners/promo-banner-1.jpg",
+    imageAlt: "A2Z Billing Smart GST Billing and POS Software promo banner",
+  },
+  {
+    id: "banner-2",
+    badge: "All-in-One POS",
+    title: "Fast GST Invoicing, Stock & Multi-Store POS",
+    subtitle: "Book a guided walkthrough with barcode scanning, thermal print, and live sync.",
+    ctaLabel: "Book Walkthrough",
+    image: "/images/a2z/banners/promo-banner-2.jpg",
+    imageAlt: "A2Z Billing All-in-One Billing and Inventory promo banner",
+  },
+];
+
 export const FOOTER_COLUMNS = [
   {
     title: "Product",
     links: [
-      { label: "Overview", href: "#overview" },
-      { label: "Daily Workflow", href: "#workflow" },
-      { label: "All Features", href: "#features" },
-      { label: "Product Screens", href: "#screenshots" },
-      { label: "Platforms", href: "#platforms" },
-      { label: "Industries", href: "#industries" },
-      { label: "FAQ", href: "#faq" },
+      { label: "Overview", href: "/#overview" },
+      { label: "Daily Workflow", href: "/#workflow" },
+      { label: "All Features", href: "/#features" },
+      { label: "Product Screens", href: "/#screenshots" },
+      { label: "Platforms", href: "/#platforms" },
+      { label: "Plans & Pricing", href: "/pricing" },
+      { label: "FAQ", href: "/#faq" },
     ],
   },
   {
-    title: "Key Capabilities",
+    title: "Business Solutions",
     links: [
-      { label: "POS & Wholesale Billing", href: "#features" },
-      { label: "GST & Non-GST Invoicing", href: "#overview" },
-      { label: "Inventory & Variants", href: "#overview" },
-      { label: "Returns & Credit Notes", href: "#features" },
-      { label: "OCR Supplier Invoices", href: "#features" },
-      { label: "Tailoring & Job Works", href: "#features" },
+      { label: "POS & Barcode Billing", href: "/solutions/pos" },
+      { label: "GST & Non-GST Invoicing", href: "/solutions/invoicing" },
+      { label: "Inventory & Variants", href: "/solutions/inventory" },
+      { label: "Returns & Credit Notes", href: "/solutions/returns-credit-notes" },
+      { label: "OCR Supplier Invoices", href: "/solutions/ocr" },
+      { label: "GSTR & Accounting", href: "/solutions/accounting" },
     ],
   },
   {
-    title: "Print & Reports",
+    title: "Industry Solutions",
     links: [
-      { label: "58mm & 80mm Thermal", href: "#features" },
-      { label: "A4 & A5 Tax Invoices", href: "#features" },
-      { label: "Wholesale A4 Format", href: "#overview" },
-      { label: "Thermal Barcode Labels", href: "#features" },
-      { label: "GSTR-1, 2B & 3B", href: "#overview" },
-      { label: "Shifts & Day Closing", href: "#workflow" },
+      { label: "Retail & Kirana", href: "/solutions/retail" },
+      { label: "Supermarkets & Chains", href: "/solutions/supermarket" },
+      { label: "Textile & Apparel", href: "/solutions/clothing" },
     ],
   },
 ];

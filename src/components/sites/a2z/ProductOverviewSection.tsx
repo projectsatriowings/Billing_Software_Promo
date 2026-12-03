@@ -32,7 +32,7 @@ export function ProductOverviewSection() {
             One Platform for Billing, Inventory, Variants &amp; GST
           </h2>
           <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85 leading-relaxed">
-            Built for retail shops, supermarkets, textile &amp; apparel stores, and wholesalers,
+            Built for retail shops, supermarkets, and textile &amp; apparel stores,
             A2Z Billing connects counter POS, back-office stock, supplier inwarding, and GST
             reporting in a single live PostgreSQL system.
           </p>
@@ -64,11 +64,10 @@ export function ProductOverviewSection() {
                 key={tab.id}
                 type="button"
                 onClick={() => setActiveIdx(idx)}
-                className={`px-4 sm:px-5 py-2.5 rounded-full text-[13.5px] sm:text-[14px] font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${
-                  active
+                className={`px-4 sm:px-5 py-2.5 rounded-full text-[13.5px] sm:text-[14px] font-semibold transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${active
                     ? "bg-[#904C6B] text-white shadow-[0_4px_14px_rgba(114,51,81,0.28)]"
                     : "bg-white text-[#551F3A] border border-[#CC8BA6] hover:border-[#904C6B] hover:bg-[#F9EEF3]/60"
-                }`}
+                  }`}
               >
                 {tab.tabLabel}
               </button>
@@ -99,7 +98,10 @@ export function ProductOverviewSection() {
             </ul>
 
             {/* Compact Spec Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+            <div
+              className={`grid grid-cols-1 gap-2.5 pt-2 ${current.previewRows.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"
+                }`}
+            >
               {current.previewRows.map((row) => (
                 <div
                   key={row.label}
@@ -114,34 +116,18 @@ export function ProductOverviewSection() {
             </div>
           </div>
 
-          {/* Framed Product Visual Card */}
+          {/* Clean Product Screenshot */}
           <div className="lg:col-span-6">
-            <div className="group bg-white border border-[#CC8BA6]/70 rounded-2xl overflow-hidden shadow-[0_14px_34px_-10px_rgba(55,16,36,0.12)] hover:border-[#904C6B] hover:shadow-[0_18px_40px_-10px_rgba(144,76,107,0.22)] transition-all duration-300 ease-out">
-              <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-[#E9B1C8]/60 bg-[#FDF8FA]">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#904C6B]" />
-                  <span className="text-[13.5px] font-bold text-[#371024]">
-                    {current.previewTitle}
-                  </span>
-                </div>
-                <span className="text-[11px] font-semibold text-[#723351] bg-[#E9B1C8]/35 px-2.5 py-0.5 rounded-full">
-                  Live Module
-                </span>
-              </div>
-              <div className="relative overflow-hidden bg-[#FDF8FA]">
+            <div className="group rounded-2xl overflow-hidden shadow-[0_16px_40px_-10px_rgba(55,16,36,0.2)] hover:-translate-y-1 hover:shadow-[0_22px_48px_-10px_rgba(144,76,107,0.28)] transition-all duration-300 ease-out">
                 <img
                   src={current.image}
                   alt={current.imageAlt}
-                  className="w-full aspect-[16/11] object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
-              </div>
-              <div className="px-4 sm:px-5 py-3 bg-[#F9EEF3]/70 border-t border-[#E9B1C8]/60 text-[12.5px] font-semibold text-[#723351]">
-                {current.previewHighlight}
               </div>
             </div>
           </div>
         </div>
-      </div>
     </section>
   );
 }
