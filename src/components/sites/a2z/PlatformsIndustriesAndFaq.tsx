@@ -38,51 +38,16 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
                 key={p.title}
                 className="group bg-white border border-[#E9B1C8] rounded-3xl overflow-hidden shadow-[0_6px_22px_rgba(55,16,36,0.06)] hover:-translate-y-1.5 hover:border-[#904C6B] hover:shadow-[0_18px_38px_-10px_rgba(144,76,107,0.24)] transition-all duration-300 ease-out flex flex-col"
               >
-                <div className="relative bg-gradient-to-br from-[#2B0B1B] via-[#551F3A] to-[#904C6B] border-b border-[#E9B1C8]/60 overflow-hidden aspect-[16/10] flex items-center justify-center p-4">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -top-10 -right-10 w-32 h-32 rounded-full bg-[#E9B1C8]/25 blur-2xl"
+                <div className="overflow-hidden border-b border-[#E9B1C8]/60 aspect-[16/10] bg-[#FDF8FA] flex items-center justify-center">
+                  <img
+                    src={p.image}
+                    alt={p.imageAlt}
+                    className={
+                      p.isPortrait
+                        ? "h-full w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-105"
+                        : "w-full h-full object-cover object-top block transition-transform duration-500 ease-out group-hover:scale-105"
+                    }
                   />
-                  {p.isPortrait ? (
-                    <div className="relative flex items-center justify-center gap-3 h-full">
-                      <div className="relative h-full max-h-[190px] rounded-[20px] bg-[#19050F] p-1.5 ring-1 ring-[#E9B1C8]/45 shadow-[0_16px_32px_-8px_rgba(10,2,6,0.65)] transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-105 group-hover:-rotate-1 flex flex-col items-center">
-                        <span className="w-8 h-1 rounded-full bg-white/25 mb-1 shrink-0" />
-                        <img
-                          src={p.image}
-                          alt={p.imageAlt}
-                          className="h-full w-auto max-w-full object-contain rounded-[13px] bg-white"
-                        />
-                      </div>
-                      <div className="hidden sm:flex flex-col gap-1.5 bg-white/15 backdrop-blur-md border border-white/20 rounded-xl px-3 py-2 text-white shadow-lg">
-                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#E9B1C8]">
-                          Live Bridge
-                        </span>
-                        <span className="text-[11.5px] font-semibold leading-tight">
-                          Camera Barcode
-                          <br />
-                          to POS Sync
-                        </span>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="relative w-full rounded-xl overflow-hidden bg-white ring-1 ring-white/25 shadow-[0_16px_34px_-8px_rgba(10,2,6,0.55)] transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.03]">
-                      <div className="flex items-center justify-between px-2.5 py-1.5 bg-[#1E0712] border-b border-white/10">
-                        <div className="flex items-center gap-1">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#FB7185]" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#FBBF24]" />
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
-                        </div>
-                        <span className="text-[9.5px] font-medium text-[#E9B1C8]/90">
-                          {p.subtitle}
-                        </span>
-                      </div>
-                      <img
-                        src={p.image}
-                        alt={p.imageAlt}
-                        className="w-full h-auto block"
-                      />
-                    </div>
-                  )}
                 </div>
                 <div className="p-6 sm:p-7 space-y-3 flex-1 flex flex-col">
                   <div className="flex items-center gap-3.5">

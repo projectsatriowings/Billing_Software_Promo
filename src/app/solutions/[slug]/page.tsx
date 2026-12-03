@@ -64,32 +64,16 @@ export default function SolutionDetailPage({
                 </div>
 
                 <div className="lg:col-span-6 flex justify-center">
-                  <div className="group relative w-full max-w-[560px] rounded-3xl p-3 sm:p-4 bg-gradient-to-br from-[#280919] via-[#551F3A] to-[#904C6B] shadow-[0_22px_48px_-14px_rgba(55,16,36,0.38)] overflow-hidden">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute -top-16 -right-14 w-44 h-44 rounded-full bg-[#E9B1C8]/25 blur-3xl"
-                    />
-                    <div className="relative rounded-2xl overflow-hidden bg-white ring-1 ring-white/25 shadow-[0_16px_38px_-10px_rgba(15,3,9,0.55)] transition-transform duration-500 ease-out group-hover:-translate-y-1">
-                      <div className="flex items-center justify-between px-3.5 py-2 bg-[#1E0712] text-white border-b border-white/10">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#FB7185]" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#FBBF24]" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#34D399]" />
-                        </div>
-                        <span className="text-[11px] font-medium text-[#E9B1C8]">
-                          app.a2zbilling.in/{page.slug}
-                        </span>
-                      </div>
+                  <div className="group w-full max-w-[560px] rounded-2xl overflow-hidden shadow-[0_16px_40px_-10px_rgba(55,16,36,0.2)] hover:-translate-y-1 transition-all duration-300 ease-out">
                       <img
                         src={page.heroImage}
                         alt={page.title}
-                        className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                        className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                       />
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
           </section>
 
           {/* Key Capabilities */}
@@ -158,18 +142,16 @@ export default function SolutionDetailPage({
                           <Link
                             key={item.slug}
                             href={`/solutions/${item.slug}`}
-                            className={`group flex items-center gap-3 p-2.5 rounded-xl border transition-all duration-200 ${
-                              isCurrent
+                            className={`group flex items-center gap-3 p-2.5 rounded-xl border transition-all duration-200 ${isCurrent
                                 ? "bg-[#904C6B] border-[#904C6B] text-white"
                                 : "bg-[#FDF8FA] border-[#E9B1C8]/70 text-[#371024] hover:border-[#904C6B] hover:bg-[#F9EEF3]"
-                            }`}
+                              }`}
                           >
                             <span
-                              className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
-                                isCurrent
+                              className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${isCurrent
                                   ? "bg-white/20 text-white"
                                   : "bg-[#E9B1C8]/35 text-[#904C6B] group-hover:bg-[#904C6B] group-hover:text-white"
-                              }`}
+                                }`}
                             >
                               <ThemedIcon name={item.icon} className="w-4 h-4" />
                             </span>

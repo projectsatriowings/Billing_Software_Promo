@@ -92,22 +92,16 @@ export default function DesktopPage() {
             </div>
 
             <div className="lg:col-span-6 flex justify-center">
-              <div className="group relative w-full max-w-[580px] rounded-3xl p-3 sm:p-4 bg-gradient-to-br from-[#280919] via-[#551F3A] to-[#904C6B] shadow-[0_22px_48px_-14px_rgba(55,16,36,0.38)] overflow-hidden">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-14 -right-14 w-44 h-44 rounded-full bg-[#E9B1C8]/25 blur-3xl"
-                />
-                <div className="relative rounded-2xl overflow-hidden bg-white ring-1 ring-white/25 shadow-[0_16px_38px_-10px_rgba(15,3,9,0.55)] transition-transform duration-500 ease-out group-hover:-translate-y-1">
+              <div className="group w-full max-w-[580px] rounded-2xl overflow-hidden shadow-[0_16px_40px_-10px_rgba(55,16,36,0.2)] hover:-translate-y-1 transition-all duration-300 ease-out">
                   <img
                     src="/images/a2z/real/desktop-app.jpeg"
                     alt="A2Z Billing Windows Desktop Application"
-                    className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                    className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                   />
                 </div>
               </div>
             </div>
           </div>
-        </div>
       </section>
 
       <section className="w-full bg-white py-14 md:py-20 border-t border-[#E9B1C8]">

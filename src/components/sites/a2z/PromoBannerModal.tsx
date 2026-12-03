@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Sparkles, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { PROMO_BANNERS } from "./data";
 
 const FIRST_POPUP_DELAY_MS = 10_000; // 10 seconds after opening
@@ -88,7 +88,7 @@ export function PromoBannerModal({
       <div
         key={banner.id}
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[400px] sm:max-w-[560px] md:max-w-[680px] max-h-[92dvh] overflow-y-auto rounded-2xl sm:rounded-3xl bg-white border border-[#E9B1C8] shadow-[0_28px_64px_-12px_rgba(27,6,17,0.55)] animate-in fade-in zoom-in-95 duration-300"
+        className="relative w-full max-w-[400px] sm:max-w-[560px] md:max-w-[680px] max-h-[92dvh] overflow-hidden rounded-2xl sm:rounded-3xl shadow-[0_28px_64px_-12px_rgba(27,6,17,0.55)] animate-in fade-in zoom-in-95 duration-300"
       >
         {/* Close Button */}
         <button
@@ -100,46 +100,23 @@ export function PromoBannerModal({
           <X className="w-4.5 h-4.5" />
         </button>
 
-        {/* Clickable 16:9 Promo Image */}
+        {/* Image Only (Click anywhere to Request Demo) */}
         <button
           type="button"
           onClick={handleRequestDemo}
           aria-label={`${banner.title} — ${banner.ctaLabel}`}
-          className="group block w-full overflow-hidden bg-[#2B0B1B] cursor-pointer focus:outline-none"
+          className="group relative block w-full overflow-hidden cursor-pointer focus:outline-none"
         >
           <img
             src={banner.image}
             alt={banner.imageAlt}
-            className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+            className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.015]"
           />
+          <span className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#904C6B] group-hover:bg-[#723351] text-white font-semibold text-[13px] sm:text-[14px] shadow-[0_8px_20px_rgba(27,6,17,0.35)] transition-all duration-200">
+            <span>{banner.ctaLabel}</span>
+            <ArrowRight className="w-4 h-4" />
+          </span>
         </button>
-
-        {/* Bottom Action Bar */}
-        <div className="p-4 sm:p-5 bg-gradient-to-r from-[#FDF8FA] to-[#F9EEF3] border-t border-[#E9B1C8]/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
-          <div className="space-y-1 min-w-0">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#723351] bg-[#E9B1C8]/40 px-2.5 py-0.5 rounded-full">
-              <Sparkles className="w-3 h-3 text-[#904C6B]" />
-              <span>{banner.badge}</span>
-            </span>
-            <h3 className="text-[16px] sm:text-[18px] font-extrabold text-[#371024] leading-snug">
-              {banner.title}
-            </h3>
-            <p className="text-[12.5px] sm:text-[13px] text-[#551F3A]/85 leading-snug">
-              {banner.subtitle}
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={handleRequestDemo}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[14px] shadow-[0_6px_16px_rgba(114,51,81,0.28)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer whitespace-nowrap"
-            >
-              <span>{banner.ctaLabel}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );
