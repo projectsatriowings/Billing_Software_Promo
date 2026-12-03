@@ -516,6 +516,10 @@ export const ATRIOWINGS_TOOLS_LINKS: FooterLink[] = [
     label: "Discount & Profit Impact Analyzer",
     href: "/tools/discount-profit-impact-analyzer",
   },
+  {
+    label: "Daily Cash & UPI Reconciliation",
+    href: "/tools/daily-cash-upi-reconciliation",
+  },
 ];
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
