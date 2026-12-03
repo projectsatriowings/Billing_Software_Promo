@@ -13,7 +13,6 @@ import {
 } from "@/lib/tools/discountProfitEngine";
 import { DiscountProfitResults } from "./DiscountProfitResults";
 import {
-  FORMULA_EXPLANATIONS,
   HOW_TO_USE_STEPS,
   TOOL_FAQS,
 } from "./discountProfitContent";
@@ -454,44 +453,6 @@ export function DiscountProfitAnalyzerClient() {
                       <h3 className="text-[17px] font-bold text-[#371024] mb-2">{step.title}</h3>
                       <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{step.desc}</p>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-
-          {/* Formula Explanation */}
-          <section className="w-full bg-[#FDF8FA] py-14 md:py-18 border-t border-[#E9B1C8] print:hidden">
-            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-              <div className="text-center max-w-[760px] mx-auto mb-10 space-y-3">
-                <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-white border border-[#E9B1C8] px-3.5 py-1 rounded-full">
-                  Transparent Math
-                </span>
-                <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
-                  How Discount &amp; Profit Margins Are Calculated
-                </h2>
-                <p className="text-[15px] text-[#551F3A]/85">
-                  Every calculation follows standard retail accounting formulas so you can double
-                  check your margins and break-even limits with confidence.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {FORMULA_EXPLANATIONS.map((item) => (
-                  <div
-                    key={item.title}
-                    className="bg-white border border-[#E9B1C8] rounded-2xl p-6 space-y-3 shadow-[0_2px_10px_rgba(55,16,36,0.03)]"
-                  >
-                    <h3 className="text-[17px] font-bold text-[#371024]">{item.title}</h3>
-                    <div className="rounded-xl bg-[#F9EEF3] border border-[#E9B1C8] px-4 py-2.5 text-[13px] font-semibold text-[#551F3A] font-mono overflow-x-auto">
-                      {item.formula}
-                    </div>
-                    <p className="text-[13.5px] text-[#551F3A]/85 leading-relaxed">
-                      {item.explanation}
-                    </p>
-                    <p className="text-[13px] font-medium text-[#723351] bg-[#FDF8FA] border border-[#E9B1C8]/60 rounded-xl px-3.5 py-2">
-                      <strong>Example:</strong> {item.example}
-                    </p>
                   </div>
                 ))}
               </div>

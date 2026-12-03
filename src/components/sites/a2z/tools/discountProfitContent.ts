@@ -5,13 +5,6 @@ export interface ToolStep {
   desc: string;
 }
 
-export interface FormulaItem {
-  title: string;
-  formula: string;
-  explanation: string;
-  example: string;
-}
-
 export interface ToolFaqItem {
   q: string;
   a: string;
@@ -41,37 +34,6 @@ export const HOW_TO_USE_STEPS: ToolStep[] = [
     phase: "Step 4",
     title: "Review & Export Impact",
     desc: "Click Calculate Profit Impact to inspect margins, break-even limits, 5%–25% comparisons, and download or print a PDF summary.",
-  },
-];
-
-export const FORMULA_EXPLANATIONS: FormulaItem[] = [
-  {
-    title: "Discount Amount & Final Selling Price",
-    formula: "Final Price = Original Price − (Original Price × Discount % ÷ 100)",
-    explanation:
-      "Shows the exact rupee reduction per unit and the net price your customer pays after the discount is applied.",
-    example: "On a ₹1,000 item with a 20% discount: ₹1,000 − ₹200 = ₹800 final selling price.",
-  },
-  {
-    title: "Profit Per Unit After Discount",
-    formula: "Profit After Discount = Final Selling Price − Purchase Cost",
-    explanation:
-      "Measures the actual rupee profit you keep on each unit sold after deducting your purchase cost from the discounted price.",
-    example: "With ₹800 final price and ₹600 purchase cost: ₹800 − ₹600 = ₹200 profit per unit.",
-  },
-  {
-    title: "Profit Margin vs. Markup",
-    formula: "Margin % = (Profit ÷ Selling Price) × 100  |  Markup % = (Profit ÷ Purchase Cost) × 100",
-    explanation:
-      "Profit margin expresses profit as a share of the selling price, while markup expresses profit as a percentage added over your purchase cost.",
-    example: "₹200 profit on ₹800 selling price = 25% margin, while ₹200 over ₹600 cost = 33.33% markup.",
-  },
-  {
-    title: "Maximum Discount Without Loss",
-    formula: "Max Discount % = ((Original Price − Purchase Cost) ÷ Original Price) × 100",
-    explanation:
-      "Identifies the break-even discount ceiling. Offering a discount higher than this percentage drops your selling price below purchase cost.",
-    example: "For ₹600 cost and ₹1,000 price: ((1,000 − 600) ÷ 1,000) × 100 = 40% maximum discount.",
   },
 ];
 
