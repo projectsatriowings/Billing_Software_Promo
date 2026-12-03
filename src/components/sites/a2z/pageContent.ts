@@ -181,7 +181,7 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
   retail: {
     slug: "retail",
     category: "Industry Solutions",
-    title: "Retail & Kirana Store Billing Software",
+    title: "Retail Store Billing Software",
     subtitle: "Fast barcode checkout, GST/Non-GST billing, customer credit, and shift closing.",
     description:
       "Run daily counter operations smoothly whether you operate a single neighbourhood store or multiple retail counters. Handle barcode billing, split UPI/Cash payments, customer advance wallets, and end-of-day cash reconciliation.",

@@ -2,24 +2,24 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Handshake, TrendingUp, Headphones, Award } from "lucide-react";
+import { Award, CheckCircle2, Handshake, Headphones, Loader2, TrendingUp } from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
 
 const BENEFITS = [
   {
     icon: TrendingUp,
     title: "Recurring Commissions",
-    desc: "Earn attractive margins on every new license sale and yearly renewal across your territory.",
+    desc: "Earn attractive margins on every new store onboarding and yearly renewal across your territory.",
   },
   {
     icon: Headphones,
-    title: "Dedicated Partner Manager",
-    desc: "Get marketing collateral, product demos, and priority onboarding support for your clients.",
+    title: "Dedicated Partner Support",
+    desc: "Get marketing collateral, guided product demos, and priority onboarding support for your clients.",
   },
   {
     icon: Award,
-    title: "Trusted by 1.5 Cr+ Businesses",
-    desc: "Represent India's highest-rated GST billing software with strong brand recognition.",
+    title: "Built for Retail, Supermarkets & Textiles",
+    desc: "Offer a specialized POS, GST, and variant inventory platform tailored to high-demand Indian stores.",
   },
 ];
 
@@ -27,12 +27,51 @@ export default function PartnerPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!name.trim() || phone.replace(/\D/g, "").length < 10) return;
-    setSubmitted(true);
+    const cleaned = phone.replace(/\D/g, "");
+    if (!name.trim() || cleaned.length < 10) {
+      setError("Please enter your name and a valid 10-digit mobile number.");
+      return;
+    }
+
+    setError("");
+    setSending(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "partner",
+          name: name.trim(),
+          phone: cleaned,
+          city: city.trim(),
+          sourcePage: "/partner",
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        setError(data.error || "Unable to send application right now. Please try again.");
+        setSending(false);
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError("Network error while sending application. Please try again.");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -51,14 +90,14 @@ export default function PartnerPage() {
             <div className="lg:col-span-6 space-y-5">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E9B1C8]/35 border border-[#CC8BA6] text-[#723351] text-[13px] font-semibold">
                 <Handshake className="w-4 h-4" />
-                <span>Vyapar Channel Partner Program</span>
+                <span>A2Z Billing Partner Program</span>
               </span>
               <h1 className="text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-[1.15]">
-                Grow Your Income by Partnering with Vyapar
+                Grow Your Income by Partnering with A2Z Billing
               </h1>
               <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-relaxed">
-                Join 5,000+ Chartered Accountants, IT resellers, POS hardware dealers, and
-                business consultants helping Indian MSMEs digitize their billing.
+                Partner with us as a Chartered Accountant, IT reseller, POS hardware dealer, or
+                business consultant helping retail, supermarket, and textile stores digitize billing.
               </p>
 
               <div className="space-y-4 pt-2">
@@ -84,11 +123,10 @@ export default function PartnerPage() {
                 {!submitted ? (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <h2 className="text-[22px] font-bold text-[#371024]">
-                      Become a Vyapar Partner
+                      Become an A2Z Billing Partner
                     </h2>
                     <p className="text-[13.5px] text-[#723351]">
-                      Fill in your details and our partner onboarding team will reach out within 24
-                      hours.
+                      Fill in your details and our partner onboarding team will reach out shortly.
                     </p>
 
                     <div>
@@ -128,27 +166,33 @@ export default function PartnerPage() {
                         type="text"
                         value={city}
                         onChange={(e) => setCity(e.target.value)}
-                        placeholder="e.g. Jaipur, Rajasthan"
+                        placeholder="e.g. Chennai, Tamil Nadu"
                         className="w-full px-3.5 py-2.5 rounded-xl border border-[#CC8BA6] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
                       />
                     </div>
 
+                    {error && (
+                      <p className="text-[12.5px] text-[#723351] bg-[#F9EEF3] border border-[#CC8BA6] rounded-xl px-3 py-2 font-medium">
+                        {error}
+                      </p>
+                    )}
+
                     <button
                       type="submit"
-                      className="w-full py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] transition-colors cursor-pointer"
+                      disabled={sending}
+                      className="w-full py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] disabled:opacity-65 text-white font-semibold text-[15px] transition-colors flex items-center justify-center gap-2 cursor-pointer"
                     >
-                      Submit Partner Application
+                      {sending && <Loader2 className="w-4 h-4 animate-spin" />}
+                      <span>{sending ? "Sending Application..." : "Submit Partner Application"}</span>
                     </button>
                   </form>
                 ) : (
                   <div className="text-center py-8 space-y-3">
                     <CheckCircle2 className="w-12 h-12 text-[#904C6B] mx-auto" />
-                    <h2 className="text-[22px] font-bold text-[#371024]">
-                      Application Received!
-                    </h2>
+                    <h2 className="text-[22px] font-bold text-[#371024]">Application Sent!</h2>
                     <p className="text-[14px] text-[#551F3A]/85">
-                      Thank you, <strong>{name}</strong>. Our regional partner manager will contact
-                      you at <strong>+91 {phone}</strong> shortly.
+                      Thank you, <strong>{name}</strong>. Your partner application was emailed to
+                      our team and we will contact you at <strong>+91 {phone}</strong> shortly.
                     </p>
                   </div>
                 )}
