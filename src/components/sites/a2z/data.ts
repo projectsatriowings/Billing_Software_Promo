@@ -535,6 +535,10 @@ export const ATRIOWINGS_TOOLS_LINKS: FooterLink[] = [
     label: "MRP & Discount Calculator",
     href: "/tools/mrp-discount-calculator",
   },
+  {
+    label: "Barcode & Product Label Studio",
+    href: "/tools/barcode-label-studio",
+  },
 ];
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
