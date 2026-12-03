@@ -1,12 +1,24 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { KEY_HIGHLIGHTS, OVERVIEW_TABS } from "./data";
+
+const TAB_AUTO_SCROLL_MS = 5000;
 
 export function ProductOverviewSection() {
   const [activeIdx, setActiveIdx] = useState(0);
   const current = OVERVIEW_TABS[activeIdx];
+
+  useEffect(() => {
+    if (OVERVIEW_TABS.length <= 1) return;
+
+    const timer = window.setTimeout(() => {
+      setActiveIdx((prev) => (prev + 1) % OVERVIEW_TABS.length);
+    }, TAB_AUTO_SCROLL_MS);
+
+    return () => window.clearTimeout(timer);
+  }, [activeIdx]);
 
   return (
     <section id="overview" className="w-full bg-white py-14 md:py-20">
