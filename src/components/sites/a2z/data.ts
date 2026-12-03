@@ -531,6 +531,10 @@ export const ATRIOWINGS_TOOLS_LINKS: FooterLink[] = [
     label: "Amount to Words Converter",
     href: "/tools/amount-to-words-converter",
   },
+  {
+    label: "MRP & Discount Calculator",
+    href: "/tools/mrp-discount-calculator",
+  },
 ];
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
