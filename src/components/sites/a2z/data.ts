@@ -527,6 +527,10 @@ export const ATRIOWINGS_TOOLS_LINKS: FooterLink[] = [
     label: "Smart Reorder Planner",
     href: "/tools/smart-reorder-planner",
   },
+  {
+    label: "Amount to Words Converter",
+    href: "/tools/amount-to-words-converter",
+  },
 ];
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
