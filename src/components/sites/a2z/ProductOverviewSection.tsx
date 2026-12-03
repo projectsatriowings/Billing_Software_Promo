@@ -20,7 +20,7 @@ export function ProductOverviewSection() {
             One Platform for Billing, Inventory, Variants &amp; GST
           </h2>
           <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85 leading-relaxed">
-            Built for retail shops, supermarkets, textile &amp; apparel stores, and wholesalers,
+            Built for retail shops, supermarkets, and textile &amp; apparel stores,
             A2Z Billing connects counter POS, back-office stock, supplier inwarding, and GST
             reporting in a single live PostgreSQL system.
           </p>
@@ -87,7 +87,11 @@ export function ProductOverviewSection() {
             </ul>
 
             {/* Compact Spec Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+            <div
+              className={`grid grid-cols-1 gap-2.5 pt-2 ${
+                current.previewRows.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"
+              }`}
+            >
               {current.previewRows.map((row) => (
                 <div
                   key={row.label}
@@ -104,27 +108,41 @@ export function ProductOverviewSection() {
 
           {/* Framed Product Visual Card */}
           <div className="lg:col-span-6">
-            <div className="group bg-white border border-[#CC8BA6]/70 rounded-2xl overflow-hidden shadow-[0_14px_34px_-10px_rgba(55,16,36,0.12)] hover:border-[#904C6B] hover:shadow-[0_18px_40px_-10px_rgba(144,76,107,0.22)] transition-all duration-300 ease-out">
-              <div className="flex items-center justify-between px-4 sm:px-5 py-3 border-b border-[#E9B1C8]/60 bg-[#FDF8FA]">
-                <div className="flex items-center gap-2">
-                  <span className="w-2.5 h-2.5 rounded-full bg-[#904C6B]" />
-                  <span className="text-[13.5px] font-bold text-[#371024]">
+            <div className="group relative rounded-3xl p-3.5 sm:p-5 bg-gradient-to-br from-[#F9EEF3] via-[#FDF7FA] to-[#E9B1C8]/50 border border-[#CC8BA6]/70 shadow-[0_18px_42px_-12px_rgba(144,76,107,0.22)] hover:border-[#904C6B] hover:shadow-[0_22px_48px_-12px_rgba(144,76,107,0.3)] transition-all duration-300 ease-out overflow-hidden">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-[#904C6B]/15 blur-2xl"
+              />
+
+              {/* Top Header Row */}
+              <div className="relative flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2 min-w-0">
+                  <span className="relative flex h-2.5 w-2.5 shrink-0">
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#904C6B] opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#904C6B]" />
+                  </span>
+                  <span className="text-[13.5px] font-bold text-[#371024] truncate">
                     {current.previewTitle}
                   </span>
                 </div>
-                <span className="text-[11px] font-semibold text-[#723351] bg-[#E9B1C8]/35 px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-semibold text-[#723351] bg-white/90 border border-[#E9B1C8] px-2.5 py-0.5 rounded-full shrink-0 shadow-2xs">
                   Live Module
                 </span>
               </div>
-              <div className="relative overflow-hidden bg-[#FDF8FA]">
+
+              {/* Edge-to-Edge Framed Screen */}
+              <div className="relative rounded-2xl overflow-hidden bg-white border border-white shadow-[0_14px_34px_-10px_rgba(55,16,36,0.22)] transition-transform duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.015]">
                 <img
                   src={current.image}
                   alt={current.imageAlt}
-                  className="w-full aspect-[16/11] object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  className="w-full h-auto block"
                 />
               </div>
-              <div className="px-4 sm:px-5 py-3 bg-[#F9EEF3]/70 border-t border-[#E9B1C8]/60 text-[12.5px] font-semibold text-[#723351]">
-                {current.previewHighlight}
+
+              {/* Highlight Strip */}
+              <div className="relative mt-3 flex items-center gap-2 bg-white/90 backdrop-blur-xs border border-[#E9B1C8] rounded-xl px-3.5 py-2.5 text-[12.5px] font-semibold text-[#723351] shadow-2xs">
+                <CheckCircle2 className="w-4 h-4 text-[#904C6B] shrink-0" aria-hidden="true" />
+                <span>{current.previewHighlight}</span>
               </div>
             </div>
           </div>

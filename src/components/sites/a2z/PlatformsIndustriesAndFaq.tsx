@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, Database, Mail, MapPin, Phone } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronDown, Database, Mail, MapPin, Phone } from "lucide-react";
 import { BUSINESS_TYPES, FAQS, FOOTER_COLUMNS, PLATFORMS } from "./data";
 import { ThemedIcon } from "./ThemedIcon";
 
@@ -35,14 +36,53 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
             {PLATFORMS.map((p) => (
               <div
                 key={p.title}
-                className="group bg-white border border-[#E9B1C8] rounded-2xl overflow-hidden shadow-[0_4px_18px_rgba(55,16,36,0.04)] hover:-translate-y-1.5 hover:border-[#904C6B] hover:shadow-[0_14px_30px_-8px_rgba(144,76,107,0.2)] transition-all duration-300 ease-out flex flex-col"
+                className="group bg-white border border-[#E9B1C8] rounded-3xl overflow-hidden shadow-[0_6px_22px_rgba(55,16,36,0.06)] hover:-translate-y-1.5 hover:border-[#904C6B] hover:shadow-[0_18px_38px_-10px_rgba(144,76,107,0.24)] transition-all duration-300 ease-out flex flex-col"
               >
-                <div className="relative bg-[#F9EEF3] border-b border-[#E9B1C8]/70 overflow-hidden">
-                  <img
-                    src={p.image}
-                    alt={p.imageAlt}
-                    className="w-full aspect-[16/10] object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                <div className="relative bg-gradient-to-br from-[#2B0B1B] via-[#551F3A] to-[#904C6B] border-b border-[#E9B1C8]/60 overflow-hidden aspect-[16/10] flex items-center justify-center p-4">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-10 -right-10 w-32 h-32 rounded-full bg-[#E9B1C8]/25 blur-2xl"
                   />
+                  {p.isPortrait ? (
+                    <div className="relative flex items-center justify-center gap-3 h-full">
+                      <div className="relative h-full max-h-[190px] rounded-[20px] bg-[#19050F] p-1.5 ring-1 ring-[#E9B1C8]/45 shadow-[0_16px_32px_-8px_rgba(10,2,6,0.65)] transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-105 group-hover:-rotate-1 flex flex-col items-center">
+                        <span className="w-8 h-1 rounded-full bg-white/25 mb-1 shrink-0" />
+                        <img
+                          src={p.image}
+                          alt={p.imageAlt}
+                          className="h-full w-auto max-w-full object-contain rounded-[13px] bg-white"
+                        />
+                      </div>
+                      <div className="hidden sm:flex flex-col gap-1.5 bg-white/15 backdrop-blur-md border border-white/20 rounded-xl px-3 py-2 text-white shadow-lg">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-[#E9B1C8]">
+                          Live Bridge
+                        </span>
+                        <span className="text-[11.5px] font-semibold leading-tight">
+                          Camera Barcode
+                          <br />
+                          to POS Sync
+                        </span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="relative w-full rounded-xl overflow-hidden bg-white ring-1 ring-white/25 shadow-[0_16px_34px_-8px_rgba(10,2,6,0.55)] transition-all duration-500 ease-out group-hover:-translate-y-1 group-hover:scale-[1.03]">
+                      <div className="flex items-center justify-between px-2.5 py-1.5 bg-[#1E0712] border-b border-white/10">
+                        <div className="flex items-center gap-1">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#FB7185]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#FBBF24]" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#34D399]" />
+                        </div>
+                        <span className="text-[9.5px] font-medium text-[#E9B1C8]/90">
+                          {p.subtitle}
+                        </span>
+                      </div>
+                      <img
+                        src={p.image}
+                        alt={p.imageAlt}
+                        className="w-full h-auto block"
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="p-6 sm:p-7 space-y-3 flex-1 flex flex-col">
                   <div className="flex items-center gap-3.5">
@@ -95,28 +135,36 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
               Who Uses A2Z Billing
             </span>
             <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
-              Tailored for Retail, Textile &amp; Wholesale Businesses
+              Tailored for Retail, Supermarket &amp; Textile Businesses
             </h2>
             <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85">
-              Configurable role-based modules let single-counter shops keep things simple while
-              growing chains unlock full variant, transfer, and wholesale workflows.
+              Configurable role-based modules let single-counter retail shops keep things simple
+              while supermarkets and textile stores unlock full variant, transfer, and POS
+              workflows.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {BUSINESS_TYPES.map((biz) => (
-              <div
+              <Link
                 key={biz.title}
-                className="group bg-white border border-[#E9B1C8] rounded-2xl p-6 shadow-[0_2px_10px_rgba(55,16,36,0.03)] hover:-translate-y-1.5 hover:border-[#904C6B] hover:bg-[#FDF8FA] hover:shadow-[0_14px_30px_-8px_rgba(144,76,107,0.2)] transition-all duration-300 ease-out"
+                href={`/solutions/${biz.slug}`}
+                className="group bg-white border border-[#E9B1C8] rounded-2xl p-6 shadow-[0_2px_10px_rgba(55,16,36,0.03)] hover:-translate-y-1.5 hover:border-[#904C6B] hover:bg-[#FDF8FA] hover:shadow-[0_14px_30px_-8px_rgba(144,76,107,0.2)] transition-all duration-300 ease-out flex flex-col justify-between"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-3.5 transition-all duration-300 ease-out group-hover:scale-110 group-hover:bg-[#904C6B] group-hover:text-white group-hover:shadow-[0_6px_14px_rgba(144,76,107,0.28)]">
-                  <ThemedIcon name={biz.icon} className="w-5.5 h-5.5" />
+                <div>
+                  <div className="w-11 h-11 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-3.5 transition-all duration-300 ease-out group-hover:scale-110 group-hover:bg-[#904C6B] group-hover:text-white group-hover:shadow-[0_6px_14px_rgba(144,76,107,0.28)]">
+                    <ThemedIcon name={biz.icon} className="w-5.5 h-5.5" />
+                  </div>
+                  <h3 className="text-[17px] font-bold text-[#371024] mb-2 transition-colors duration-300 group-hover:text-[#723351]">
+                    {biz.title}
+                  </h3>
+                  <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{biz.desc}</p>
                 </div>
-                <h3 className="text-[17px] font-bold text-[#371024] mb-2 transition-colors duration-300 group-hover:text-[#723351]">
-                  {biz.title}
-                </h3>
-                <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{biz.desc}</p>
-              </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#904C6B] group-hover:text-[#723351] transition-colors">
+                  <span>Explore solution</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </Link>
             ))}
           </div>
         </div>
@@ -151,11 +199,10 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
             return (
               <div
                 key={faq.q}
-                className={`group bg-white border rounded-2xl overflow-hidden transition-all duration-300 ease-out ${
-                  isOpen
-                    ? "border-[#904C6B] shadow-[0_12px_28px_-8px_rgba(144,76,107,0.18)]"
-                    : "border-[#E9B1C8] shadow-[0_2px_10px_rgba(55,16,36,0.03)] hover:-translate-y-0.5 hover:border-[#904C6B] hover:shadow-[0_10px_24px_-8px_rgba(144,76,107,0.16)]"
-                }`}
+                className={`group bg-white border rounded-2xl overflow-hidden transition-all duration-300 ease-out ${isOpen
+                  ? "border-[#904C6B] shadow-[0_12px_28px_-8px_rgba(144,76,107,0.18)]"
+                  : "border-[#E9B1C8] shadow-[0_2px_10px_rgba(55,16,36,0.03)] hover:-translate-y-0.5 hover:border-[#904C6B] hover:shadow-[0_10px_24px_-8px_rgba(144,76,107,0.16)]"
+                  }`}
               >
                 <button
                   type="button"
@@ -165,38 +212,34 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
                     <span
-                      className={`text-[12px] font-bold px-2.5 py-1 rounded-lg shrink-0 transition-all duration-300 ease-out ${
-                        isOpen
-                          ? "bg-[#904C6B] text-white"
-                          : "bg-[#E9B1C8]/35 text-[#723351] group-hover:bg-[#904C6B] group-hover:text-white"
-                      }`}
+                      className={`text-[12px] font-bold px-2.5 py-1 rounded-lg shrink-0 transition-all duration-300 ease-out ${isOpen
+                        ? "bg-[#904C6B] text-white"
+                        : "bg-[#E9B1C8]/35 text-[#723351] group-hover:bg-[#904C6B] group-hover:text-white"
+                        }`}
                     >
                       {num}
                     </span>
                     <h3
-                      className={`text-[15.5px] font-semibold transition-colors duration-200 ${
-                        isOpen
-                          ? "text-[#723351]"
-                          : "text-[#371024] group-hover:text-[#723351]"
-                      }`}
+                      className={`text-[15.5px] font-semibold transition-colors duration-200 ${isOpen
+                        ? "text-[#723351]"
+                        : "text-[#371024] group-hover:text-[#723351]"
+                        }`}
                     >
                       {faq.q}
                     </h3>
                   </div>
                   <span
-                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ease-out ${
-                      isOpen
-                        ? "bg-[#904C6B] text-white rotate-180"
-                        : "bg-[#E9B1C8]/25 text-[#904C6B] group-hover:bg-[#E9B1C8]/45"
-                    }`}
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-all duration-300 ease-out ${isOpen
+                      ? "bg-[#904C6B] text-white rotate-180"
+                      : "bg-[#E9B1C8]/25 text-[#904C6B] group-hover:bg-[#E9B1C8]/45"
+                      }`}
                   >
                     <ChevronDown className="w-4.5 h-4.5" />
                   </span>
                 </button>
                 <div
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                    isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                  }`}
+                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
                 >
                   <div className="overflow-hidden">
                     <div className="px-5 pb-4 pt-3 ml-0 sm:ml-[50px] text-[14px] text-[#551F3A]/85 leading-relaxed border-t border-[#E9B1C8]/40">
@@ -216,7 +259,7 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
               Ready to Streamline Your Store Billing?
             </h3>
             <p className="text-[13.5px] text-[#E9B1C8]/90">
-              Request a guided walkthrough of A2Z Billing for your retail, textile, or wholesale
+              Request a guided walkthrough of A2Z Billing for your retail, supermarket, or textile
               counters.
             </p>
           </div>

@@ -1,6 +1,6 @@
 export interface SolutionPageData {
   slug: string;
-  category: string;
+  category: "Business Management Solutions" | "Industry Solutions";
   title: string;
   subtitle: string;
   description: string;
@@ -12,183 +12,255 @@ export interface SolutionPageData {
 export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
   accounting: {
     slug: "accounting",
-    category: "Business Solutions",
-    title: "Small Business Accounting Software",
-    subtitle: "Simplify books, cash flow, bank reconciliation, and balance sheets.",
+    category: "Business Management Solutions",
+    title: "GSTR Reports, Accounting & Shift Reconciliation",
+    subtitle: "Keep books accurate with paise-exact ledgers, margin tracking, and GSTR-1, 2B & 3B reports.",
     description:
-      "Track every rupee coming in and going out with automated ledgers, expense categorization, profit & loss statements, and CA-ready balance sheets.",
-    heroImage: "/sites/vyapar/images/Financial-Reports-1-1024x1024.webp",
+      "Every invoice, return, credit note, expense, and supplier payment feeds directly into your live PostgreSQL ledger. Reconcile cashier shifts by denomination and export CA-ready GSTR-1, GSTR-2B ITC, and GSTR-3B summaries.",
+    heroImage: "/images/a2z/real/sales-dashboard.jpeg",
     highlights: [
-      { title: "Automated Daybook & Ledgers", desc: "Every invoice and payment automatically updates party ledgers." },
-      { title: "Profit & Loss & Balance Sheet", desc: "Real-time financial health reports ready for your CA." },
-      { title: "Bank & Cash Management", desc: "Track cash-in-hand, bank accounts, and cheque statuses effortlessly." },
+      {
+        title: "GSTR-1, 2B ITC & 3B Ready",
+        desc: "Built-in GSTR-1 (with 9B notes), GSTR-2B input tax credit reconciliation, and GSTR-3B summaries.",
+      },
+      {
+        title: "Shift Cash Reconciliation",
+        desc: "Track opening cash, cash-in/out entries, cash refund deductions, and end-of-day denomination variance.",
+      },
+      {
+        title: "Receivables, Payables & Margins",
+        desc: "Monitor item-wise and bill-wise profit margins, customer credit limits, advance wallets, and expenses.",
+      },
     ],
-    steps: ["Add your business & opening balances", "Record sales, purchases & expenses", "Export P&L, Trial Balance & GST reports"],
+    steps: [
+      "Open cashier shift with opening cash count",
+      "Bill sales, inward supplier purchases, and record expenses",
+      "Reconcile shift cash and export GSTR-1, 2B, or 3B reports",
+    ],
   },
   inventory: {
     slug: "inventory",
-    category: "Business Solutions",
-    title: "Smart Inventory Management Software",
-    subtitle: "Track stock levels, batch numbers, expiry dates, and low-stock alerts.",
+    category: "Business Management Solutions",
+    title: "Real-Time Inventory & Textile Variant Matrix",
+    subtitle: "Track every SKU across sizes, colours, materials, patterns, and multiple branches.",
     description:
-      "Never run out of best-selling items or overstock slow movers. Manage godowns, barcodes, MRP-wise pricing, and real-time stock valuation.",
-    heroImage: "/sites/vyapar/images/Smart-Inventory-Management-1024x1024.webp",
+      "Manage single items or full apparel variant matrices in a live stock ledger. Print 40×20mm to 60×40mm thermal barcode labels, track damaged stock, inward size ratios, and transfer stock between branches cleanly.",
+    heroImage: "/images/a2z/real/inventory-hub.jpeg",
     highlights: [
-      { title: "Batch, Serial & Expiry Tracking", desc: "Ideal for pharma, electronics, FMCG, and retail stores." },
-      { title: "Low-Stock Alerts", desc: "Automatic reorder reminders before shelves go empty." },
-      { title: "Barcode Generation & Scan", desc: "Print custom barcode labels and bill faster at the counter." },
+      {
+        title: "Size, Colour & Pattern Variants",
+        desc: "Manage per-variant SKU, EAN-13/custom barcode, MRP, and live stock counts across attributes.",
+      },
+      {
+        title: "Thermal Barcode Labels & Bulk Import",
+        desc: "Print thermal labels directly and import or export item catalogs cleanly via Excel or CSV.",
+      },
+      {
+        title: "Multi-Branch Transfers & Audits",
+        desc: "Run physical stock counts, inter-branch transfers, damaged stock tracking, and auto out-of-stock deactivation.",
+      },
     ],
-    steps: ["Import items via Excel or barcode", "Set min stock & sale/purchase prices", "Track live stock in/out with every bill"],
+    steps: [
+      "Import catalog via Excel/CSV or create variant matrices",
+      "Print thermal barcode labels for racks and shelves",
+      "Track live stock across sales, inwarding, and branch transfers",
+    ],
   },
   invoicing: {
     slug: "invoicing",
-    category: "Business Solutions",
-    title: "GST & Non-GST Invoicing Software",
-    subtitle: "Create professional GST invoices in seconds and share via WhatsApp.",
+    category: "Business Management Solutions",
+    title: "GST & Non-GST Multi-Format Invoicing",
+    subtitle: "Generate paise-exact GST or Non-GST bills across 58mm, 80mm, A4, A5 & Wholesale A4.",
     description:
-      "Choose from 12+ customizable invoice templates with your business logo, UPI QR code, digital signature, and automatic HSN/SAC tax calculation.",
-    heroImage: "/sites/vyapar/images/Accurate-GST-Billing-Invoicing-1024x1024.webp",
+      "Toggle GST on or off per store configuration. Automatically split CGST/SGST for intra-state bills and IGST for inter-state bills using integer-exact paise math, with built-in HSN/SAC lookup and automated bill numbering.",
+    heroImage: "/images/a2z/real/tax-invoice-preview.jpeg",
     highlights: [
-      { title: "12+ Professional Themes", desc: "Thermal, A4, A5, and modern color invoice layouts." },
-      { title: "UPI QR Code on Bills", desc: "Collect instant payments right from the printed or PDF invoice." },
-      { title: "Auto Tax & Discount", desc: "CGST, SGST, IGST, and cess calculated with 100% accuracy." },
+      {
+        title: "58mm/80mm Thermal & A4/A5 PDFs",
+        desc: "Switch seamlessly between counter thermal receipts, A4, A5, and B2B Wholesale A4 tax invoices.",
+      },
+      {
+        title: "WhatsApp & SMS Bill Sharing",
+        desc: "Print and share formatted bill summaries with WhatsApp click-to-chat, desktop PDF reveal, and SMS.",
+      },
+      {
+        title: "Tax-Inclusive & Exclusive Modes",
+        desc: "Supports line-level and bill-level discounts, promotions, and automated sequential bill numbering.",
+      },
     ],
-    steps: ["Select customer & add items", "Apply GST/discounts automatically", "Print or share PDF on WhatsApp"],
+    steps: [
+      "Configure store GST mode and default print format",
+      "Select customer, scan items, and apply discounts",
+      "Print silently on Windows Desktop or share via WhatsApp",
+    ],
   },
-  "e-invoice": {
-    slug: "e-invoice",
-    category: "Business Solutions",
-    title: "E-Invoice & E-Way Bill Software",
-    subtitle: "Generate IRN, QR codes, and e-Way bills in a single click.",
+  "returns-credit-notes": {
+    slug: "returns-credit-notes",
+    category: "Business Management Solutions",
+    title: "Immutable Returns, Exchanges & Credit Notes",
+    subtitle: "Keep audit trails clean while handling partial returns, exchanges, and supplier returns.",
     description:
-      "Stay 100% compliant with GSTN e-Invoicing and e-Way bill mandates directly inside Vyapar without switching portals.",
-    heroImage: "/sites/vyapar/images/generate-e-invoice.webp",
+      "Issued invoices stay immutable for complete compliance. Process partial or full returns via linked Credit Notes, execute atomic size/item exchanges that update stock and dues together, and track supplier returns.",
+    heroImage: "/images/a2z/real/pos-terminal.jpeg",
     highlights: [
-      { title: "1-Click IRN Generation", desc: "Direct NIC portal integration for instant IRN & signed QR." },
-      { title: "Auto E-Way Bill", desc: "Generate Part-A & Part-B e-Way bills straight from your invoice." },
-      { title: "Bulk E-Invoicing", desc: "Process multiple B2B invoices together in seconds." },
+      {
+        title: "Linked Credit Notes",
+        desc: "Every return references the original invoice while keeping financial and GSTR-1 9B records accurate.",
+      },
+      {
+        title: "Atomic Counter Exchanges",
+        desc: "Swap sizes or items in one transaction—stock, tax differences, and customer balances update together.",
+      },
+      {
+        title: "Supplier Returns & Replacements",
+        desc: "Handle damaged stock and outward supplier returns without distorting active counter inventory.",
+      },
     ],
-    steps: ["Connect your GSP credentials once", "Create a B2B GST invoice", "Click Generate E-Invoice / E-Way Bill"],
+    steps: [
+      "Look up the original invoice by bill number or customer",
+      "Select returned or exchanged items and quantities",
+      "Issue linked Credit Note or settle exchange balance",
+    ],
   },
   pos: {
     slug: "pos",
-    category: "Business Solutions",
-    title: "Fast POS Billing Software",
-    subtitle: "Built for high-speed retail counters, supermarkets, and restaurants.",
+    category: "Business Management Solutions",
+    title: "Fast Counter POS & Split Payment Billing",
+    subtitle: "Speed up queues with barcode scanning, Customer-Facing Display sync, and split tenders.",
     description:
-      "Handle rush-hour queues with keyboard shortcuts, barcode scanner support, split payments, and instant 2-inch or 3-inch thermal receipts.",
-    heroImage: "/sites/vyapar/images/Vyapar-POS-Billing-1024x1024.webp",
+      "Built for high-volume retail counters. Scan EAN-13 or custom barcodes via hardware scanners or the mobile camera bridge, sync live totals to your Customer-Facing Display (CFD), and split payments across Cash, UPI QR, Card, or Credit.",
+    heroImage: "/images/a2z/real/pos-terminal.jpeg",
     highlights: [
-      { title: "Touch & Keyboard Shortcuts", desc: "Bill 3x faster with zero mouse clicks needed." },
-      { title: "Split Payment Modes", desc: "Accept Cash + UPI + Card on the same bill." },
-      { title: "Hardware Ready", desc: "Plug-and-play with thermal printers, barcode scanners & cash drawers." },
+      {
+        title: "Split Cash, UPI QR & Card",
+        desc: "Accept Cash, dynamic/static UPI QR (Razorpay, Paytm, PhonePe, manual), Card terminals, Bank, Cheque & Wallet.",
+      },
+      {
+        title: "Customer-Facing Display Sync",
+        desc: "Mirror cart items, totals, and UPI payment QR live on a secondary customer screen at the counter.",
+      },
+      {
+        title: "Late-Sale Entry & Mobile Bridge",
+        desc: "Record back-dated late sales cleanly or pair an Android phone over LAN/tunnel as a wireless barcode scanner.",
+      },
     ],
-    steps: ["Connect barcode scanner & thermal printer", "Scan items at the checkout counter", "Print receipt & update stock live"],
+    steps: [
+      "Open cashier shift and connect barcode scanner & thermal printer",
+      "Scan items, apply coupons, and sync to Customer-Facing Display",
+      "Collect split payment and print 58mm/80mm receipt in seconds",
+    ],
   },
   ocr: {
     slug: "ocr",
-    category: "Business Solutions",
-    title: "OCR Scan-to-Bill Software",
-    subtitle: "Scan paper purchase bills and convert them into digital entries.",
+    category: "Business Management Solutions",
+    title: "OCR Supplier Bill Converter & Purchase Inwarding",
+    subtitle: "Turn paper or PDF supplier invoices into structured purchase and stock entries faster.",
     description:
-      "Stop typing long supplier bills manually. Snap a photo or upload a PDF purchase invoice and let Vyapar OCR extract items, quantities, and GST.",
-    heroImage: "/sites/vyapar/images/vyh-img-accurate-gst-billing-and-invoicing.webp",
+      "Reduce manual typing at the back office. Upload or scan supplier purchase bills using A2Z Billing's OCR converter, verify line items, size ratios, and tax rates, and post inward stock directly into your live inventory ledger.",
+    heroImage: "/images/a2z/real/product-variants.jpeg",
     highlights: [
-      { title: "99% Accurate Extraction", desc: "Reads supplier GSTIN, HSN codes, rates, and taxes automatically." },
-      { title: "Instant Stock Update", desc: "Scanned purchase items immediately add to your inventory." },
-      { title: "Saves Hours Daily", desc: "Eliminate manual data entry errors and paperwork." },
+      {
+        title: "OCR Purchase Extraction",
+        desc: "Convert supplier invoice images or PDFs into structured purchase line items ready for review.",
+      },
+      {
+        title: "Size-Ratio Inwarding",
+        desc: "Inward apparel packs and size ratios cleanly across all colour and size variants in one pass.",
+      },
+      {
+        title: "Payables & ITC Ready",
+        desc: "Automatically updates supplier payables and feeds purchase tax records for GSTR-2B reconciliation.",
+      },
     ],
-    steps: ["Upload photo or PDF of supplier bill", "Review auto-extracted line items", "Save to update purchases & stock"],
+    steps: [
+      "Upload or capture the supplier purchase bill",
+      "Review extracted items, quantities, GST rates, and variants",
+      "Confirm inwarding to update stock ledger and supplier payables",
+    ],
   },
   retail: {
     slug: "retail",
     category: "Industry Solutions",
-    title: "Billing Software for Retail Shops",
-    subtitle: "Complete billing, stock, and customer loyalty for retail stores.",
+    title: "Retail & Kirana Store Billing Software",
+    subtitle: "Fast barcode checkout, GST/Non-GST billing, customer credit, and shift closing.",
     description:
-      "Manage fast-moving SKUs, barcode billing, customer credit, and festive discounts effortlessly.",
-    heroImage: "/sites/vyapar/images/vyh-img-retailers-and-kirana-stores-scaled.webp",
+      "Run daily counter operations smoothly whether you operate a single neighbourhood store or multiple retail counters. Handle barcode billing, split UPI/Cash payments, customer advance wallets, and end-of-day cash reconciliation.",
+    heroImage: "/images/a2z/real/sales-dashboard.jpeg",
     highlights: [
-      { title: "MRP & Discount Billing", desc: "Handle item-wise and bill-wise offers cleanly." },
-      { title: "Customer Credit & Reminders", desc: "Track pending balances and send polite WhatsApp reminders." },
-      { title: "Daily Sales Summary", desc: "Check daily profit and top-selling items from your phone." },
+      {
+        title: "Quick Barcode & Counter POS",
+        desc: "Scan items instantly and accept Cash, UPI QR, Card, or customer credit in split tenders.",
+      },
+      {
+        title: "Customer Credit & Loyalty",
+        desc: "Manage regular customer credit limits, advance wallets, loyalty points, and WhatsApp bill summaries.",
+      },
+      {
+        title: "5 Role-Based Staff Controls",
+        desc: "Separate Owner, Manager, Cashier, Accountant, and Counter permissions with branch scoping.",
+      },
     ],
-    steps: ["Add your store catalog", "Start fast POS/barcode billing", "Track daily profit & customer dues"],
+    steps: [
+      "Import your item catalog via Excel/CSV",
+      "Set cashier permissions and open counter shift",
+      "Bill customers quickly and reconcile daily cash at closing",
+    ],
   },
-  pharmacy: {
-    slug: "pharmacy",
+  supermarket: {
+    slug: "supermarket",
     category: "Industry Solutions",
-    title: "Pharmacy & Medical Store Billing Software",
-    subtitle: "Batch, expiry, and schedule-drug tracking made simple.",
+    title: "Supermarket & Multi-Branch Chain POS",
+    subtitle: "High-volume counter checkout, promotion coupons, CFD sync & branch stock transfers.",
     description:
-      "Prevent expired medicine losses with automated expiry alerts, batch-wise stock tracking, and fast patient billing.",
-    heroImage: "/sites/vyapar/images/Smart-Inventory-Management-1024x1024.webp",
+      "Keep multiple checkout lanes running smoothly on one centralized PostgreSQL database. Pair EAN-13 barcode scanners, Customer-Facing Displays, promo coupons, and inter-branch stock transfers with real-time owner visibility.",
+    heroImage: "/images/a2z/real/inventory-hub.jpeg",
     highlights: [
-      { title: "Batch & Expiry Alerts", desc: "Get notified 30/60/90 days before medicines expire." },
-      { title: "Salt & Substitute Search", desc: "Quickly locate medicines by composition or brand name." },
-      { title: "Doctor & Patient Records", desc: "Print compliant medical store bills in seconds." },
+      {
+        title: "Multi-Counter Live Sync",
+        desc: "Every lane, web terminal, and Windows desktop client reads and writes to the same live stock ledger.",
+      },
+      {
+        title: "Coupons & Bill-Level Promotions",
+        desc: "Apply line-level discounts, festive coupon codes, and loyalty redemptions right at checkout.",
+      },
+      {
+        title: "Inter-Branch Stock Transfers",
+        desc: "Move stock across godowns and store branches with complete stock movement history.",
+      },
     ],
-    steps: ["Import medicine stock with batch & expiry", "Bill patients with auto-batch selection", "Review near-expiry & reorder reports"],
-  },
-  grocery: {
-    slug: "grocery",
-    category: "Industry Solutions",
-    title: "Grocery & Kirana Store Billing Software",
-    subtitle: "Weighing scale integration, loose items, and fast checkout.",
-    description:
-      "Handle both packaged MRP goods and loose weight-based items (kg/gm) with barcode stickers and instant thermal receipts.",
-    heroImage: "/sites/vyapar/images/Vyapar-POS-Billing-1024x1024.webp",
-    highlights: [
-      { title: "Loose & Packaged Items", desc: "Supports dual units like Bag/Kg or Box/Piece." },
-      { title: "Customer Credit Management", desc: "Track monthly household credit accounts easily." },
-      { title: "Online Grocery Catalog", desc: "Accept local WhatsApp orders from regular customers." },
+    steps: [
+      "Configure branches, counters, and staff role permissions",
+      "Connect barcode scanners, printers & Customer-Facing Displays",
+      "Monitor live sales, low-stock alerts, and branch transfers",
     ],
-    steps: ["Set up units (Kg, gm, pcs, pack)", "Bill with barcode or quick search", "Send monthly statements on WhatsApp"],
-  },
-  restaurant: {
-    slug: "restaurant",
-    category: "Industry Solutions",
-    title: "Restaurant & Cafe Billing Software",
-    subtitle: "Table management, KOT printing, and menu combo billing.",
-    description:
-      "Speed up dine-in, takeaway, and delivery orders with Kitchen Order Tickets (KOT), table status tracking, and GST-compliant receipts.",
-    heroImage: "/sites/vyapar/images/Vyapar-POS-Billing-1024x1024.webp",
-    highlights: [
-      { title: "Instant KOT Printing", desc: "Send orders straight to the kitchen printer." },
-      { title: "Dine-in & Takeaway", desc: "Manage tables, split bills, and parcel charges." },
-      { title: "Ingredient Stock Control", desc: "Track raw material consumption and daily margins." },
-    ],
-    steps: ["Configure menu categories & tax slabs", "Take table or takeaway orders", "Print KOT & final GST bill"],
-  },
-  jewellery: {
-    slug: "jewellery",
-    category: "Industry Solutions",
-    title: "Jewellery Shop Billing Software",
-    subtitle: "Gold/silver weight, making charges, hallmark & 3% GST billing.",
-    description:
-      "Handle gross/net weight, wastage, making charges, old gold exchange, and hallmark details on elegant jewellery invoices.",
-    heroImage: "/sites/vyapar/images/Accurate-GST-Billing-Invoicing-1024x1024.webp",
-    highlights: [
-      { title: "Weight & Making Charges", desc: "Calculate net weight, purity (22K/18K), and labour charges." },
-      { title: "3% GST Compliance", desc: "Accurate tax breakup for jewellery sales and repairs." },
-      { title: "Customer Order Book", desc: "Track custom ornaments, advances, and delivery dates." },
-    ],
-    steps: ["Add items with purity & weight fields", "Include making charges & exchange value", "Generate hallmarked GST invoice"],
   },
   clothing: {
     slug: "clothing",
     category: "Industry Solutions",
-    title: "Clothing & Apparel Store Billing Software",
-    subtitle: "Size, color, brand variants, and barcode tag printing.",
+    title: "Textile, Garment & Apparel Store Software",
+    subtitle: "Size, colour, material & pattern variants, size-ratio inwarding & thermal barcode tags.",
     description:
-      "Organize garments by size (S/M/L/XL), color, and season with fast barcode tagging and easy exchange/return handling.",
-    heroImage: "/sites/vyapar/images/Smart-Inventory-Management-1024x1024.webp",
+      "Purpose-built for textile showrooms and apparel retailers. Manage size-ratio supplier inwarding, print custom thermal barcode hangtags (40×20mm to 60×40mm), track damaged stock, and handle instant counter size exchanges.",
+    heroImage: "/images/a2z/real/product-variants.jpeg",
     highlights: [
-      { title: "Size & Color Matrix", desc: "Track stock across every size and shade variant." },
-      { title: "Hangtag Barcode Printing", desc: "Print custom garment price & barcode labels." },
-      { title: "Easy Returns & Credit Notes", desc: "Process size exchanges in seconds." },
+      {
+        title: "Full Apparel Variant Matrix",
+        desc: "Track stock by Size, Colour, Material, and Pattern—each with its own SKU, barcode, and MRP.",
+      },
+      {
+        title: "Size-Ratio Purchase Inwarding",
+        desc: "Inward assorted garment packs rapidly and print thermal barcode stickers straight from the purchase.",
+      },
+      {
+        title: "Atomic Exchanges & Damaged Stock",
+        desc: "Handle size swaps cleanly with linked credit notes and isolate damaged items from sellable stock.",
+      },
     ],
-    steps: ["Add apparel items with size/color", "Print barcode tags for racks", "Bill & handle exchanges seamlessly"],
+    steps: [
+      "Set up apparel styles with Size, Colour & Pattern variants",
+      "Inward purchases by size ratio and print thermal barcode labels",
+      "Scan tags at the POS counter and process exchanges in one click",
+    ],
   },
 };
 
@@ -202,20 +274,29 @@ export function getSolutionPage(slug: string): SolutionPageData {
 
   return {
     slug,
-    category: "Vyapar Platform",
+    category: "Business Management Solutions",
     title: readable,
-    subtitle: `Explore ${readable} designed for Indian small & medium businesses.`,
-    description: `Simplify your daily business operations with Vyapar's ${readable} — built for speed, GST compliance, offline reliability, and effortless multi-device sync.`,
-    heroImage: "/sites/vyapar/images/hero-image-themed.jpg",
+    subtitle: `Explore ${readable} in A2Z Billing for retail, textile, and wholesale businesses.`,
+    description: `Streamline your daily operations with A2Z Billing's ${readable} — engineered for paise-exact GST compliance, role-based access control, and real-time multi-counter PostgreSQL sync.`,
+    heroImage: "/images/a2z/real/pos-terminal.jpeg",
     highlights: [
-      { title: "100% GST Ready", desc: "Compliant templates, HSN/SAC codes, and automated tax breakup." },
-      { title: "Works Online & Offline", desc: "Create and print anytime, with automatic cloud sync." },
-      { title: "Instant WhatsApp Sharing", desc: "Share PDFs, reminders, and reports directly with customers." },
+      {
+        title: "GST & Non-GST Ready",
+        desc: "Paise-exact CGST/SGST & IGST calculation with HSN/SAC lookup and multi-format printing.",
+      },
+      {
+        title: "Real-Time PostgreSQL Sync",
+        desc: "Web browser, Windows Desktop, and Android Mobile counters stay synchronized live.",
+      },
+      {
+        title: "WhatsApp & SMS Sharing",
+        desc: "Share formatted bill summaries via WhatsApp click-to-chat with direct desktop PDF reveal.",
+      },
     ],
     steps: [
-      "Open Vyapar on Mobile or Desktop",
-      `Configure ${readable} for your business`,
-      "Save, print, or share in one click",
+      "Sign in on Web, Windows Desktop, or Android Mobile",
+      `Configure ${readable} for your branch and staff roles`,
+      "Bill customers, track stock live, and export GSTR reports",
     ],
   };
 }

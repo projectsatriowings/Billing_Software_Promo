@@ -20,7 +20,7 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
             <div className="lg:col-span-5 space-y-5 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E9B1C8]/35 border border-[#CC8BA6] text-[#723351] text-[13px] font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#904C6B]" />
-                <span>Retail, Supermarket, Textile &amp; Wholesale POS</span>
+                <span>Retail, Supermarket &amp; Textile POS</span>
               </div>
 
               <h1 className="text-[30px] sm:text-[38px] lg:text-[44px] font-extrabold text-[#371024] leading-[1.18] tracking-[-0.02em]">

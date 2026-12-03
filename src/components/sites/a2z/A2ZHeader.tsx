@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import { NAV_ITEMS } from "./data";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { NAV_ITEMS, SOLUTION_MENU_GROUPS } from "./data";
+import { ThemedIcon } from "./ThemedIcon";
 
 interface A2ZHeaderProps {
   onOpenDownload: (initialPhone?: string) => void;
@@ -11,16 +12,47 @@ interface A2ZHeaderProps {
 
 export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setMobileMenuOpen(false);
+        setSolutionsOpen(false);
+      }
+    }
+    function handleClickOutside(e: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setSolutionsOpen(false);
       }
     }
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
   }, []);
+
+  function openMenu() {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+      closeTimeoutRef.current = null;
+    }
+    setSolutionsOpen(true);
+  }
+
+  function scheduleCloseMenu() {
+    if (closeTimeoutRef.current) {
+      clearTimeout(closeTimeoutRef.current);
+    }
+    closeTimeoutRef.current = setTimeout(() => {
+      setSolutionsOpen(false);
+    }, 150);
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#E9B1C8] shadow-[0_2px_10px_rgba(55,16,36,0.06)]">
@@ -48,20 +80,87 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-7 text-[14.5px] font-medium text-[#551F3A]">
+        <nav className="hidden lg:flex items-center gap-6 text-[14.5px] font-medium text-[#551F3A]">
+          {/* Solutions Mega-Menu Trigger */}
+          <div
+            ref={dropdownRef}
+            className="relative"
+            onMouseEnter={openMenu}
+            onMouseLeave={scheduleCloseMenu}
+          >
+            <button
+              type="button"
+              onClick={() => setSolutionsOpen((prev) => !prev)}
+              aria-expanded={solutionsOpen}
+              className={`inline-flex items-center gap-1 py-2 transition-colors cursor-pointer ${
+                solutionsOpen ? "text-[#904C6B] font-semibold" : "hover:text-[#904C6B]"
+              }`}
+            >
+              <span>Solutions</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${
+                  solutionsOpen ? "rotate-180 text-[#904C6B]" : ""
+                }`}
+              />
+            </button>
+
+            {/* Mega-Menu Dropdown (2-column layout) */}
+            {solutionsOpen && (
+              <div
+                onMouseEnter={openMenu}
+                onMouseLeave={scheduleCloseMenu}
+                className="absolute left-1/2 -translate-x-1/3 top-full pt-3 w-[640px] xl:w-[680px] z-50 animate-in fade-in duration-150"
+              >
+                <div className="bg-white border border-[#E9B1C8] rounded-2xl shadow-[0_20px_50px_-12px_rgba(55,16,36,0.22)] p-6 grid grid-cols-[1.55fr_1fr] gap-6 divide-x divide-[#E9B1C8]/60">
+                  {SOLUTION_MENU_GROUPS.map((group, groupIdx) => (
+                    <div
+                      key={group.title}
+                      className={groupIdx === 1 ? "pl-6" : ""}
+                    >
+                      <h3 className="text-[13.5px] font-bold text-[#371024] mb-3.5 px-2">
+                        {group.title}
+                      </h3>
+                      <div
+                        className={`grid gap-1.5 ${
+                          group.items.length <= 3 ? "grid-cols-1" : "grid-cols-2"
+                        }`}
+                      >
+                        {group.items.map((item) => (
+                          <Link
+                            key={item.slug}
+                            href={`/solutions/${item.slug}`}
+                            onClick={() => setSolutionsOpen(false)}
+                            className="group flex items-center gap-2.5 p-2 rounded-xl hover:bg-[#F9EEF3] transition-colors"
+                          >
+                            <span className="w-8 h-8 rounded-lg bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center shrink-0 transition-all duration-200 group-hover:bg-[#904C6B] group-hover:text-white group-hover:scale-105">
+                              <ThemedIcon name={item.icon} className="w-4 h-4" />
+                            </span>
+                            <span className="text-[13px] font-medium text-[#371024] group-hover:text-[#723351] leading-snug">
+                              {item.label}
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           {NAV_ITEMS.map((item) => (
-            <a
+            <Link
               key={item.href}
               href={item.href}
-              className="hover:text-[#904C6B] transition-colors"
+              className="hover:text-[#904C6B] transition-colors whitespace-nowrap"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
           <button
             type="button"
             onClick={() => onOpenDownload()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#904C6B] text-white font-semibold hover:bg-[#723351] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#904C6B] text-white font-semibold hover:bg-[#723351] transition-colors cursor-pointer whitespace-nowrap"
           >
             <span>Request Demo</span>
           </button>
@@ -89,17 +188,61 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-[#E9B1C8] px-4 py-4 max-h-[80vh] overflow-y-auto shadow-lg">
+        <div className="lg:hidden bg-white border-t border-[#E9B1C8] px-4 py-4 max-h-[82vh] overflow-y-auto shadow-lg">
           <div className="flex flex-col gap-1.5 text-[15px] font-medium text-[#551F3A]">
+            {/* Mobile Solutions Accordion */}
+            <button
+              type="button"
+              onClick={() => setMobileSolutionsOpen((prev) => !prev)}
+              className="py-2.5 px-3 rounded-lg hover:bg-[#E9B1C8]/20 flex items-center justify-between text-left cursor-pointer"
+            >
+              <span>Solutions</span>
+              <ChevronDown
+                className={`w-4 h-4 transition-transform duration-200 ${
+                  mobileSolutionsOpen ? "rotate-180 text-[#904C6B]" : ""
+                }`}
+              />
+            </button>
+
+            {mobileSolutionsOpen && (
+              <div className="pl-3 pr-1 pb-2 space-y-3 border-l-2 border-[#E9B1C8] ml-3">
+                {SOLUTION_MENU_GROUPS.map((group) => (
+                  <div key={group.title} className="space-y-1">
+                    <div className="text-[11.5px] font-bold uppercase tracking-wider text-[#904C6B] px-2 pt-1">
+                      {group.title}
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
+                      {group.items.map((item) => (
+                        <Link
+                          key={item.slug}
+                          href={`/solutions/${item.slug}`}
+                          onClick={() => {
+                            setMobileMenuOpen(false);
+                            setMobileSolutionsOpen(false);
+                          }}
+                          className="flex items-center gap-2.5 py-2 px-2 rounded-lg hover:bg-[#F9EEF3] text-[13.5px] text-[#371024]"
+                        >
+                          <span className="w-7 h-7 rounded-md bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center shrink-0">
+                            <ThemedIcon name={item.icon} className="w-3.5 h-3.5" />
+                          </span>
+                          <span>{item.label}</span>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
             {NAV_ITEMS.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
                 className="py-2.5 px-3 rounded-lg hover:bg-[#E9B1C8]/20 transition-colors"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
             <button
               type="button"

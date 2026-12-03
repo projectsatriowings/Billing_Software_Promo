@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" fill="none">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#371024"/>
+      <stop offset="50%" stop-color="#723351"/>
+      <stop offset="100%" stop-color="#AE6987"/>
+    </linearGradient>
+    <filter id="cardShadow2" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#14030B" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bg2)"/>
+  <circle cx="200" cy="140" r="210" fill="#E9B1C8" fill-opacity="0.16"/>
+  <circle cx="1140" cy="600" r="240" fill="#FFFFFF" fill-opacity="0.08"/>
+
+  <!-- Left Copy -->
+  <rect x="76" y="108" width="318" height="38" rx="19" fill="#FFFFFF" fill-opacity="0.16" stroke="#E9B1C8" stroke-opacity="0.45"/>
+  <text x="235" y="132" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">WEB · WINDOWS DESKTOP · ANDROID</text>
+
+  <text x="76" y="218" font-family="Poppins, Segoe UI, sans-serif" font-size="48" font-weight="800" fill="#FFFFFF">Every Counter Synced</text>
+  <text x="76" y="276" font-family="Poppins, Segoe UI, sans-serif" font-size="48" font-weight="800" fill="#E9B1C8">In Real Time</text>
+
+  <text x="76" y="336" font-family="Poppins, Segoe UI, sans-serif" font-size="20" font-weight="500" fill="#F9EEF3" fill-opacity="0.92">Silent Windows thermal printing, Android camera</text>
+  <text x="76" y="368" font-family="Poppins, Segoe UI, sans-serif" font-size="20" font-weight="500" fill="#F9EEF3" fill-opacity="0.92">barcode scanner &amp; live multi-branch stock control.</text>
+
+  <rect x="76" y="424" width="234" height="46" rx="12" fill="#FFFFFF" fill-opacity="0.14" stroke="#E9B1C8" stroke-opacity="0.4"/>
+  <text x="193" y="452" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">✓ Live Camera Scanner</text>
+
+  <rect x="324" y="424" width="240" height="46" rx="12" fill="#FFFFFF" fill-opacity="0.14" stroke="#E9B1C8" stroke-opacity="0.4"/>
+  <text x="444" y="452" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">✓ 5-Role Staff Security</text>
+
+  <rect x="76" y="490" width="256" height="50" rx="14" fill="#FFFFFF"/>
+  <text x="204" y="521" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="15" font-weight="800" fill="#371024">Request Free Demo →</text>
+
+  <text x="76" y="616" font-family="Poppins, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#F9EEF3" fill-opacity="0.85">Replace with your 1280×720 (16:9) Promo Banner Image #2</text>
+
+  <!-- Right Multi-Device Visual -->
+  <g filter="url(#cardShadow2)">
+    <!-- Desktop Screen -->
+    <rect x="650" y="114" width="470" height="350" rx="22" fill="#FFFFFF"/>
+    <rect x="650" y="114" width="470" height="44" rx="22" fill="#280919"/>
+    <rect x="650" y="138" width="470" height="20" fill="#280919"/>
+    <text x="885" y="142" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" font-weight="600" fill="#E9B1C8">Windows Desktop Client</text>
+
+    <rect x="680" y="180" width="410" height="114" rx="14" fill="#F9EEF3" stroke="#E9B1C8" stroke-width="1.5"/>
+    <rect x="700" y="218" width="44" height="54" rx="6" fill="#E9B1C8"/>
+    <rect x="760" y="200" width="44" height="72" rx="6" fill="#CC8BA6"/>
+    <rect x="820" y="192" width="44" height="80" rx="6" fill="#904C6B"/>
+    <rect x="880" y="208" width="44" height="64" rx="6" fill="#723351"/>
+    <rect x="940" y="190" width="44" height="82" rx="6" fill="#371024"/>
+    <rect x="1000" y="204" width="44" height="68" rx="6" fill="#904C6B"/>
+
+    <rect x="680" y="312" width="410" height="122" rx="14" fill="#FDF8FA" stroke="#CC8BA6" stroke-width="1.2"/>
+    <text x="702" y="346" font-family="Poppins, Segoe UI, sans-serif" font-size="14" font-weight="700" fill="#371024">GSTR-1 · GSTR-2B · GSTR-3B Ready</text>
+    <text x="702" y="374" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" fill="#723351">Auto branch sync &amp; shift cash reconciliation</text>
+    <rect x="702" y="390" width="142" height="28" rx="8" fill="#904C6B"/>
+    <text x="773" y="409" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Silent 80mm Print</text>
+
+    <!-- Overlapping Mobile Scanner Frame -->
+    <rect x="1010" y="250" width="194" height="356" rx="28" fill="#1F0712" stroke="#E9B1C8" stroke-width="3"/>
+    <rect x="1024" y="268" width="166" height="320" rx="20" fill="#FFFFFF"/>
+    <rect x="1074" y="276" width="66" height="8" rx="4" fill="#1F0712"/>
+    <rect x="1040" y="302" width="134" height="114" rx="14" fill="#2B0B1B"/>
+    <line x1="1054" y1="359" x2="1160" y2="359" stroke="#E9B1C8" stroke-width="3"/>
+    <text x="1107" y="446" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12.5" font-weight="800" fill="#371024">Phone as Scanner</text>
+    <text x="1107" y="468" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="11" font-weight="600" fill="#904C6B">Live LAN Barcode Sync</text>
+    <rect x="1044" y="520" width="126" height="38" rx="10" fill="#904C6B"/>
+    <text x="1107" y="544" text-anchor="middle" font-family="Poppins, Segoe UI, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Synced ✓</text>
+  </g>
+</svg>

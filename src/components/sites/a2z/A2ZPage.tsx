@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { A2ZHeader } from "./A2ZHeader";
 import { DownloadModal } from "./DownloadModal";
+import { PromoBannerModal } from "./PromoBannerModal";
 import { HeroSection } from "./HeroSection";
 import { ProductOverviewSection } from "./ProductOverviewSection";
 import { WorkflowAndFeaturesSection } from "./WorkflowAndFeaturesSection";
@@ -34,6 +35,10 @@ export function A2ZPage() {
         <FaqSection onOpenDownload={() => openDownload()} />
       </main>
       <A2ZFooter />
+      <PromoBannerModal
+        isDownloadModalOpen={downloadModalOpen}
+        onRequestDemo={() => openDownload()}
+      />
       {downloadModalOpen && (
         <DownloadModal
           key={prefilledPhone}

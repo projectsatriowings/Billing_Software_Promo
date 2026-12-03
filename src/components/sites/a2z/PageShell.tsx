@@ -4,9 +4,10 @@ import { useState } from "react";
 import { A2ZHeader } from "./A2ZHeader";
 import { A2ZFooter } from "./PlatformsIndustriesAndFaq";
 import { DownloadModal } from "./DownloadModal";
+import { PromoBannerModal } from "./PromoBannerModal";
 
 interface PageShellProps {
-  children: React.ReactNode;
+  children: React.ReactNode | ((openDownload: (phone?: string) => void) => React.ReactNode);
 }
 
 export function PageShell({ children }: PageShellProps) {
@@ -21,8 +22,14 @@ export function PageShell({ children }: PageShellProps) {
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#371024] overflow-x-hidden">
       <A2ZHeader onOpenDownload={openDownload} />
-      <main className="flex-1">{children}</main>
+      <main className="flex-1">
+        {typeof children === "function" ? children(openDownload) : children}
+      </main>
       <A2ZFooter />
+      <PromoBannerModal
+        isDownloadModalOpen={downloadModalOpen}
+        onRequestDemo={() => openDownload()}
+      />
       {downloadModalOpen && (
         <DownloadModal
           key={prefilledPhone}
