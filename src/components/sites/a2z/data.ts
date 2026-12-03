@@ -38,7 +38,7 @@ export const SOLUTION_MENU_GROUPS: SolutionMenuGroup[] = [
   {
     title: "Industry Solutions",
     items: [
-      { label: "Retail & Kirana", slug: "retail", icon: "store" },
+      { label: "Retail Stores", slug: "retail", icon: "store" },
       { label: "Supermarkets & Chains", slug: "supermarket", icon: "cart" },
       { label: "Textile & Apparel", slug: "clothing", icon: "shirt" },
     ],
@@ -416,7 +416,7 @@ export const PLATFORMS = [
 
 export const BUSINESS_TYPES = [
   {
-    title: "Retail & Kirana Stores",
+    title: "Retail Stores",
     slug: "retail",
     desc: "Fast barcode checkout, GST and non-GST bills, split Cash/UPI/Card payments, customer credit balances, and daily shift closing.",
     icon: "store",
@@ -476,6 +476,7 @@ export interface PromoBannerItem {
   title: string;
   subtitle: string;
   ctaLabel: string;
+  targetHref: string;
   image: string;
   imageAlt: string;
 }
@@ -487,6 +488,7 @@ export const PROMO_BANNERS: PromoBannerItem[] = [
     title: "See A2Z Billing Live for Your Store",
     subtitle: "Get a personalized walkthrough for your retail, supermarket, or textile counter.",
     ctaLabel: "Request Free Demo",
+    targetHref: "/#overview",
     image: "/images/a2z/banners/promo-banner-1.jpg",
     imageAlt: "A2Z Billing Smart GST Billing and POS Software promo banner",
   },
@@ -496,6 +498,7 @@ export const PROMO_BANNERS: PromoBannerItem[] = [
     title: "Fast GST Invoicing, Stock & Multi-Store POS",
     subtitle: "Book a guided walkthrough with barcode scanning, thermal print, and live sync.",
     ctaLabel: "Book Walkthrough",
+    targetHref: "/#screenshots",
     image: "/images/a2z/banners/promo-banner-2.jpg",
     imageAlt: "A2Z Billing All-in-One Billing and Inventory promo banner",
   },
@@ -528,9 +531,11 @@ export const FOOTER_COLUMNS = [
   {
     title: "Industry Solutions",
     links: [
-      { label: "Retail & Kirana", href: "/solutions/retail" },
+      { label: "Retail Stores", href: "/solutions/retail" },
       { label: "Supermarkets & Chains", href: "/solutions/supermarket" },
       { label: "Textile & Apparel", href: "/solutions/clothing" },
+      { label: "Contact Us", href: "/company/contact-us" },
+      { label: "Partner With Us", href: "/partner" },
     ],
   },
 ];

@@ -1,54 +1,108 @@
 "use client";
 
-import { use } from "react";
+import { use, useState } from "react";
 import Link from "next/link";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
 
 const COMPANY_PAGES: Record<string, { title: string; subtitle: string; body: string[] }> = {
   careers: {
-    title: "Careers at Vyapar",
-    subtitle: "Build technology that powers 1.5 Cr+ Indian small businesses.",
+    title: "Careers at A2Z Billing",
+    subtitle: "Build modern POS, GST billing, and inventory software for Indian stores.",
     body: [
-      "We are a product-first team of engineers, designers, and MSME specialists working to make GST billing, accounting, and inventory management effortless across Bharat.",
-      "Explore open roles across Engineering, Product Design, Customer Success, and Regional Sales in Bengaluru and across India.",
+      "We are a product-first team working to make GST billing, POS checkout, and variant inventory effortless for retail, supermarket, and textile businesses.",
+      "Reach out through our contact form if you are passionate about engineering, product design, or store onboarding support.",
     ],
   },
   "contact-us": {
-    title: "Contact Vyapar Support",
-    subtitle: "We are here to help you 7 days a week in 9+ Indian languages.",
+    title: "Contact A2Z Billing",
+    subtitle: "Questions about features, pricing, or live demos? Send us a message directly.",
     body: [
-      "Phone Support: +91-6364-444-752 / +91-9333-911-911 (Monday–Saturday 9 AM – 9 PM, Sunday 10 AM – 7 PM).",
-      "Email Support: help@vyaparapp.in | Head Office: GGR Towers -3, 18/2B, Ambilipura Village, Varthur Hobli, Bengaluru, Karnataka 560103.",
+      "Fill in your name, mobile number, or email below—your message is sent straight to our team via email and we will follow up promptly.",
     ],
   },
   terms: {
     title: "Terms & Conditions",
-    subtitle: "Clear terms governing the use of Vyapar Billing & Accounting Software.",
+    subtitle: "Clear terms governing the use of A2Z Billing Software.",
     body: [
-      "By downloading or using Vyapar on mobile or desktop, you agree to use the software for lawful business invoicing, inventory, and accounting purposes.",
-      "Your business data remains 100% yours. Subscription renewals, trial periods, and multi-device sync entitlements follow your selected Silver or Gold plan.",
+      "By using A2Z Billing on Web, Windows Desktop, or Android Mobile, you agree to use the software for lawful business invoicing, inventory, and accounting purposes.",
+      "Your business data remains yours. Subscription renewals, onboarding, and multi-branch access follow your selected plan.",
     ],
   },
   privacy: {
     title: "Privacy Policy",
-    subtitle: "Your business data is encrypted, private, and never sold.",
+    subtitle: "Your business records remain private and under your control.",
     body: [
-      "Vyapar uses bank-grade SSL encryption and secure cloud storage to protect your invoices, party ledgers, and GST filings.",
-      "You retain full ownership of your business records and can export or delete backups at any time from your account settings.",
+      "A2Z Billing protects your invoices, inventory ledgers, and GST reports with role-based access control and PostgreSQL backup support.",
+      "You retain full ownership of your business records and backups at all times.",
     ],
   },
 };
 
 export default function CompanyPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = use(params);
+  const isContactPage = slug === "contact-us";
+
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
   const info = COMPANY_PAGES[slug] ?? {
     title: slug
       .split("-")
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
       .join(" "),
-    subtitle: "Vyapar Company Information",
-    body: ["Learn more about Vyapar's commitment to Indian small and medium businesses."],
+    subtitle: "A2Z Billing Information",
+    body: ["Learn more about A2Z Billing for retail, supermarket, and textile businesses."],
   };
+
+  async function handleContactSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    const cleaned = phone.replace(/\D/g, "");
+    if (cleaned.length < 10 && !email.trim()) {
+      setError("Please enter a valid 10-digit mobile number or email address.");
+      return;
+    }
+
+    setError("");
+    setSending(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "contact",
+          name: name.trim(),
+          phone: cleaned,
+          email: email.trim(),
+          message: message.trim(),
+          sourcePage: `/company/${slug}`,
+        }),
+      });
+
+      const data = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+      };
+
+      if (!response.ok || !data.ok) {
+        setError(data.error || "Unable to send message right now. Please try again.");
+        setSending(false);
+        return;
+      }
+
+      setSubmitted(true);
+    } catch {
+      setError("Network error while sending message. Please try again.");
+    } finally {
+      setSending(false);
+    }
+  }
 
   return (
     <PageShell>
@@ -62,7 +116,7 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
             <span className="font-semibold text-[#371024]">{info.title}</span>
           </div>
 
-          <div className="bg-white border border-[#E9B1C8] rounded-3xl p-8 sm:p-10 shadow-xs space-y-5">
+          <div className="bg-white border border-[#E9B1C8] rounded-3xl p-7 sm:p-10 shadow-xs space-y-5">
             <h1 className="text-[30px] sm:text-[38px] font-extrabold text-[#371024]">
               {info.title}
             </h1>
@@ -72,10 +126,98 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
                 <p key={p}>{p}</p>
               ))}
             </div>
-            <div className="pt-4">
+
+            {isContactPage && (
+              <div className="pt-4">
+                {!submitted ? (
+                  <form onSubmit={handleContactSubmit} className="space-y-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-[13px] font-semibold text-[#551F3A] mb-1">
+                          Your Name / Store Name
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="e.g. Karthik Textiles"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#CC8BA6] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[13px] font-semibold text-[#551F3A] mb-1">
+                          Mobile Number
+                        </label>
+                        <input
+                          type="tel"
+                          maxLength={10}
+                          value={phone}
+                          onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
+                          placeholder="10-digit mobile number"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-[#CC8BA6] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[13px] font-semibold text-[#551F3A] mb-1">
+                        Email Address
+                      </label>
+                      <input
+                        type="email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#CC8BA6] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[13px] font-semibold text-[#551F3A] mb-1">
+                        Message
+                      </label>
+                      <textarea
+                        rows={4}
+                        required
+                        value={message}
+                        onChange={(e) => setMessage(e.target.value)}
+                        placeholder="Tell us about your store counters, branches, or demo timing..."
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-[#CC8BA6] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
+                      />
+                    </div>
+
+                    {error && (
+                      <p className="text-[12.5px] text-[#723351] bg-[#F9EEF3] border border-[#CC8BA6] rounded-xl px-3 py-2 font-medium">
+                        {error}
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={sending}
+                      className="px-6 py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] disabled:opacity-65 text-white font-semibold text-[14.5px] transition-colors inline-flex items-center gap-2 cursor-pointer"
+                    >
+                      {sending && <Loader2 className="w-4 h-4 animate-spin" />}
+                      <span>{sending ? "Sending Message..." : "Send Message"}</span>
+                    </button>
+                  </form>
+                ) : (
+                  <div className="bg-[#F9EEF3]/70 border border-[#CC8BA6] rounded-2xl p-6 text-center space-y-2.5">
+                    <CheckCircle2 className="w-10 h-10 text-[#904C6B] mx-auto" />
+                    <h2 className="text-[20px] font-bold text-[#371024]">Message Sent!</h2>
+                    <p className="text-[14px] text-[#551F3A]/85">
+                      Thank you, <strong>{name}</strong>. Your message has been emailed to our team.
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <div className="pt-2">
               <Link
                 href="/"
-                className="inline-block px-6 py-2.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[14px] transition-colors"
+                className="inline-block px-6 py-2.5 rounded-xl border border-[#CC8BA6] hover:bg-[#F9EEF3] text-[#551F3A] font-semibold text-[14px] transition-colors"
               >
                 Back to Home
               </Link>

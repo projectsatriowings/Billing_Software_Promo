@@ -8,7 +8,7 @@ const VALUES = [
   {
     icon: "/sites/vyapar/images/vyh-ic-gst-ready-billing.webp",
     title: "Built for Bharat",
-    desc: "Designed from the ground up for Indian MSMEs, kirana stores, wholesalers, and manufacturers across metros and tier-2/3 towns.",
+    desc: "Designed from the ground up for Indian retail stores, supermarkets, and textile businesses across metros and tier-2/3 towns.",
   },
   {
     icon: "/sites/vyapar/images/vyh-ic-work-without-internet.webp",
@@ -83,7 +83,7 @@ export default function AboutUsPage() {
                     Retailer
                   </span>
                   <p className="text-white text-[13.5px] font-medium">
-                    Fast POS &amp; Kirana billing in seconds
+                    Fast POS &amp; Retail billing in seconds
                   </p>
                 </div>
               </div>
