@@ -501,7 +501,24 @@ export const PROMO_BANNERS: PromoBannerItem[] = [
   },
 ];
 
-export const FOOTER_COLUMNS = [
+export interface FooterLink {
+  label: string;
+  href: string;
+}
+
+export interface FooterColumn {
+  title: string;
+  links: FooterLink[];
+}
+
+export const ATRIOWINGS_TOOLS_LINKS: FooterLink[] = [
+  {
+    label: "Discount & Profit Impact Analyzer",
+    href: "/tools/discount-profit-impact-analyzer",
+  },
+];
+
+export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Product",
     links: [
@@ -532,5 +549,9 @@ export const FOOTER_COLUMNS = [
       { label: "Supermarkets & Chains", href: "/solutions/supermarket" },
       { label: "Textile & Apparel", href: "/solutions/clothing" },
     ],
+  },
+  {
+    title: "Atriowings Tools",
+    links: ATRIOWINGS_TOOLS_LINKS,
   },
 ];
