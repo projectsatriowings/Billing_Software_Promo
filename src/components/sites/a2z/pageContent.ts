@@ -5,6 +5,7 @@ export interface SolutionPageData {
   subtitle: string;
   description: string;
   heroImage: string;
+  transparentHero?: boolean;
   highlights: { title: string; desc: string }[];
   steps: string[];
 }
@@ -185,7 +186,8 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     subtitle: "Fast barcode checkout, GST/Non-GST billing, customer credit, and shift closing.",
     description:
       "Run daily counter operations smoothly whether you operate a single neighbourhood store or multiple retail counters. Handle barcode billing, split UPI/Cash payments, customer advance wallets, and end-of-day cash reconciliation.",
-    heroImage: "/images/a2z/real/sales-dashboard.jpeg",
+    heroImage: "/images/a2z/real/retail-hero.png",
+    transparentHero: true,
     highlights: [
       {
         title: "Quick Barcode & Counter POS",
@@ -213,7 +215,8 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     subtitle: "High-volume counter checkout, promotion coupons, CFD sync & branch stock transfers.",
     description:
       "Keep multiple checkout lanes running smoothly on one centralized PostgreSQL database. Pair EAN-13 barcode scanners, Customer-Facing Displays, promo coupons, and inter-branch stock transfers with real-time owner visibility.",
-    heroImage: "/images/a2z/real/inventory-hub.jpeg",
+    heroImage: "/images/a2z/real/supermarket-hero.png",
+    transparentHero: true,
     highlights: [
       {
         title: "Multi-Counter Live Sync",
@@ -241,7 +244,8 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     subtitle: "Size, colour, material & pattern variants, size-ratio inwarding & thermal barcode tags.",
     description:
       "Purpose-built for textile showrooms and apparel retailers. Manage size-ratio supplier inwarding, print custom thermal barcode hangtags (40×20mm to 60×40mm), track damaged stock, and handle instant counter size exchanges.",
-    heroImage: "/images/a2z/real/product-variants.jpeg",
+    heroImage: "/images/a2z/real/textile-hero.png",
+    transparentHero: true,
     highlights: [
       {
         title: "Full Apparel Variant Matrix",

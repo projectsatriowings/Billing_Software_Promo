@@ -2,7 +2,7 @@
 
 import { use } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
 import { getSolutionPage } from "@/components/sites/a2z/pageContent";
 import { SOLUTION_MENU_GROUPS } from "@/components/sites/a2z/data";
@@ -22,14 +22,23 @@ export default function SolutionDetailPage({
         <>
           <section className="w-full bg-gradient-to-b from-[#E9B1C8]/30 via-[#E9B1C8]/10 to-white pt-6 pb-14 md:pb-20">
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-              <div className="text-[13px] text-[#723351] mb-8 flex flex-wrap items-center gap-2">
-                <Link href="/" className="hover:underline font-medium">
-                  Home
+              <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+                <div className="text-[13px] text-[#723351] flex flex-wrap items-center gap-2">
+                  <Link href="/" className="hover:underline font-semibold text-[#904C6B]">
+                    Home
+                  </Link>
+                  <span>&rsaquo;</span>
+                  <span className="text-[#904C6B]">{page.category}</span>
+                  <span>&rsaquo;</span>
+                  <span className="font-semibold text-[#371024]">{page.title}</span>
+                </div>
+                <Link
+                  href="/"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#551F3A] bg-white border border-[#CC8BA6] hover:border-[#904C6B] hover:text-[#904C6B] px-3.5 py-1.5 rounded-full transition-colors"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  <span>Back to Home</span>
                 </Link>
-                <span>&rsaquo;</span>
-                <span className="text-[#904C6B]">{page.category}</span>
-                <span>&rsaquo;</span>
-                <span className="font-semibold text-[#371024]">{page.title}</span>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -64,16 +73,26 @@ export default function SolutionDetailPage({
                 </div>
 
                 <div className="lg:col-span-6 flex justify-center">
-                  <div className="group w-full max-w-[560px] rounded-2xl overflow-hidden shadow-[0_16px_40px_-10px_rgba(55,16,36,0.2)] hover:-translate-y-1 transition-all duration-300 ease-out">
+                  {page.transparentHero ? (
+                    <div className="group w-full max-w-[620px] transition-all duration-300 ease-out hover:-translate-y-1">
+                      <img
+                        src={page.heroImage}
+                        alt={page.title}
+                        className="w-full h-auto block object-contain drop-shadow-[0_18px_32px_rgba(55,16,36,0.18)] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  ) : (
+                    <div className="group w-full max-w-[560px] rounded-2xl overflow-hidden shadow-[0_16px_40px_-10px_rgba(55,16,36,0.2)] hover:-translate-y-1 transition-all duration-300 ease-out">
                       <img
                         src={page.heroImage}
                         alt={page.title}
                         className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                       />
                     </div>
-                  </div>
+                  )}
                 </div>
               </div>
+            </div>
           </section>
 
           {/* Key Capabilities */}

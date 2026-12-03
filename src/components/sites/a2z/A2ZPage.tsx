@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { A2ZHeader } from "./A2ZHeader";
 import { DownloadModal } from "./DownloadModal";
 import { PromoBannerModal } from "./PromoBannerModal";
@@ -17,6 +17,15 @@ import {
 export function A2ZPage() {
   const [downloadModalOpen, setDownloadModalOpen] = useState(false);
   const [prefilledPhone, setPrefilledPhone] = useState("");
+
+  useEffect(() => {
+    const hash = window.location.hash.replace(/^#/, "");
+    if (!hash) return;
+    const timer = setTimeout(() => {
+      document.getElementById(hash)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 80);
+    return () => clearTimeout(timer);
+  }, []);
 
   function openDownload(phone = "") {
     setPrefilledPhone(phone);
