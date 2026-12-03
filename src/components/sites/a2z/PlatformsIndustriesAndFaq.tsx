@@ -243,7 +243,7 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
 
 export function A2ZFooter() {
   return (
-    <footer id="footer" className="w-full bg-[#371024] text-white border-t border-[#723351]">
+    <footer id="footer" className="w-full bg-[#371024] text-white border-t border-[#723351] print:hidden">
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 py-10">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-6 pb-7 mb-7 border-b border-[#723351]">
@@ -287,7 +287,7 @@ export function A2ZFooter() {
         </div>
 
         {/* Links & Publisher Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-5 mb-8">
           {FOOTER_COLUMNS.map((col) => (
             <div
               key={col.title}
@@ -306,7 +306,7 @@ export function A2ZFooter() {
             </div>
           ))}
 
-          <div className="bg-[#551F3A]/55 border border-[#723351] rounded-xl p-5 space-y-3">
+          <div className="bg-[#551F3A]/55 border border-[#723351] rounded-xl p-5 space-y-3 sm:col-span-2 md:col-span-1">
             <h3 className="text-[15px] font-semibold text-white">Publisher &amp; Support</h3>
             <div className="space-y-2.5 text-[13px] text-[#E9B1C8]/85">
               <div className="flex items-start gap-2">

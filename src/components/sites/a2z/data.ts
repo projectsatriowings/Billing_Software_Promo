@@ -504,7 +504,44 @@ export const PROMO_BANNERS: PromoBannerItem[] = [
   },
 ];
 
-export const FOOTER_COLUMNS = [
+export interface FooterLink {
+  label: string;
+  href: string;
+}
+
+export interface FooterColumn {
+  title: string;
+  links: FooterLink[];
+}
+
+export const ATRIOWINGS_TOOLS_LINKS: FooterLink[] = [
+  {
+    label: "Discount & Profit Impact Analyzer",
+    href: "/tools/discount-profit-impact-analyzer",
+  },
+  {
+    label: "Daily Cash & UPI Reconciliation",
+    href: "/tools/daily-cash-upi-reconciliation",
+  },
+  {
+    label: "Smart Reorder Planner",
+    href: "/tools/smart-reorder-planner",
+  },
+  {
+    label: "Amount to Words Converter",
+    href: "/tools/amount-to-words-converter",
+  },
+  {
+    label: "MRP & Discount Calculator",
+    href: "/tools/mrp-discount-calculator",
+  },
+  {
+    label: "Barcode & Product Label Studio",
+    href: "/tools/barcode-label-studio",
+  },
+];
+
+export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Product",
     links: [
@@ -537,5 +574,9 @@ export const FOOTER_COLUMNS = [
       { label: "Contact Us", href: "/company/contact-us" },
       { label: "Partner With Us", href: "/partner" },
     ],
+  },
+  {
+    title: "Atriowings Tools",
+    links: ATRIOWINGS_TOOLS_LINKS,
   },
 ];
