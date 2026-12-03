@@ -523,6 +523,10 @@ export const ATRIOWINGS_TOOLS_LINKS: FooterLink[] = [
     label: "Daily Cash & UPI Reconciliation",
     href: "/tools/daily-cash-upi-reconciliation",
   },
+  {
+    label: "Smart Reorder Planner",
+    href: "/tools/smart-reorder-planner",
+  },
 ];
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
