@@ -665,7 +665,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Retail Stores", href: "/solutions/retail" },
       { label: "Textile & Apparel", href: "/solutions/clothing" },
       { label: "Contact Our Team", href: "/company/contact-us" },
-      { label: "Partner With Us", href: "/partner" },
     ],
   },
   {

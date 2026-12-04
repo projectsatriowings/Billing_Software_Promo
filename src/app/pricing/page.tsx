@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { Check, Minus } from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
+import { ScrollReveal } from "@/components/sites/a2z/motion/ScrollReveal";
 
 const COMPARISON_ROWS = [
   { feature: "Unlimited GST & Non-GST Invoices (CGST/SGST & IGST)", starter: true, silver: true, gold: true },
@@ -57,13 +58,13 @@ export default function PricingPage() {
               </div>
 
               <div className="text-center max-w-[780px] mx-auto space-y-4 mb-10">
-                <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-[#E9B1C8]/35 px-3 py-1 rounded-full">
+                <span className="animate-hero-up inline-block text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-[#E9B1C8]/35 px-3 py-1 rounded-full" style={{ animationDelay: "0ms" }}>
                   Transparent Plans
                 </span>
-                <h1 className="text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-tight">
+                <h1 className="animate-hero-up text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-tight" style={{ animationDelay: "80ms" }}>
                   Simple Plans for Single Counters to Multi-Branch Stores
                 </h1>
-                <p className="text-[15.5px] text-[#551F3A]/85">
+                <p className="animate-hero-up text-[15.5px] text-[#551F3A]/85" style={{ animationDelay: "160ms" }}>
                   Evaluate with Starter Trial, or choose Silver or Gold for full POS, Variant
                   Inventory, Silent Windows Printing, and GSTR reporting.
                 </p>
@@ -121,7 +122,7 @@ export default function PricingPage() {
               {/* Pricing Cards */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-[1060px] mx-auto">
                 {/* Starter */}
-                <div className="bg-white border border-[#E9B1C8] rounded-3xl p-7 flex flex-col justify-between shadow-xs hover:-translate-y-1.5 hover:border-[#904C6B] hover:shadow-[0_14px_30px_-8px_rgba(144,76,107,0.18)] transition-all duration-300 ease-out">
+                <ScrollReveal variant="stagger" delayMs={0} className="glass-light rounded-3xl p-7 flex flex-col justify-between hover:-translate-y-1.5 hover:border-[#904C6B] transition-all duration-300 ease-out">
                   <div>
                     <span className="text-[12px] font-bold uppercase tracking-wider text-[#723351] bg-[#E9B1C8]/30 px-3 py-1 rounded-full">
                       Starter
@@ -157,10 +158,10 @@ export default function PricingPage() {
                   >
                     Request Trial &amp; Demo
                   </button>
-                </div>
+                </ScrollReveal>
 
                 {/* Silver */}
-                <div className="bg-white border-2 border-[#CC8BA6] rounded-3xl p-7 flex flex-col justify-between shadow-md hover:-translate-y-1.5 hover:border-[#904C6B] hover:shadow-[0_18px_36px_-8px_rgba(144,76,107,0.24)] transition-all duration-300 ease-out">
+                <ScrollReveal variant="stagger" delayMs={80} className="bg-white border-2 border-[#CC8BA6] rounded-3xl p-7 flex flex-col justify-between shadow-md hover:-translate-y-1.5 hover:border-[#904C6B] hover:shadow-[0_18px_36px_-8px_rgba(144,76,107,0.24)] transition-all duration-300 ease-out">
                   <div>
                     <span className="text-[12px] font-bold uppercase tracking-wider text-[#723351] bg-[#E9B1C8]/35 px-3 py-1 rounded-full">
                       Popular
@@ -194,14 +195,14 @@ export default function PricingPage() {
                   <button
                     type="button"
                     onClick={() => openDownload()}
-                    className="mt-8 w-full py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[14.5px] transition-colors cursor-pointer"
+                    className="neon-cta-hover mt-8 w-full py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[14.5px] cursor-pointer"
                   >
                     Choose Silver Plan
                   </button>
-                </div>
+                </ScrollReveal>
 
                 {/* Gold */}
-                <div className="bg-[#371024] text-white rounded-3xl p-7 flex flex-col justify-between shadow-xl border border-[#723351] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-8px_rgba(55,16,36,0.38)] transition-all duration-300 ease-out">
+                <ScrollReveal variant="stagger" delayMs={160} className="relative overflow-hidden glass-dark neon-edge-dark glass-sweep text-white rounded-3xl p-7 flex flex-col justify-between hover:-translate-y-1.5 transition-all duration-300 ease-out">
                   <div>
                     <span className="text-[12px] font-bold uppercase tracking-wider text-[#371024] bg-[#E9B1C8] px-3 py-1 rounded-full">
                       Best Value
@@ -235,11 +236,11 @@ export default function PricingPage() {
                   <button
                     type="button"
                     onClick={() => openDownload()}
-                    className="mt-8 w-full py-3 rounded-xl bg-[#E9B1C8] hover:bg-[#CC8BA6] text-[#371024] font-bold text-[14.5px] transition-colors cursor-pointer"
+                    className="neon-cta-hover mt-8 w-full py-3 rounded-xl bg-[#E9B1C8] hover:bg-[#CC8BA6] text-[#371024] font-bold text-[14.5px] cursor-pointer"
                   >
                     Choose Gold Plan
                   </button>
-                </div>
+                </ScrollReveal>
               </div>
             </div>
           </section>

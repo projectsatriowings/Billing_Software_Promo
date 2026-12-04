@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { useInViewOnce } from "./useInViewOnce";
 
-export type MaskDirection = "up" | "left" | "inset";
+export type MaskDirection = "up" | "left" | "right" | "inset";
 
 interface ImageMaskRevealProps {
   children: ReactNode;
@@ -18,6 +18,7 @@ interface ImageMaskRevealProps {
 const HIDDEN_CLIP: Record<MaskDirection, string> = {
   up: "inset(14% 0% 0% 0% round 12px)",
   left: "inset(0% 16% 0% 0% round 12px)",
+  right: "inset(0% 0% 0% 16% round 12px)",
   inset: "inset(6% 6% 6% 6% round 16px)",
 };
 

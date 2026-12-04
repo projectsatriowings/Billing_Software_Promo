@@ -90,7 +90,7 @@ export function FeatureEcosystemVisual({
       className={`relative w-full ${!isInView ? "eco-paused" : ""}`}
     >
       {/* DESKTOP (lg+): Interactive Orbital & Connected Ecosystem */}
-      <div className="hidden lg:block relative w-full h-[600px] xl:h-[640px] rounded-3xl bg-gradient-to-b from-[#FDF8FA] via-[#F9EEF3]/55 to-[#FDF8FA] border border-[#E9B1C8]/80">
+      <div className="group/ecosystem hidden lg:block relative w-full h-[600px] xl:h-[640px] rounded-3xl bg-gradient-to-b from-[#FDF8FA] via-[#F9EEF3]/55 to-[#FDF8FA] border border-[#E9B1C8]/80">
         {/* Clipped background SVG layer so active node popovers can expand cleanly above */}
         <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none" aria-hidden="true">
         {/* Subtle SVG Orbit Rings & 15 Connector Paths */}
@@ -182,7 +182,7 @@ export function FeatureEcosystemVisual({
           <img
             src="/images/a2z/billing-ecosystem-center.png"
             alt="Atriowings Billing Software connected multi-industry billing ecosystem"
-            className="relative w-full h-auto block object-contain drop-shadow-[0_22px_40px_rgba(55,16,36,0.22)]"
+            className="relative w-full h-auto block object-contain drop-shadow-[0_22px_40px_rgba(55,16,36,0.22)] transition-transform duration-500 ease-out group-hover/ecosystem:scale-[1.08]"
           />
         </div>
 
@@ -353,12 +353,12 @@ export function FeatureEcosystemVisual({
       </div>
 
       {/* TABLET & MOBILE (< lg): Central Ecosystem + Connected Compact Module Nodes */}
-      <div className="lg:hidden rounded-2xl bg-gradient-to-b from-[#FDF8FA] via-[#F9EEF3]/55 to-[#FDF8FA] border border-[#E9B1C8]/80 p-4 sm:p-6 space-y-6">
+      <div className="group/ecosystem lg:hidden rounded-2xl bg-gradient-to-b from-[#FDF8FA] via-[#F9EEF3]/55 to-[#FDF8FA] border border-[#E9B1C8]/80 p-4 sm:p-6 space-y-6">
         <div className="max-w-[540px] mx-auto relative">
           <img
             src="/images/a2z/billing-ecosystem-center.png"
             alt="Atriowings Billing Software connected multi-industry billing ecosystem"
-            className="w-full h-auto block object-contain drop-shadow-[0_16px_32px_rgba(55,16,36,0.18)]"
+            className="w-full h-auto block object-contain drop-shadow-[0_16px_32px_rgba(55,16,36,0.18)] transition-transform duration-500 ease-out group-hover/ecosystem:scale-105"
           />
         </div>
 

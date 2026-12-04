@@ -216,9 +216,9 @@ async function defaultSendMail(config: SmtpConfig, mail: MailOptions): Promise<v
       user: config.user,
       pass: config.pass,
     },
-    connectionTimeout: 10_000,
-    greetingTimeout: 10_000,
-    socketTimeout: 15_000,
+    connectionTimeout: 20_000,
+    greetingTimeout: 20_000,
+    socketTimeout: 25_000,
   });
 
   await transporter.sendMail(mail);
@@ -528,7 +528,8 @@ export async function processContactSubmission(
   } catch (err) {
     const errCode =
       err && typeof err === "object" && "code" in err ? String(err.code) : "UNKNOWN";
-    console.error(`Enquiry sendMail failed (type=${type}, code=${errCode}).`);
+    const errMsg = err instanceof Error ? err.message : "";
+    console.error(`Enquiry sendMail failed (type=${type}, code=${errCode}): ${errMsg}`);
     return {
       status: 500,
       body: {

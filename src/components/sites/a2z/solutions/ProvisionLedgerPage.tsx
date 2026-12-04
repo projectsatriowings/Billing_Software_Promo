@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DigitalLedgerSvg } from "./DigitalLedgerSvg";
+import { ImageMaskReveal } from "../motion/ImageMaskReveal";
+import { ScrollReveal } from "../motion/ScrollReveal";
 
 interface IndustryPageProps {
   onOpenDownload: () => void;
@@ -24,22 +26,22 @@ export function ProvisionLedgerPage({ onOpenDownload }: IndustryPageProps) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-6 border-b border-[#E9B1C8]">
             <div className="lg:col-span-8 space-y-3">
-              <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]">
+              <span className="animate-hero-up inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]" style={{ animationDelay: "0ms" }}>
                 The Digital Shop Ledger
               </span>
-              <h1 className="text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-[1.12] tracking-[-0.02em]">
+              <h1 className="animate-hero-up text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-[1.12] tracking-[-0.02em]" style={{ animationDelay: "80ms" }}>
                 Counter Billing &amp; Digital Credit Ledger for Provision Stores
               </h1>
-              <p className="text-[15.5px] text-[#551F3A]/85 leading-[1.7] max-w-[640px]">
+              <p className="animate-hero-up text-[15.5px] text-[#551F3A]/85 leading-[1.7] max-w-[640px]" style={{ animationDelay: "160ms" }}>
                 Bill loose goods in kg and grams alongside packed FMCG items while keeping every
                 customer credit balance, purchase history, and supplier payable accurate.
               </p>
             </div>
-            <div className="lg:col-span-4 flex lg:justify-end">
+            <div className="animate-hero-up lg:col-span-4 flex lg:justify-end" style={{ animationDelay: "220ms" }}>
               <button
                 type="button"
                 onClick={onOpenDownload}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] cursor-pointer"
+                className="neon-cta-hover inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] cursor-pointer"
               >
                 <span>Request a Demo</span>
                 <ArrowRight className="w-4 h-4" />
@@ -76,11 +78,11 @@ export function ProvisionLedgerPage({ onOpenDownload }: IndustryPageProps) {
                 col1: "Inventory & Payment Tracking",
                 col2: "Monitor live shelf stock, spot low-stock staples early, and reconcile Cash, UPI QR, and Card collections at day closing.",
               },
-            ].map((row) => (
-              <div key={row.col1} className="grid grid-cols-1 md:grid-cols-12 gap-4 py-6 items-baseline">
+            ].map((row, idx) => (
+              <ScrollReveal key={row.col1} variant="left" delayMs={idx * 65} className="grid grid-cols-1 md:grid-cols-12 gap-4 py-6 items-baseline">
                 <h3 className="md:col-span-4 text-[18px] font-bold text-[#371024]">{row.col1}</h3>
                 <p className="md:col-span-8 text-[14.5px] text-[#551F3A]/85 leading-relaxed">{row.col2}</p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -89,15 +91,19 @@ export function ProvisionLedgerPage({ onOpenDownload }: IndustryPageProps) {
       {/* 3. Real Counter Proof + CTA */}
       <section className="w-full bg-white py-14 md:py-20">
         <div className="max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 rounded-xl overflow-hidden border border-[#E9B1C8]">
-            <img
-              src="/images/a2z/real/pos-terminal.jpeg"
-              alt="Atriowings Provision Store Counter POS Billing"
-              loading="lazy"
-              className="w-full h-auto block object-cover object-top"
-            />
+          <div className="lg:col-span-7">
+            <ImageMaskReveal direction="up">
+              <div className="rounded-xl overflow-hidden border border-[#E9B1C8]">
+                <img
+                  src="/images/a2z/real/pos-terminal.jpeg"
+                  alt="Atriowings Provision Store Counter POS Billing"
+                  loading="lazy"
+                  className="w-full h-auto block object-cover object-top"
+                />
+              </div>
+            </ImageMaskReveal>
           </div>
-          <div className="lg:col-span-5 space-y-4">
+          <ScrollReveal variant="right" className="lg:col-span-5 space-y-4">
             <h2 className="text-[24px] sm:text-[28px] font-extrabold text-[#371024]">
               Replace Paper Registers with Clean Digital Billing
             </h2>
@@ -109,7 +115,7 @@ export function ProvisionLedgerPage({ onOpenDownload }: IndustryPageProps) {
               <button
                 type="button"
                 onClick={onOpenDownload}
-                className="px-6 py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[14.5px] cursor-pointer"
+                className="neon-cta-hover px-6 py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[14.5px] cursor-pointer"
               >
                 Request a Demo
               </button>
@@ -120,7 +126,7 @@ export function ProvisionLedgerPage({ onOpenDownload }: IndustryPageProps) {
                 Explore Retail POS
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
     </>

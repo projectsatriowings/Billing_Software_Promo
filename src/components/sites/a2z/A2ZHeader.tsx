@@ -17,8 +17,18 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 18);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -99,7 +109,13 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
   const isSolutions = pathname.startsWith("/solutions");
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#E9B1C8] shadow-[0_2px_10px_rgba(55,16,36,0.06)] print:hidden">
+    <header
+      className={`sticky top-0 z-50 w-full transition-all duration-300 print:hidden ${
+        scrolled
+          ? "bg-white/86 backdrop-blur-lg border-b border-[#CC8BA6]/70 shadow-[0_8px_28px_-10px_rgba(55,16,36,0.14)]"
+          : "bg-white/95 backdrop-blur-md border-b border-[#E9B1C8] shadow-[0_2px_10px_rgba(55,16,36,0.06)]"
+      }`}
+    >
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] sm:h-[78px] flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link
@@ -120,11 +136,17 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
           <Link
             href="/"
             onClick={(e) => handleNavClick(e, "/")}
-            className={`transition-colors whitespace-nowrap ${
+            className={`relative py-2 transition-colors whitespace-nowrap ${
               isHome ? "text-[#904C6B] font-semibold" : "hover:text-[#904C6B]"
             }`}
           >
-            Home
+            <span>Home</span>
+            {isHome && (
+              <span
+                className="neon-nav-indicator absolute left-0 right-0 bottom-0 h-[2px] rounded-full"
+                aria-hidden="true"
+              />
+            )}
           </Link>
 
           {/* Solutions Mega-Menu Trigger */}
@@ -138,7 +160,7 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
               type="button"
               onClick={() => setSolutionsOpen((prev) => !prev)}
               aria-expanded={solutionsOpen}
-              className={`inline-flex items-center gap-1 py-2 transition-colors cursor-pointer ${
+              className={`relative inline-flex items-center gap-1 py-2 transition-colors cursor-pointer ${
                 solutionsOpen || isSolutions
                   ? "text-[#904C6B] font-semibold"
                   : "hover:text-[#904C6B]"
@@ -150,6 +172,12 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
                   solutionsOpen ? "rotate-180 text-[#904C6B]" : ""
                 }`}
               />
+              {isSolutions && (
+                <span
+                  className="neon-nav-indicator absolute left-0 right-0 bottom-0 h-[2px] rounded-full"
+                  aria-hidden="true"
+                />
+              )}
             </button>
 
             {/* Mega-Menu Dropdown (2-column layout) */}
@@ -157,7 +185,7 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
               <div
                 onMouseEnter={openMenu}
                 onMouseLeave={scheduleCloseMenu}
-                className="absolute left-1/2 -translate-x-1/3 top-full pt-3 w-[640px] xl:w-[680px] z-50 animate-in fade-in duration-150"
+                className="absolute left-1/2 -translate-x-1/3 top-full pt-3 w-[640px] xl:w-[680px] z-50 animate-in fade-in slide-in-from-top-2 duration-200"
               >
                 <div className="bg-white border border-[#E9B1C8] rounded-2xl shadow-[0_20px_50px_-12px_rgba(55,16,36,0.22)] p-6 grid grid-cols-[1.45fr_1fr] gap-6 divide-x divide-[#E9B1C8]/60">
                   {SOLUTION_MENU_GROUPS.map((group, groupIdx) => (
@@ -218,18 +246,24 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
                 key={item.href}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className={`transition-colors whitespace-nowrap ${
+                className={`relative py-2 transition-colors whitespace-nowrap ${
                   isActiveRoute ? "text-[#904C6B] font-semibold" : "hover:text-[#904C6B]"
                 }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                {isActiveRoute && (
+                  <span
+                    className="neon-nav-indicator absolute left-0 right-0 bottom-0 h-[2px] rounded-full"
+                    aria-hidden="true"
+                  />
+                )}
               </Link>
             );
           })}
           <button
             type="button"
             onClick={() => onOpenDownload()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#904C6B] text-white font-semibold hover:bg-[#723351] transition-colors cursor-pointer whitespace-nowrap"
+            className="neon-cta-hover inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#904C6B] text-white font-semibold hover:bg-[#723351] cursor-pointer whitespace-nowrap"
           >
             <span>Request a Demo</span>
           </button>

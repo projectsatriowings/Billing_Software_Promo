@@ -450,8 +450,8 @@ export function BarcodeLabelClient() {
                   </span>
                 </nav>
 
-                <div className="text-center max-w-[840px] mx-auto space-y-4">
-                  <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-white border border-[#E9B1C8] px-3.5 py-1 rounded-full">
+                <div className="animate-hero-up text-center max-w-[840px] mx-auto space-y-4">
+                  <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-white/90 border border-[#E9B1C8] px-3.5 py-1 rounded-full shadow-xs">
                     <ScanBarcode className="w-3.5 h-3.5 text-[#904C6B]" aria-hidden="true" />
                     <span>Atriowings Tools &middot; Free Business Utility</span>
                   </span>

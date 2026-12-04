@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { WORKFLOW_STEPS, type FeatureCategory } from "./data";
 import { FeatureEcosystemVisual } from "./FeatureEcosystemVisual";
+import { ScrollReveal } from "./motion/ScrollReveal";
 
 const WORKFLOW_NODE_ANIMATIONS = [
   "animate-workflow-node-1",
@@ -35,7 +36,7 @@ export function WorkflowAndFeaturesSection() {
         className="w-full bg-[#F9EEF3]/65 py-16 md:py-24 border-y border-[#E9B1C8]/70"
       >
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="max-w-[700px] mb-12 lg:mb-16 space-y-3">
+          <ScrollReveal variant="editorial" className="max-w-[700px] mb-12 lg:mb-16 space-y-3">
             <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]">
               Daily Operations
             </span>
@@ -46,7 +47,7 @@ export function WorkflowAndFeaturesSection() {
               Every counter action flows cleanly into your stock ledger, customer balances, and GST
               reports.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* Desktop & Tablet Connected Horizontal Timeline */}
           <div className="relative hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
@@ -109,7 +110,7 @@ export function WorkflowAndFeaturesSection() {
             </div>
 
             {WORKFLOW_STEPS.map((step, idx) => (
-              <div key={step.num} className="relative flex flex-col">
+              <ScrollReveal key={step.num} variant="stagger" delayMs={idx * 75} className="relative flex flex-col">
                 <div className="flex items-center gap-3 mb-5 relative z-10">
                   <span
                     className={`w-10 h-10 rounded-full bg-[#371024] text-white text-[13px] font-extrabold flex items-center justify-center shrink-0 ring-4 ring-[#F9EEF3] transition-colors ${WORKFLOW_NODE_ANIMATIONS[idx] ?? ""}`}
@@ -124,7 +125,7 @@ export function WorkflowAndFeaturesSection() {
                   {step.title}
                 </h3>
                 <p className="text-[14px] text-[#551F3A]/85 leading-[1.65]">{step.desc}</p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
 
@@ -158,7 +159,7 @@ export function WorkflowAndFeaturesSection() {
       <section id="features" className="w-full bg-white py-16 md:py-24">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
-            <div className="max-w-[540px] space-y-3">
+            <ScrollReveal variant="editorial" className="max-w-[540px] space-y-3">
               <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]">
                 Connected Billing Ecosystem
               </span>
@@ -168,7 +169,7 @@ export function WorkflowAndFeaturesSection() {
               <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-[1.7]">
                 Filter by module area to explore the verified capabilities built into the platform.
               </p>
-            </div>
+            </ScrollReveal>
 
             {/* Category Filter Controls — Single-Line Underline Tabs */}
             <div

@@ -12,6 +12,10 @@ import {
   Shirt,
 } from "lucide-react";
 import { TextileFlowMotionSvg } from "./TextileFlowMotionSvg";
+import { GlassSurface } from "../motion/GlassSurface";
+import { ImageMaskReveal } from "../motion/ImageMaskReveal";
+import { ParallaxLayer } from "../motion/ParallaxLayer";
+import { ScrollReveal } from "../motion/ScrollReveal";
 
 /**
  * Verified from TMS_Billing_Software/client/src/components/tailoring/TailoringModal.tsx
@@ -71,23 +75,23 @@ export function TextileSolutionExperience({
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]">
+              <span className="animate-hero-up inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]" style={{ animationDelay: "0ms" }}>
                 Industry Solutions &middot; Textile &amp; Garments
               </span>
-              <h1 className="text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-[1.12] tracking-[-0.02em]">
+              <h1 className="animate-hero-up text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-[1.12] tracking-[-0.02em]" style={{ animationDelay: "80ms" }}>
                 Atriowings Billing Software for Textile &amp; Garment Businesses
               </h1>
-              <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-[1.7]">
+              <p className="animate-hero-up text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-[1.7]" style={{ animationDelay: "160ms" }}>
                 Built around real textile workflows: size and colour variants, size-ratio purchase
                 inwarding, fabric inward in metres with shrinkage %, job-work tracking, customer
                 tailoring measurements, and retail plus B2B wholesale billing.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="animate-hero-up flex flex-wrap items-center gap-3 pt-2" style={{ animationDelay: "240ms" }}>
                 <button
                   type="button"
                   onClick={onOpenDownload}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.25)] transition-colors cursor-pointer"
+                  className="neon-cta-hover inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.25)] cursor-pointer"
                 >
                   <span>Request a Demo</span>
                   <ArrowRight className="w-4 h-4" />
@@ -102,13 +106,13 @@ export function TextileSolutionExperience({
             </div>
 
             <div className="lg:col-span-6 flex justify-center">
-              <div className="w-full max-w-[580px]">
+              <ParallaxLayer speed={14} className="w-full max-w-[580px]">
                 <img
                   src="/images/a2z/real/textile-hero.png"
                   alt="Atriowings Billing Software for Textile Showrooms and Garment Stores"
-                  className="w-full h-auto block object-contain drop-shadow-[0_18px_32px_rgba(55,16,36,0.18)]"
+                  className="animate-hero-mask w-full h-auto block object-contain drop-shadow-[0_18px_32px_rgba(55,16,36,0.18)]"
                 />
-              </div>
+              </ParallaxLayer>
             </div>
           </div>
         </div>
@@ -361,18 +365,20 @@ export function TextileSolutionExperience({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {TEXTILE_SCREENSHOTS.map((shot) => (
-              <div key={shot.title} className="space-y-2.5">
-                <div className="rounded-xl overflow-hidden border border-[#E9B1C8] shadow-[0_14px_36px_-12px_rgba(55,16,36,0.16)] bg-white">
-                  <img
-                    src={shot.src}
-                    alt={shot.alt}
-                    loading="lazy"
-                    className="w-full h-auto block object-cover object-top"
-                  />
-                </div>
+            {TEXTILE_SCREENSHOTS.map((shot, idx) => (
+              <ScrollReveal key={shot.title} variant="stagger" delayMs={idx * 70} className="space-y-2.5">
+                <ImageMaskReveal direction={idx % 2 === 0 ? "up" : "inset"} delayMs={idx * 70}>
+                  <div className="rounded-xl overflow-hidden border border-[#E9B1C8] shadow-[0_14px_36px_-12px_rgba(55,16,36,0.16)] bg-white">
+                    <img
+                      src={shot.src}
+                      alt={shot.alt}
+                      loading="lazy"
+                      className="w-full h-auto block object-cover object-top"
+                    />
+                  </div>
+                </ImageMaskReveal>
                 <p className="text-[14px] font-bold text-[#371024]">{shot.title}</p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
         </div>
@@ -380,27 +386,31 @@ export function TextileSolutionExperience({
 
       {/* 10. CTA */}
       <section className="w-full bg-[#371024] text-white py-14 border-t border-[#723351]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-[680px]">
-            <h2 className="text-[24px] sm:text-[28px] font-extrabold">
-              See Atriowings Billing Software for Your Textile Showroom
-            </h2>
-            <p className="text-[14.5px] text-[#E9B1C8]/90">
-              Schedule a live walkthrough of variant billing, size-ratio inward, tailoring orders,
-              and wholesale invoicing, or explore{" "}
-              <Link href="/solutions/supermarket" className="underline font-semibold text-white">
-                Retail, Grocery &amp; Supermarket Solutions
-              </Link>
-              .
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onOpenDownload}
-            className="px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white text-[15px] font-semibold transition-colors whitespace-nowrap cursor-pointer shrink-0"
-          >
-            Request a Demo
-          </button>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
+          <ScrollReveal variant="glass">
+            <GlassSurface variant="dark" neonEdge sweep className="p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="space-y-2 max-w-[680px]">
+                <h2 className="text-[24px] sm:text-[28px] font-extrabold">
+                  See Atriowings Billing Software for Your Textile Showroom
+                </h2>
+                <p className="text-[14.5px] text-[#E9B1C8]/90">
+                  Schedule a live walkthrough of variant billing, size-ratio inward, tailoring orders,
+                  and wholesale invoicing, or explore{" "}
+                  <Link href="/solutions/supermarket" className="underline font-semibold text-white">
+                    Retail, Grocery &amp; Supermarket Solutions
+                  </Link>
+                  .
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenDownload}
+                className="neon-cta-hover px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white text-[15px] font-semibold whitespace-nowrap cursor-pointer shrink-0"
+              >
+                Request a Demo
+              </button>
+            </GlassSurface>
+          </ScrollReveal>
         </div>
       </section>
     </>

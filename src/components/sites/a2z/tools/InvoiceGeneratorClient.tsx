@@ -235,8 +235,8 @@ export function InvoiceGeneratorClient() {
               </nav>
 
               {/* Title & Intro */}
-              <div className="text-center max-w-[820px] mx-auto space-y-4 mb-10 print:hidden">
-                <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-white border border-[#E9B1C8] px-3.5 py-1 rounded-full">
+              <div className="animate-hero-up text-center max-w-[820px] mx-auto space-y-4 mb-10 print:hidden">
+                <span className="inline-flex items-center gap-2 text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-white/90 border border-[#E9B1C8] px-3.5 py-1 rounded-full shadow-xs">
                   <FileText className="w-3.5 h-3.5 text-[#904C6B]" aria-hidden="true" />
                   <span>Atriowings Tools &middot; Free Business Utility</span>
                 </span>

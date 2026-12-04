@@ -7,6 +7,10 @@ import { RetailCatalogueMotionSvg } from "./RetailCatalogueMotionSvg";
 import { DigitalLedgerSvg } from "./DigitalLedgerSvg";
 import { RetailOperationsFlowSvg } from "./RetailOperationsFlowSvg";
 import { CashierShiftTimelineSvg } from "./CashierShiftTimelineSvg";
+import { GlassSurface } from "../motion/GlassSurface";
+import { ImageMaskReveal } from "../motion/ImageMaskReveal";
+import { ParallaxLayer } from "../motion/ParallaxLayer";
+import { ScrollReveal } from "../motion/ScrollReveal";
 
 interface IndustryPageProps {
   onOpenDownload: () => void;
@@ -30,23 +34,23 @@ export function RetailCommandPage({ onOpenDownload }: IndustryPageProps) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             <div className="lg:col-span-6 space-y-5">
-              <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]">
+              <span className="animate-hero-up inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]" style={{ animationDelay: "0ms" }}>
                 Industry Solutions &middot; Retail Businesses
               </span>
-              <h1 className="text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-[1.12] tracking-[-0.02em]">
+              <h1 className="animate-hero-up text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-[1.12] tracking-[-0.02em]" style={{ animationDelay: "80ms" }}>
                 Atriowings Billing Software for Retail Businesses
               </h1>
-              <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-[1.7]">
+              <p className="animate-hero-up text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-[1.7]" style={{ animationDelay: "160ms" }}>
                 Run fast counter billing with barcode scanning, split Cash/UPI/Card tenders, live
                 product and category stock control, customer credit and supplier ledgers, cashier
                 shift closing, and GSTR-1/2B/3B reporting.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="animate-hero-up flex flex-wrap items-center gap-3 pt-2" style={{ animationDelay: "240ms" }}>
                 <button
                   type="button"
                   onClick={onOpenDownload}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.25)] transition-colors cursor-pointer"
+                  className="neon-cta-hover inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.25)] cursor-pointer"
                 >
                   <span>Request a Demo</span>
                   <ArrowRight className="w-4 h-4" />
@@ -61,13 +65,13 @@ export function RetailCommandPage({ onOpenDownload }: IndustryPageProps) {
             </div>
 
             <div className="lg:col-span-6 flex justify-center">
-              <div className="w-full max-w-[580px]">
+              <ParallaxLayer speed={14} className="w-full max-w-[580px]">
                 <img
                   src="/images/a2z/real/retail-hero.png"
                   alt="Atriowings Billing Software for Retail Businesses"
-                  className="w-full h-auto block object-contain drop-shadow-[0_18px_32px_rgba(55,16,36,0.18)]"
+                  className="animate-hero-mask w-full h-auto block object-contain drop-shadow-[0_18px_32px_rgba(55,16,36,0.18)]"
                 />
-              </div>
+              </ParallaxLayer>
             </div>
           </div>
         </div>
@@ -77,16 +81,20 @@ export function RetailCommandPage({ onOpenDownload }: IndustryPageProps) {
       <section className="w-full bg-white py-14 md:py-20 border-t border-[#E9B1C8]/80">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-7 rounded-xl overflow-hidden border border-[#CC8BA6]/80 shadow-[0_22px_55px_-16px_rgba(55,16,36,0.2)] bg-white">
-              <img
-                src="/images/a2z/real/pos-terminal.jpeg"
-                alt="Atriowings Retail POS Counter Terminal"
-                loading="lazy"
-                className="w-full h-auto block object-cover object-top"
-              />
+            <div className="lg:col-span-7">
+              <ImageMaskReveal direction="up">
+                <div className="rounded-xl overflow-hidden border border-[#CC8BA6]/80 shadow-[0_22px_55px_-16px_rgba(55,16,36,0.2)] bg-white">
+                  <img
+                    src="/images/a2z/real/pos-terminal.jpeg"
+                    alt="Atriowings Retail POS Counter Terminal"
+                    loading="lazy"
+                    className="w-full h-auto block object-cover object-top"
+                  />
+                </div>
+              </ImageMaskReveal>
             </div>
 
-            <div className="lg:col-span-5 space-y-4">
+            <ScrollReveal variant="right" className="lg:col-span-5 space-y-4">
               <span className="inline-block text-[11.5px] font-bold uppercase tracking-widest text-[#904C6B]">
                 01 &middot; Retail Checkout Experience
               </span>
@@ -111,7 +119,7 @@ export function RetailCommandPage({ onOpenDownload }: IndustryPageProps) {
                   </li>
                 ))}
               </ul>
-            </div>
+            </ScrollReveal>
           </div>
 
           <CommandCentreSvg />
@@ -121,7 +129,7 @@ export function RetailCommandPage({ onOpenDownload }: IndustryPageProps) {
       {/* SECTION 02 — PRODUCT & INVENTORY MANAGEMENT (Reversed Editorial + Catalogue SVG) */}
       <section className="w-full bg-[#F9EEF3]/45 py-14 md:py-20 border-y border-[#E9B1C8]/80">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
+          <ScrollReveal variant="left" className="lg:col-span-6 space-y-6">
             <div className="space-y-3">
               <span className="inline-block text-[11.5px] font-bold uppercase tracking-widest text-[#904C6B]">
                 02 &middot; Product Catalogue in Motion
@@ -137,17 +145,19 @@ export function RetailCommandPage({ onOpenDownload }: IndustryPageProps) {
             </div>
 
             <RetailCatalogueMotionSvg />
-          </div>
+          </ScrollReveal>
 
           <div className="lg:col-span-6 space-y-4">
-            <div className="rounded-xl overflow-hidden border border-[#CC8BA6]/80 bg-white shadow-[0_18px_45px_-14px_rgba(55,16,36,0.16)]">
-              <img
-                src="/images/a2z/real/inventory-hub.jpeg"
-                alt="Atriowings Inventory Hub showing live stock balances and low-stock insights"
-                loading="lazy"
-                className="w-full h-auto block object-cover object-top"
-              />
-            </div>
+            <ImageMaskReveal direction="inset">
+              <div className="rounded-xl overflow-hidden border border-[#CC8BA6]/80 bg-white shadow-[0_18px_45px_-14px_rgba(55,16,36,0.16)]">
+                <img
+                  src="/images/a2z/real/inventory-hub.jpeg"
+                  alt="Atriowings Inventory Hub showing live stock balances and low-stock insights"
+                  loading="lazy"
+                  className="w-full h-auto block object-cover object-top"
+                />
+              </div>
+            </ImageMaskReveal>
             <div className="grid grid-cols-2 gap-4 text-[13px] text-[#551F3A] pt-1">
               <div className="border-l-2 border-[#904C6B] pl-3">
                 <strong className="block text-[#371024]">Catalogue &amp; Pricing</strong>
@@ -312,15 +322,17 @@ export function RetailCommandPage({ onOpenDownload }: IndustryPageProps) {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            <div className="space-y-3">
-              <div className="rounded-xl overflow-hidden border border-[#CC8BA6]/80 bg-white shadow-sm">
-                <img
-                  src="/images/a2z/real/sales-dashboard.jpeg"
-                  alt="Atriowings Retail Sales Analysis Dashboard"
-                  loading="lazy"
-                  className="w-full h-auto block object-cover object-top"
-                />
-              </div>
+            <ScrollReveal variant="left" className="space-y-3">
+              <ImageMaskReveal direction="up">
+                <div className="rounded-xl overflow-hidden border border-[#CC8BA6]/80 bg-white shadow-sm">
+                  <img
+                    src="/images/a2z/real/sales-dashboard.jpeg"
+                    alt="Atriowings Retail Sales Analysis Dashboard"
+                    loading="lazy"
+                    className="w-full h-auto block object-cover object-top"
+                  />
+                </div>
+              </ImageMaskReveal>
               <h3 className="text-[18px] font-bold text-[#371024]">
                 Sales Analysis &amp; Business Reporting
               </h3>
@@ -328,17 +340,19 @@ export function RetailCommandPage({ onOpenDownload }: IndustryPageProps) {
                 Review hourly sales curves, bill counts, profit margins, and payment breakdowns
                 across Cash, UPI, and Card counters.
               </p>
-            </div>
+            </ScrollReveal>
 
-            <div className="space-y-3">
-              <div className="rounded-xl overflow-hidden border border-[#CC8BA6]/80 bg-white shadow-sm">
-                <img
-                  src="/images/a2z/real/gst-overview.jpeg"
-                  alt="Atriowings GST Overview, GSTR-1, ITC/2B and GSTR-3B Reporting"
-                  loading="lazy"
-                  className="w-full h-auto block object-cover object-top"
-                />
-              </div>
+            <ScrollReveal variant="right" delayMs={80} className="space-y-3">
+              <ImageMaskReveal direction="inset" delayMs={80}>
+                <div className="rounded-xl overflow-hidden border border-[#CC8BA6]/80 bg-white shadow-sm">
+                  <img
+                    src="/images/a2z/real/gst-overview.jpeg"
+                    alt="Atriowings GST Overview, GSTR-1, ITC/2B and GSTR-3B Reporting"
+                    loading="lazy"
+                    className="w-full h-auto block object-cover object-top"
+                  />
+                </div>
+              </ImageMaskReveal>
               <h3 className="text-[18px] font-bold text-[#371024]">
                 GST Overview, GSTR-1, ITC / 2B &amp; GSTR-3B
               </h3>
@@ -346,33 +360,37 @@ export function RetailCommandPage({ onOpenDownload }: IndustryPageProps) {
                 Prepare GSTR-1 outward sales registers, reconcile purchase Input Tax Credit against
                 GSTR-2B, and review GSTR-3B summaries directly from your billing data.
               </p>
-            </div>
+            </ScrollReveal>
           </div>
         </div>
       </section>
 
       {/* FINAL CTA */}
       <section className="w-full bg-[#371024] text-white py-14 border-t border-[#723351]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-1.5 max-w-[680px]">
-            <h2 className="text-[24px] sm:text-[28px] font-extrabold">
-              Ready to Streamline Your Retail Billing &amp; Inventory?
-            </h2>
-            <p className="text-[14.5px] text-[#E9B1C8]/90">
-              Book a guided demo for your retail counters or compare{" "}
-              <Link href="/pricing" className="underline font-semibold text-white">
-                Plans &amp; Pricing
-              </Link>
-              .
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onOpenDownload}
-            className="px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white font-semibold text-[15px] cursor-pointer shrink-0 transition-colors"
-          >
-            Request a Demo
-          </button>
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
+          <ScrollReveal variant="glass">
+            <GlassSurface variant="dark" neonEdge sweep className="p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="space-y-1.5 max-w-[680px]">
+                <h2 className="text-[24px] sm:text-[28px] font-extrabold">
+                  Ready to Streamline Your Retail Billing &amp; Inventory?
+                </h2>
+                <p className="text-[14.5px] text-[#E9B1C8]/90">
+                  Book a guided demo for your retail counters or compare{" "}
+                  <Link href="/pricing" className="underline font-semibold text-white">
+                    Plans &amp; Pricing
+                  </Link>
+                  .
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenDownload}
+                className="neon-cta-hover px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white font-semibold text-[15px] cursor-pointer shrink-0"
+              >
+                Request a Demo
+              </button>
+            </GlassSurface>
+          </ScrollReveal>
         </div>
       </section>
     </>
