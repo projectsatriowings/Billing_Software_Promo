@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Check, CheckCircle2, Copy, Loader2, Monitor, Smartphone, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CheckCircle2, Loader2, X } from "lucide-react";
 
 interface DownloadModalProps {
   initialPhone?: string;
@@ -13,13 +13,29 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
   const [phone, setPhone] = useState(initialPhone);
   const [email, setEmail] = useState("");
   const [businessType, setBusinessType] = useState<"Retail" | "Supermarket" | "Textile">("Retail");
-  const [platform, setPlatform] = useState<"Windows Desktop" | "Mobile App" | "Web Browser">(
-    "Windows Desktop"
-  );
+  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(["Windows Desktop"]);
+  const [customPlatform, setCustomPlatform] = useState("");
+  const platformSummary = [
+    ...selectedPlatforms,
+    ...(customPlatform.trim() ? [customPlatform.trim()] : []),
+  ].join(", ");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!submitted) return;
+    const timer = setTimeout(() => {
+      onClose();
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [submitted, onClose]);
+
+  function togglePlatform(option: string) {
+    setSelectedPlatforms((prev) =>
+      prev.includes(option) ? prev.filter((item) => item !== option) : [...prev, option]
+    );
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -28,6 +44,12 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
       setError("Please enter a valid 10-digit mobile number.");
       return;
     }
+
+    if (!platformSummary) {
+      setError("Please select or enter at least one preferred platform.");
+      return;
+    }
+    const platform = platformSummary;
 
     setError("");
     setSending(true);
@@ -78,24 +100,6 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
       setError("Network error while sending request. Please try again.");
     } finally {
       setSending(false);
-    }
-  }
-
-  async function handleCopy() {
-    const lines = [
-      "Atriowings Billing Software Demo Request",
-      ...(name.trim() ? [`Name: ${name.trim()}`] : []),
-      `Phone: +91 ${phone}`,
-      ...(email.trim() ? [`Email: ${email.trim()}`] : []),
-      `Business: ${businessType}`,
-      `Preferred Platform: ${platform}`,
-    ];
-    try {
-      await navigator.clipboard.writeText(lines.join("\n"));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard API unavailable
     }
   }
 
@@ -182,24 +186,35 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
 
               <div>
                 <p className="text-[11.5px] font-semibold uppercase tracking-wide text-[#723351] mb-1.5">
-                  Preferred Platform
+                  Preferred Platform <span className="normal-case font-normal text-[#904C6B]">(select one or more)</span>
                 </p>
                 <div className="grid grid-cols-3 gap-2">
-                  {(["Windows Desktop", "Mobile App", "Web Browser"] as const).map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      onClick={() => setPlatform(option)}
-                      className={`px-2.5 py-2 rounded-lg text-[12px] font-semibold border transition-colors cursor-pointer ${
-                        platform === option
-                          ? "bg-[#904C6B] border-[#904C6B] text-white"
-                          : "bg-[#E9B1C8]/15 border-[#CC8BA6]/60 text-[#551F3A] hover:border-[#904C6B]"
-                      }`}
-                    >
-                      {option}
-                    </button>
-                  ))}
+                  {(["Windows Desktop", "Mobile App", "Web Browser"] as const).map((option) => {
+                    const isSelected = selectedPlatforms.includes(option);
+                    return (
+                      <button
+                        key={option}
+                        type="button"
+                        aria-pressed={isSelected}
+                        onClick={() => togglePlatform(option)}
+                        className={`px-2.5 py-2 rounded-lg text-[12px] font-semibold border transition-colors cursor-pointer ${
+                          isSelected
+                            ? "bg-[#904C6B] border-[#904C6B] text-white"
+                            : "bg-[#E9B1C8]/15 border-[#CC8BA6]/60 text-[#551F3A] hover:border-[#904C6B]"
+                        }`}
+                      >
+                        {option}
+                      </button>
+                    );
+                  })}
                 </div>
+                <input
+                  type="text"
+                  value={customPlatform}
+                  onChange={(e) => setCustomPlatform(e.target.value)}
+                  placeholder="Other platform / device (optional, e.g. Mac, Android Tablet)"
+                  className="mt-2 w-full px-3.5 py-2 rounded-xl border border-[#CC8BA6] text-[13px] outline-none text-[#371024] placeholder:text-[#AE6987] focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
+                />
               </div>
 
               {error && (
@@ -217,30 +232,13 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
                 <span>{sending ? "Sending Request..." : "Request App & Demo"}</span>
               </button>
             </form>
-
-            <div className="mt-5 pt-4 border-t border-[#E9B1C8]/60 grid grid-cols-2 gap-3">
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#E9B1C8]/15 border border-[#CC8BA6]/50">
-                <Monitor className="w-5 h-5 text-[#904C6B] shrink-0" />
-                <div className="text-[12.5px] text-[#723351]">
-                  <p className="font-semibold text-[#371024]">Windows Desktop</p>
-                  <p>Desktop App</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-2.5 p-3 rounded-xl bg-[#E9B1C8]/15 border border-[#CC8BA6]/50">
-                <Smartphone className="w-5 h-5 text-[#904C6B] shrink-0" />
-                <div className="text-[12.5px] text-[#723351]">
-                  <p className="font-semibold text-[#371024]">Mobile App</p>
-                  <p>Android App</p>
-                </div>
-              </div>
-            </div>
           </>
         ) : (
           <div className="text-center py-4 space-y-4">
             <CheckCircle2 className="w-12 h-12 text-[#904C6B] mx-auto" />
             <h2 className="text-[20px] font-bold text-[#371024]">Demo Request Sent!</h2>
             <p className="text-[14px] text-[#723351] leading-relaxed">
-              Your demo inquiry for <strong>+91 {phone}</strong> ({businessType} · {platform}) has
+              Your demo inquiry for <strong>+91 {phone}</strong> ({businessType} · {platformSummary}) has
               been emailed to our team.
             </p>
             <div className="text-[13px] text-[#551F3A] bg-[#E9B1C8]/15 border border-[#CC8BA6]/50 rounded-xl p-3 text-left space-y-1">
@@ -261,22 +259,13 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
                 <strong>Business:</strong> {businessType}
               </p>
               <p>
-                <strong>Platform:</strong> {platform}
+                <strong>Platform:</strong> {platformSummary}
               </p>
             </div>
-            <div className="flex items-center justify-center gap-3 pt-1">
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-[#CC8BA6] text-[#551F3A] text-[13.5px] font-semibold hover:bg-[#E9B1C8]/20 transition-colors cursor-pointer"
-              >
-                {copied ? (
-                  <Check className="w-4 h-4 text-[#904C6B]" />
-                ) : (
-                  <Copy className="w-4 h-4" />
-                )}
-                <span>{copied ? "Copied" : "Copy Details"}</span>
-              </button>
+            <p className="text-[12px] text-[#904C6B]">
+              Closing automatically in 5 seconds...
+            </p>
+            <div className="flex items-center justify-center pt-1">
               <button
                 type="button"
                 onClick={onClose}

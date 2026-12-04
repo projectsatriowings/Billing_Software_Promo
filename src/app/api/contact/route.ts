@@ -62,7 +62,7 @@ export async function POST(request: Request) {
   const name = cleanField(body.name, 120);
   const phoneDigits = cleanField(body.phone, 20).replace(/\D/g, "");
   const email = cleanField(body.email, 160);
-  const platform = cleanField(body.platform, 80);
+  const platform = cleanField(body.platform, 200);
   const businessType = cleanField(body.businessType, 80);
   const city = cleanField(body.city, 120);
   const message = cleanMultilineField(body.message, 2000);
