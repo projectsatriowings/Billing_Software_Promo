@@ -555,17 +555,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
     ],
   },
   {
-    title: "Business Solutions",
-    links: [
-      { label: "POS & Barcode Billing", href: "/solutions/pos" },
-      { label: "GST & Non-GST Invoicing", href: "/solutions/invoicing" },
-      { label: "Inventory & Variants", href: "/solutions/inventory" },
-      { label: "Returns & Credit Notes", href: "/solutions/returns-credit-notes" },
-      { label: "OCR Supplier Invoices", href: "/solutions/ocr" },
-      { label: "GSTR & Accounting", href: "/solutions/accounting" },
-    ],
-  },
-  {
     title: "Industry Solutions",
     links: [
       { label: "Retail Stores", href: "/solutions/retail" },

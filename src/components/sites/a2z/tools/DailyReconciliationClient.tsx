@@ -30,6 +30,7 @@ import {
 import { formatINR } from "@/lib/tools/discountProfitEngine";
 import { RECONCILIATION_FAQS, RECONCILIATION_STEPS } from "./dailyReconciliationContent";
 import { DailyReconciliationResults } from "./DailyReconciliationResults";
+import { SimpleCashComparison, SimpleComparisonData } from "./SimpleCashComparison";
 
 function createInitialForm(dateValue = ""): DailyReconciliationFormValues {
   return {
@@ -64,6 +65,8 @@ interface MoneyFieldProps {
   helpText: string;
   error?: string;
   optional?: boolean;
+  required?: boolean;
+  large?: boolean;
 }
 
 function MoneyField({
@@ -75,11 +78,21 @@ function MoneyField({
   helpText,
   error,
   optional = false,
+  required = false,
+  large = false,
 }: MoneyFieldProps) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-[14px] font-semibold text-[#371024]">
-        {label}{" "}
+      <label
+        htmlFor={id}
+        className={`block font-semibold text-[#371024] ${large ? "text-[15px]" : "text-[14px]"}`}
+      >
+        {label}
+        {required && (
+          <span className="text-[#904C6B] ml-1" aria-hidden="true">
+            *
+          </span>
+        )}{" "}
         {optional && (
           <span className="text-[12.5px] font-normal text-[#723351]">(Optional)</span>
         )}
@@ -91,7 +104,11 @@ function MoneyField({
             : "border-[#CC8BA6] focus-within:border-[#904C6B] focus-within:ring-[#904C6B]/20"
         }`}
       >
-        <span className="px-3.5 py-2.5 bg-[#E9B1C8]/20 text-[#551F3A] text-[14px] font-semibold border-r border-[#E9B1C8]">
+        <span
+          className={`bg-[#E9B1C8]/20 text-[#551F3A] font-semibold border-r border-[#E9B1C8] ${
+            large ? "px-4 py-3 text-[16px]" : "px-3.5 py-2.5 text-[14px]"
+          }`}
+        >
           ₹
         </span>
         <input
@@ -104,9 +121,13 @@ function MoneyField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder}
+          required={required}
+          aria-required={required}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : `${id}-help`}
-          className="w-full px-3.5 py-2.5 text-[14.5px] outline-none text-[#371024] placeholder:text-[#AE6987]"
+          className={`w-full outline-none text-[#371024] placeholder:text-[#AE6987] ${
+            large ? "px-4 py-3 text-[16px] sm:text-[17px] font-semibold" : "px-3.5 py-2.5 text-[14.5px]"
+          }`}
         />
       </div>
       {error ? (
@@ -132,6 +153,7 @@ export function DailyReconciliationClient() {
   );
   const [form, setForm] = useState<DailyReconciliationFormValues>(() => createInitialForm(""));
   const [errors, setErrors] = useState<ReconciliationFormErrors>({});
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [denominationOpen, setDenominationOpen] = useState(false);
   const [result, setResult] = useState<DailyReconciliationResult | null>(null);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -147,6 +169,55 @@ export function DailyReconciliationClient() {
     const parsed = Number(form.openingCash.trim());
     return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
   }, [form.openingCash]);
+
+  const simpleComparison = useMemo<{
+    hasAnyInput: boolean;
+    data: SimpleComparisonData;
+    fieldErrors: Partial<Record<"cashSales" | "actualUpiCollections" | "actualCardCollections" | "actualClosingCash", string>>;
+  }>(() => {
+    const parseSimple = (raw: string, label: string) => {
+      const trimmed = raw.trim();
+      if (trimmed === "") return { hasValue: false, value: 0, error: undefined };
+      const num = Number(trimmed);
+      if (!Number.isFinite(num) || num < 0) {
+        return { hasValue: true, value: 0, error: `${label} cannot be negative.` };
+      }
+      return { hasValue: true, value: Math.round((num + Number.EPSILON) * 100) / 100, error: undefined };
+    };
+
+    const cash = parseSimple(form.cashSales, "Cash Sales");
+    const upi = parseSimple(form.actualUpiCollections, "UPI Collections");
+    const card = parseSimple(form.actualCardCollections, "Card Collections");
+    const actualCash = parseSimple(form.actualClosingCash, "Actual Cash in Hand");
+
+    const fieldErrors: Partial<
+      Record<"cashSales" | "actualUpiCollections" | "actualCardCollections" | "actualClosingCash", string>
+    > = {};
+    if (cash.error) fieldErrors.cashSales = cash.error;
+    if (upi.error) fieldErrors.actualUpiCollections = upi.error;
+    if (card.error) fieldErrors.actualCardCollections = card.error;
+    if (actualCash.error) fieldErrors.actualClosingCash = actualCash.error;
+
+    const totalCollections = Math.round((cash.value + upi.value + card.value + Number.EPSILON) * 100) / 100;
+    const hasActualCash = actualCash.hasValue && !actualCash.error;
+    const cashDifference = hasActualCash
+      ? Math.round((actualCash.value - cash.value + Number.EPSILON) * 100) / 100
+      : null;
+
+    return {
+      hasAnyInput: cash.hasValue || upi.hasValue || card.hasValue || actualCash.hasValue,
+      fieldErrors,
+      data: {
+        cashSales: cash.value,
+        upiCollections: upi.value,
+        cardCollections: card.value,
+        totalCollections,
+        hasActualCash,
+        actualCashInHand: actualCash.value,
+        cashDifference,
+      },
+    };
+  }, [form.cashSales, form.actualUpiCollections, form.actualCardCollections, form.actualClosingCash]);
 
   function clearError(field: ReconciliationFieldErrorKey) {
     if (errors[field] || errors.general) {
@@ -293,448 +364,539 @@ export function DailyReconciliationClient() {
                   Daily Cash &amp; UPI Reconciliation
                 </h1>
                 <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-relaxed">
-                  Calculate your daily cash balance, reconcile UPI and card collections, and
-                  identify payment differences in minutes.
+                  Check your daily cash, UPI, and card collections in seconds. Open advanced mode
+                  anytime for full drawer reconciliation.
                 </p>
               </div>
 
               {/* Calculator Form */}
               <form onSubmit={handleSubmit} noValidate className="max-w-[980px] mx-auto space-y-6">
-                {/* Top Action Bar */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-[#E9B1C8] rounded-2xl px-5 py-4 shadow-xs">
-                  <p className="text-[13px] text-[#723351]">
-                    Leave unused optional fields blank to treat them as ₹0. All calculations stay in
-                    your browser.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={handleLoadSample}
-                    className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3.5 py-2 rounded-xl bg-[#F9EEF3] hover:bg-[#E9B1C8]/45 border border-[#E9B1C8] text-[#723351] text-[12.5px] font-semibold transition-colors cursor-pointer shrink-0"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-[#904C6B]" aria-hidden="true" />
-                    <span>Load Example Day</span>
-                  </button>
-                </div>
-
-                {/* Section 1: Business & Daily Details */}
-                <div className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5">
-                  <div>
-                    <h2 className="text-[19px] font-bold text-[#371024]">
-                      Business &amp; Daily Details
-                    </h2>
-                    <p className="text-[13px] text-[#723351]">
-                      Set your store name, reconciliation date, and starting drawer cash.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor="businessName"
-                        className="block text-[14px] font-semibold text-[#371024]"
-                      >
-                        Business Name{" "}
-                        <span className="text-[12.5px] font-normal text-[#723351]">(Optional)</span>
-                      </label>
-                      <input
-                        id="businessName"
-                        name="businessName"
-                        type="text"
-                        value={form.businessName}
-                        onChange={(e) => updateField("businessName", e.target.value)}
-                        placeholder="e.g., Shree Krishna Store"
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#CC8BA6] text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
-                      />
-                      <p className="text-[12px] text-[#723351]/90">
-                        Printed on your summary and daily PDF report.
+                {/* Primary Simplified Interface (Only 4 Fields) */}
+                <div className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-6">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9B1C8]/60">
+                    <div>
+                      <h2 className="text-[20px] sm:text-[22px] font-bold text-[#371024]">
+                        Quick Daily Sales &amp; Cash Check
+                      </h2>
+                      <p className="text-[13px] text-[#723351]">
+                        Enter today&rsquo;s sales and collections. Totals calculate automatically.
                       </p>
                     </div>
-
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor="reconciliationDate"
-                        className="block text-[14px] font-semibold text-[#371024]"
-                      >
-                        Date
-                      </label>
-                      <input
-                        id="reconciliationDate"
-                        name="reconciliationDate"
-                        type="date"
-                        value={effectiveDateValue}
-                        onChange={(e) => updateField("reconciliationDate", e.target.value)}
-                        aria-invalid={Boolean(errors.reconciliationDate)}
-                        className={`w-full px-4 py-2.5 rounded-xl border text-[14.5px] text-[#371024] outline-none focus:ring-2 ${
-                          errors.reconciliationDate
-                            ? "border-red-500 focus:border-red-600 focus:ring-red-500/20"
-                            : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
-                        }`}
-                      />
-                      {errors.reconciliationDate ? (
-                        <p role="alert" className="text-[12.5px] text-red-700 font-medium">
-                          {errors.reconciliationDate}
-                        </p>
-                      ) : (
-                        <p className="text-[12px] text-[#723351]/90">
-                          Defaults to today&rsquo;s local date.
-                        </p>
-                      )}
-                    </div>
-
-                    <MoneyField
-                      id="openingCash"
-                      label="Opening Cash Balance"
-                      value={form.openingCash}
-                      onChange={(v) => updateField("openingCash", v)}
-                      placeholder="e.g., 5000"
-                      helpText="Cash available in the cash drawer at the start of the day."
-                      error={errors.openingCash}
-                    />
-                  </div>
-                </div>
-
-                {/* Section 2: Cash Collection & Reconciliation */}
-                <div className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9B1C8]/60">
-                    <div className="flex items-center gap-3">
-                      <span className="w-10 h-10 rounded-xl bg-[#E9B1C8]/35 text-[#904C6B] flex items-center justify-center shrink-0">
-                        <Banknote className="w-5 h-5" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <h2 className="text-[19px] font-bold text-[#371024]">
-                          Cash Collection &amp; Reconciliation
-                        </h2>
-                        <p className="text-[13px] text-[#723351]">
-                          Record daily cash inflows, expenses, bank deposits, and actual drawer
-                          cash.
-                        </p>
-                      </div>
-                    </div>
-                    <div className="text-[12.5px] font-semibold text-[#551F3A] bg-[#F9EEF3] border border-[#E9B1C8] px-3.5 py-2 rounded-xl shrink-0">
-                      Opening Cash: <strong className="text-[#371024]">{formatINR(openingCashPreview)}</strong>
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <MoneyField
-                      id="cashSales"
-                      label="Cash Sales"
-                      value={form.cashSales}
-                      onChange={(v) => updateField("cashSales", v)}
-                      placeholder="e.g., 10000"
-                      helpText="Total cash sales recorded in your bills or POS for the day."
-                      error={errors.cashSales}
-                    />
-                    <MoneyField
-                      id="additionalCashReceived"
-                      label="Additional Cash Received"
-                      value={form.additionalCashReceived}
-                      onChange={(v) => updateField("additionalCashReceived", v)}
-                      placeholder="e.g., 1000"
-                      helpText="Customer credit dues collected or extra cash added to the drawer."
-                      error={errors.additionalCashReceived}
-                      optional
-                    />
-                    <MoneyField
-                      id="cashExpenses"
-                      label="Cash Expenses"
-                      value={form.cashExpenses}
-                      onChange={(v) => updateField("cashExpenses", v)}
-                      placeholder="e.g., 2000"
-                      helpText="Petty cash, tea/snacks, courier, or store expenses paid from the drawer."
-                      error={errors.cashExpenses}
-                      optional
-                    />
-                    <MoneyField
-                      id="cashRefunds"
-                      label="Cash Refunds"
-                      value={form.cashRefunds}
-                      onChange={(v) => updateField("cashRefunds", v)}
-                      placeholder="e.g., 500"
-                      helpText="Cash returned to customers for product returns or cancellations."
-                      error={errors.cashRefunds}
-                      optional
-                    />
-                    <MoneyField
-                      id="cashDepositedToBank"
-                      label="Cash Deposited into Bank"
-                      value={form.cashDepositedToBank}
-                      onChange={(v) => updateField("cashDepositedToBank", v)}
-                      placeholder="e.g., 3000"
-                      helpText="Cash removed from the drawer for bank deposit or owner safe drop."
-                      error={errors.cashDepositedToBank}
-                      optional
-                    />
-                    <MoneyField
-                      id="cashWithdrawnFromDrawer"
-                      label="Cash Withdrawn from Drawer"
-                      value={form.cashWithdrawnFromDrawer}
-                      onChange={(v) => updateField("cashWithdrawnFromDrawer", v)}
-                      placeholder="0"
-                      helpText="Cash brought into the drawer from bank/ATM withdrawal for change."
-                      error={errors.cashWithdrawnFromDrawer}
-                      optional
-                    />
-                    <div className="md:col-span-2">
-                      <MoneyField
-                        id="actualClosingCash"
-                        label="Actual Closing Cash"
-                        value={form.actualClosingCash}
-                        onChange={(v) => updateField("actualClosingCash", v)}
-                        placeholder="e.g., 10500"
-                        helpText="Physical cash counted in the drawer at closing time (or apply total from the Denomination Counter below)."
-                        error={errors.actualClosingCash}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Optional Expandable Cash Denomination Counter */}
-                  <div className="rounded-2xl border border-[#E9B1C8] bg-[#FDF8FA] overflow-hidden">
-                    <button
-                      type="button"
-                      onClick={() => setDenominationOpen((prev) => !prev)}
-                      aria-expanded={denominationOpen}
-                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#F9EEF3]/80 transition-colors cursor-pointer"
-                    >
-                      <div className="flex items-center gap-3">
-                        <span className="w-8 h-8 rounded-lg bg-[#E9B1C8]/40 text-[#904C6B] flex items-center justify-center shrink-0">
-                          <Coins className="w-4.5 h-4.5" aria-hidden="true" />
-                        </span>
-                        <div>
-                          <div className="text-[15px] font-bold text-[#371024]">
-                            Cash Denomination Counter{" "}
-                            <span className="text-[12.5px] font-normal text-[#723351]">
-                              (Optional)
-                            </span>
-                          </div>
-                          <div className="text-[12.5px] text-[#723351]">
-                            Count notes &amp; coins (₹500 to ₹1) — Current Physical Total:{" "}
-                            <strong className="text-[#371024]">
-                              {formatINR(denominationLive.totalPhysicalCash)}
-                            </strong>
-                          </div>
-                        </div>
-                      </div>
-                      <ChevronDown
-                        className={`w-5 h-5 text-[#904C6B] shrink-0 transition-transform duration-200 ${
-                          denominationOpen ? "rotate-180" : ""
-                        }`}
-                        aria-hidden="true"
-                      />
-                    </button>
-
-                    {denominationOpen && (
-                      <div className="px-5 pb-5 pt-4 border-t border-[#E9B1C8]/70 bg-white space-y-4">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                          {DENOMINATIONS.map((denom) => {
-                            const rawQty = form.denominations[denom];
-                            const row = denominationLive.rows.find((r) => r.denomination === denom);
-                            const rowTotal = row ? row.total : 0;
-                            return (
-                              <div
-                                key={denom}
-                                className="flex items-center justify-between gap-2.5 rounded-xl border border-[#E9B1C8] bg-[#FDF8FA] px-3.5 py-2.5"
-                              >
-                                <label
-                                  htmlFor={`denom-${denom}`}
-                                  className="text-[14px] font-bold text-[#371024] w-14 shrink-0"
-                                >
-                                  ₹{denom}
-                                </label>
-                                <span className="text-[13px] text-[#723351]">&times;</span>
-                                <input
-                                  id={`denom-${denom}`}
-                                  type="number"
-                                  inputMode="numeric"
-                                  min="0"
-                                  step="1"
-                                  value={rawQty}
-                                  onChange={(e) => updateDenomination(denom, e.target.value)}
-                                  placeholder="0"
-                                  aria-label={`Quantity of ₹${denom} notes or coins`}
-                                  className="w-20 px-2.5 py-1.5 rounded-lg border border-[#CC8BA6] bg-white text-[13.5px] text-center text-[#371024] outline-none focus:border-[#904C6B]"
-                                />
-                                <span className="text-[13px] font-bold text-[#551F3A] text-right flex-1 min-w-[74px]">
-                                  = {formatINR(rowTotal)}
-                                </span>
-                              </div>
-                            );
-                          })}
-                        </div>
-
-                        {errors.denominations && (
-                          <p role="alert" className="text-[12.5px] text-red-700 font-medium">
-                            {errors.denominations}
-                          </p>
-                        )}
-
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#E9B1C8]/60">
-                          <div className="text-[15px] font-bold text-[#371024]">
-                            Total Physical Cash:{" "}
-                            <span className="text-[#904C6B] text-[18px]">
-                              {formatINR(denominationLive.totalPhysicalCash)}
-                            </span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={handleApplyPhysicalCash}
-                            className="px-4 py-2.5 rounded-xl bg-[#551F3A] hover:bg-[#371024] text-white text-[13.5px] font-semibold transition-colors cursor-pointer"
-                          >
-                            Use as Actual Closing Cash
-                          </button>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Section 3 & 4: UPI & Card Reconciliation */}
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                  {/* UPI Reconciliation */}
-                  <div className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-7 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5">
-                    <div className="flex items-center gap-3 pb-4 border-b border-[#E9B1C8]/60">
-                      <span className="w-10 h-10 rounded-xl bg-[#E9B1C8]/35 text-[#904C6B] flex items-center justify-center shrink-0">
-                        <Smartphone className="w-5 h-5" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <h2 className="text-[19px] font-bold text-[#371024]">
-                          UPI Collection Reconciliation
-                        </h2>
-                        <p className="text-[12.5px] text-[#723351]">
-                          Compare billing-system UPI sales with actual UPI app collections.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="space-y-4">
-                      <MoneyField
-                        id="recordedUpiSales"
-                        label="Recorded UPI Sales"
-                        value={form.recordedUpiSales}
-                        onChange={(v) => updateField("recordedUpiSales", v)}
-                        placeholder="e.g., 15000"
-                        helpText="Total UPI sales billed in your software or sales register."
-                        error={errors.recordedUpiSales}
-                      />
-                      <MoneyField
-                        id="actualUpiCollections"
-                        label="Actual UPI Collections"
-                        value={form.actualUpiCollections}
-                        onChange={(v) => updateField("actualUpiCollections", v)}
-                        placeholder="e.g., 14500"
-                        helpText="Actual payments received in PhonePe, GPay, Paytm, or merchant UPI app."
-                        error={errors.actualUpiCollections}
-                      />
-                      <MoneyField
-                        id="upiRefunds"
-                        label="UPI Refunds"
-                        value={form.upiRefunds}
-                        onChange={(v) => updateField("upiRefunds", v)}
-                        placeholder="0"
-                        helpText="Refunds issued via UPI during the day."
-                        error={errors.upiRefunds}
-                        optional
-                      />
-                      <MoneyField
-                        id="upiSettlementAmount"
-                        label="UPI Settlement Amount"
-                        value={form.upiSettlementAmount}
-                        onChange={(v) => updateField("upiSettlementAmount", v)}
-                        placeholder="Leave blank if pending"
-                        helpText="Bank payout settled so far. Shown separately—pending settlements are not treated as collection shortages."
-                        error={errors.upiSettlementAmount}
-                        optional
-                      />
-                    </div>
-                  </div>
-
-                  {/* Card Payment Reconciliation */}
-                  <div className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-7 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5">
-                    <div className="flex items-center gap-3 pb-4 border-b border-[#E9B1C8]/60">
-                      <span className="w-10 h-10 rounded-xl bg-[#E9B1C8]/35 text-[#904C6B] flex items-center justify-center shrink-0">
-                        <CreditCard className="w-5 h-5" aria-hidden="true" />
-                      </span>
-                      <div>
-                        <h2 className="text-[19px] font-bold text-[#371024]">
-                          Card Payment Reconciliation
-                        </h2>
-                        <p className="text-[12.5px] text-[#723351]">
-                          Compare billed card sales with card swipe / POS terminal batch totals.
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="space-y-4">
-                      <MoneyField
-                        id="recordedCardSales"
-                        label="Recorded Card Sales"
-                        value={form.recordedCardSales}
-                        onChange={(v) => updateField("recordedCardSales", v)}
-                        placeholder="e.g., 5000"
-                        helpText="Total debit/credit card sales recorded in your billing software."
-                        error={errors.recordedCardSales}
-                      />
-                      <MoneyField
-                        id="actualCardCollections"
-                        label="Actual Card Collections"
-                        value={form.actualCardCollections}
-                        onChange={(v) => updateField("actualCardCollections", v)}
-                        placeholder="e.g., 5000"
-                        helpText="Actual batch total shown on your card POS terminal."
-                        error={errors.actualCardCollections}
-                      />
-                      <MoneyField
-                        id="cardRefunds"
-                        label="Card Refunds"
-                        value={form.cardRefunds}
-                        onChange={(v) => updateField("cardRefunds", v)}
-                        placeholder="0"
-                        helpText="Card refunds or voided transactions processed today."
-                        error={errors.cardRefunds}
-                        optional
-                      />
-                      <MoneyField
-                        id="cardSettlementAmount"
-                        label="Card Settlement Amount"
-                        value={form.cardSettlementAmount}
-                        onChange={(v) => updateField("cardSettlementAmount", v)}
-                        placeholder="Leave blank if pending"
-                        helpText="Net amount credited to bank. Shown separately so MDR fees or T+1 delays are not treated as losses."
-                        error={errors.cardSettlementAmount}
-                        optional
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* General validation + Form Buttons */}
-                <div className="bg-white border border-[#E9B1C8] rounded-3xl p-6 shadow-xs space-y-4">
-                  {errors.general && (
-                    <p
-                      role="alert"
-                      className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-[13.5px] text-red-800 font-medium"
-                    >
-                      {errors.general}
-                    </p>
-                  )}
-
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                    <button
-                      type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.28)] transition-colors cursor-pointer"
-                    >
-                      <Calculator className="w-4.5 h-4.5" aria-hidden="true" />
-                      <span>Calculate / Reconcile</span>
-                    </button>
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] font-semibold text-[15px] transition-colors cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 self-start sm:self-auto px-4 py-2 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] text-[13.5px] font-semibold transition-colors cursor-pointer shrink-0"
                     >
                       <RotateCcw className="w-4 h-4" aria-hidden="true" />
                       <span>Reset</span>
                     </button>
                   </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <MoneyField
+                      id="cashSales"
+                      label="Cash Sales (₹)"
+                      value={form.cashSales}
+                      onChange={(v) => updateField("cashSales", v)}
+                      placeholder="e.g., 10000"
+                      helpText="Total cash received from sales today."
+                      error={simpleComparison.fieldErrors.cashSales || errors.cashSales}
+                      required
+                      large
+                    />
+                    <MoneyField
+                      id="actualUpiCollections"
+                      label="UPI Collections (₹)"
+                      value={form.actualUpiCollections}
+                      onChange={(v) => updateField("actualUpiCollections", v)}
+                      placeholder="e.g., 15000"
+                      helpText="Total received via PhonePe, GPay, Paytm, or UPI."
+                      error={
+                        simpleComparison.fieldErrors.actualUpiCollections ||
+                        errors.actualUpiCollections
+                      }
+                      required
+                      large
+                    />
+                    <MoneyField
+                      id="actualCardCollections"
+                      label="Card Collections (₹)"
+                      value={form.actualCardCollections}
+                      onChange={(v) => updateField("actualCardCollections", v)}
+                      placeholder="e.g., 5000"
+                      helpText="Total received via debit or credit card machine."
+                      error={
+                        simpleComparison.fieldErrors.actualCardCollections ||
+                        errors.actualCardCollections
+                      }
+                      optional
+                      large
+                    />
+                    <MoneyField
+                      id="actualClosingCash"
+                      label="Actual Cash in Hand (₹)"
+                      value={form.actualClosingCash}
+                      onChange={(v) => updateField("actualClosingCash", v)}
+                      placeholder="e.g., 10000"
+                      helpText="Physical cash counted in your drawer (leave blank to skip)."
+                      error={
+                        simpleComparison.fieldErrors.actualClosingCash || errors.actualClosingCash
+                      }
+                      optional
+                      large
+                    />
+                  </div>
+                </div>
+
+                {/* Live Simple Cash Comparison Results */}
+                {simpleComparison.hasAnyInput &&
+                  Object.keys(simpleComparison.fieldErrors).length === 0 && (
+                    <SimpleCashComparison data={simpleComparison.data} onReset={handleReset} />
+                  )}
+
+                {/* Collapsible Advanced Cash Reconciliation (Collapsed Initially) */}
+                <div className="bg-white border border-[#E9B1C8] rounded-3xl shadow-[0_10px_28px_-8px_rgba(55,16,36,0.06)] overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setAdvancedOpen((prev) => !prev)}
+                    aria-expanded={advancedOpen}
+                    className="w-full px-6 sm:px-8 py-5 flex items-center justify-between gap-4 text-left hover:bg-[#FDF8FA] transition-colors cursor-pointer"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[18px] sm:text-[19px] font-bold text-[#371024]">
+                          Advanced Cash Reconciliation
+                        </span>
+                        <span className="text-[12px] font-semibold text-[#723351] bg-[#F9EEF3] border border-[#E9B1C8] px-2.5 py-0.5 rounded-full">
+                          Optional
+                        </span>
+                      </div>
+                      <p className="text-[13px] text-[#723351] mt-1">
+                        Add opening cash, expenses, refunds, bank deposits, note counter, and
+                        UPI/Card settlement details.
+                      </p>
+                    </div>
+                    <span
+                      className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                        advancedOpen
+                          ? "bg-[#904C6B] text-white rotate-180"
+                          : "bg-[#E9B1C8]/30 text-[#904C6B]"
+                      }`}
+                    >
+                      <ChevronDown className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                  </button>
+
+                  {advancedOpen && (
+                    <div className="px-6 sm:px-8 pb-8 pt-6 border-t border-[#E9B1C8]/70 space-y-6 bg-[#FDF8FA]/40">
+                      {/* Top Action Bar for Advanced Mode */}
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-[#E9B1C8] rounded-2xl px-5 py-3.5">
+                        <p className="text-[13px] text-[#723351]">
+                          Leave unused optional fields blank to treat them as ₹0.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={handleLoadSample}
+                          className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3.5 py-2 rounded-xl bg-[#F9EEF3] hover:bg-[#E9B1C8]/45 border border-[#E9B1C8] text-[#723351] text-[12.5px] font-semibold transition-colors cursor-pointer shrink-0"
+                        >
+                          <Sparkles className="w-3.5 h-3.5 text-[#904C6B]" aria-hidden="true" />
+                          <span>Load Example Day</span>
+                        </button>
+                      </div>
+
+                      {/* Business & Daily Details */}
+                      <div className="bg-white border border-[#E9B1C8] rounded-2xl p-5 sm:p-6 space-y-4">
+                        <div>
+                          <h3 className="text-[17px] font-bold text-[#371024]">
+                            Business &amp; Daily Details
+                          </h3>
+                          <p className="text-[12.5px] text-[#723351]">
+                            Set your store name, reconciliation date, and opening drawer cash.
+                          </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                          <div className="space-y-1.5">
+                            <label
+                              htmlFor="businessName"
+                              className="block text-[14px] font-semibold text-[#371024]"
+                            >
+                              Business Name{" "}
+                              <span className="text-[12.5px] font-normal text-[#723351]">
+                                (Optional)
+                              </span>
+                            </label>
+                            <input
+                              id="businessName"
+                              name="businessName"
+                              type="text"
+                              value={form.businessName}
+                              onChange={(e) => updateField("businessName", e.target.value)}
+                              placeholder="e.g., Shree Krishna Store"
+                              className="w-full px-4 py-2.5 rounded-xl border border-[#CC8BA6] text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
+                            />
+                            <p className="text-[12px] text-[#723351]/90">
+                              Printed on your summary and daily PDF report.
+                            </p>
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <label
+                              htmlFor="reconciliationDate"
+                              className="block text-[14px] font-semibold text-[#371024]"
+                            >
+                              Date
+                            </label>
+                            <input
+                              id="reconciliationDate"
+                              name="reconciliationDate"
+                              type="date"
+                              value={effectiveDateValue}
+                              onChange={(e) => updateField("reconciliationDate", e.target.value)}
+                              aria-invalid={Boolean(errors.reconciliationDate)}
+                              className={`w-full px-4 py-2.5 rounded-xl border text-[14.5px] text-[#371024] outline-none focus:ring-2 ${
+                                errors.reconciliationDate
+                                  ? "border-red-500 focus:border-red-600 focus:ring-red-500/20"
+                                  : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
+                              }`}
+                            />
+                            {errors.reconciliationDate ? (
+                              <p role="alert" className="text-[12.5px] text-red-700 font-medium">
+                                {errors.reconciliationDate}
+                              </p>
+                            ) : (
+                              <p className="text-[12px] text-[#723351]/90">
+                                Defaults to today&rsquo;s local date.
+                              </p>
+                            )}
+                          </div>
+
+                          <MoneyField
+                            id="openingCash"
+                            label="Opening Cash"
+                            value={form.openingCash}
+                            onChange={(v) => updateField("openingCash", v)}
+                            placeholder="e.g., 5000"
+                            helpText="Cash in the drawer at the start of the day."
+                            error={errors.openingCash}
+                            optional
+                          />
+                        </div>
+                      </div>
+
+                      {/* Detailed Cash Movements & Denomination Counter */}
+                      <div className="bg-white border border-[#E9B1C8] rounded-2xl p-5 sm:p-6 space-y-5">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E9B1C8]/60">
+                          <div className="flex items-center gap-3">
+                            <span className="w-9 h-9 rounded-xl bg-[#E9B1C8]/35 text-[#904C6B] flex items-center justify-center shrink-0">
+                              <Banknote className="w-5 h-5" aria-hidden="true" />
+                            </span>
+                            <div>
+                              <h3 className="text-[17px] font-bold text-[#371024]">
+                                Cash Drawer Adjustments
+                              </h3>
+                              <p className="text-[12.5px] text-[#723351]">
+                                Cash Sales and Actual Cash in Hand are synced from above.
+                              </p>
+                            </div>
+                          </div>
+                          <div className="text-[12.5px] font-semibold text-[#551F3A] bg-[#F9EEF3] border border-[#E9B1C8] px-3.5 py-1.5 rounded-xl shrink-0">
+                            Opening Cash:{" "}
+                            <strong className="text-[#371024]">
+                              {formatINR(openingCashPreview)}
+                            </strong>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                          <MoneyField
+                            id="additionalCashReceived"
+                            label="Additional Cash Received"
+                            value={form.additionalCashReceived}
+                            onChange={(v) => updateField("additionalCashReceived", v)}
+                            placeholder="e.g., 1000"
+                            helpText="Customer credit dues collected or extra cash added."
+                            error={errors.additionalCashReceived}
+                            optional
+                          />
+                          <MoneyField
+                            id="cashExpenses"
+                            label="Cash Expenses"
+                            value={form.cashExpenses}
+                            onChange={(v) => updateField("cashExpenses", v)}
+                            placeholder="e.g., 2000"
+                            helpText="Petty cash, tea/snacks, courier, or store expenses."
+                            error={errors.cashExpenses}
+                            optional
+                          />
+                          <MoneyField
+                            id="cashRefunds"
+                            label="Cash Refunds"
+                            value={form.cashRefunds}
+                            onChange={(v) => updateField("cashRefunds", v)}
+                            placeholder="e.g., 500"
+                            helpText="Cash returned to customers for returns or cancellations."
+                            error={errors.cashRefunds}
+                            optional
+                          />
+                          <MoneyField
+                            id="cashDepositedToBank"
+                            label="Bank Deposits"
+                            value={form.cashDepositedToBank}
+                            onChange={(v) => updateField("cashDepositedToBank", v)}
+                            placeholder="e.g., 3000"
+                            helpText="Cash removed from drawer for bank deposit or safe drop."
+                            error={errors.cashDepositedToBank}
+                            optional
+                          />
+                          <MoneyField
+                            id="cashWithdrawnFromDrawer"
+                            label="Cash Withdrawals"
+                            value={form.cashWithdrawnFromDrawer}
+                            onChange={(v) => updateField("cashWithdrawnFromDrawer", v)}
+                            placeholder="0"
+                            helpText="Cash brought into the drawer from bank/ATM for change."
+                            error={errors.cashWithdrawnFromDrawer}
+                            optional
+                          />
+                        </div>
+
+                        {/* Cash Denomination Counter */}
+                        <div className="rounded-2xl border border-[#E9B1C8] bg-[#FDF8FA] overflow-hidden">
+                          <button
+                            type="button"
+                            onClick={() => setDenominationOpen((prev) => !prev)}
+                            aria-expanded={denominationOpen}
+                            className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#F9EEF3]/80 transition-colors cursor-pointer"
+                          >
+                            <div className="flex items-center gap-3">
+                              <span className="w-8 h-8 rounded-lg bg-[#E9B1C8]/40 text-[#904C6B] flex items-center justify-center shrink-0">
+                                <Coins className="w-4.5 h-4.5" aria-hidden="true" />
+                              </span>
+                              <div>
+                                <div className="text-[15px] font-bold text-[#371024]">
+                                  Cash Denomination Counter{" "}
+                                  <span className="text-[12.5px] font-normal text-[#723351]">
+                                    (Optional)
+                                  </span>
+                                </div>
+                                <div className="text-[12.5px] text-[#723351]">
+                                  Count notes &amp; coins (₹500 to ₹1) &mdash; Physical Total:{" "}
+                                  <strong className="text-[#371024]">
+                                    {formatINR(denominationLive.totalPhysicalCash)}
+                                  </strong>
+                                </div>
+                              </div>
+                            </div>
+                            <ChevronDown
+                              className={`w-5 h-5 text-[#904C6B] shrink-0 transition-transform duration-200 ${
+                                denominationOpen ? "rotate-180" : ""
+                              }`}
+                              aria-hidden="true"
+                            />
+                          </button>
+
+                          {denominationOpen && (
+                            <div className="px-5 pb-5 pt-4 border-t border-[#E9B1C8]/70 bg-white space-y-4">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                {DENOMINATIONS.map((denom) => {
+                                  const rawQty = form.denominations[denom];
+                                  const row = denominationLive.rows.find(
+                                    (r) => r.denomination === denom
+                                  );
+                                  const rowTotal = row ? row.total : 0;
+                                  return (
+                                    <div
+                                      key={denom}
+                                      className="flex items-center justify-between gap-2.5 rounded-xl border border-[#E9B1C8] bg-[#FDF8FA] px-3.5 py-2.5"
+                                    >
+                                      <label
+                                        htmlFor={`denom-${denom}`}
+                                        className="text-[14px] font-bold text-[#371024] w-14 shrink-0"
+                                      >
+                                        ₹{denom}
+                                      </label>
+                                      <span className="text-[13px] text-[#723351]">&times;</span>
+                                      <input
+                                        id={`denom-${denom}`}
+                                        type="number"
+                                        inputMode="numeric"
+                                        min="0"
+                                        step="1"
+                                        value={rawQty}
+                                        onChange={(e) => updateDenomination(denom, e.target.value)}
+                                        placeholder="0"
+                                        aria-label={`Quantity of ₹${denom} notes or coins`}
+                                        className="w-20 px-2.5 py-1.5 rounded-lg border border-[#CC8BA6] bg-white text-[13.5px] text-center text-[#371024] outline-none focus:border-[#904C6B]"
+                                      />
+                                      <span className="text-[13px] font-bold text-[#551F3A] text-right flex-1 min-w-[74px]">
+                                        = {formatINR(rowTotal)}
+                                      </span>
+                                    </div>
+                                  );
+                                })}
+                              </div>
+
+                              {errors.denominations && (
+                                <p role="alert" className="text-[12.5px] text-red-700 font-medium">
+                                  {errors.denominations}
+                                </p>
+                              )}
+
+                              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#E9B1C8]/60">
+                                <div className="text-[15px] font-bold text-[#371024]">
+                                  Total Physical Cash:{" "}
+                                  <span className="text-[#904C6B] text-[18px]">
+                                    {formatINR(denominationLive.totalPhysicalCash)}
+                                  </span>
+                                </div>
+                                <button
+                                  type="button"
+                                  onClick={handleApplyPhysicalCash}
+                                  className="px-4 py-2.5 rounded-xl bg-[#551F3A] hover:bg-[#371024] text-white text-[13.5px] font-semibold transition-colors cursor-pointer"
+                                >
+                                  Use as Actual Cash in Hand
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      {/* UPI & Card Refunds and Settlement Details */}
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div className="bg-white border border-[#E9B1C8] rounded-2xl p-5 sm:p-6 space-y-4">
+                          <div className="flex items-center gap-3 pb-3 border-b border-[#E9B1C8]/60">
+                            <span className="w-9 h-9 rounded-xl bg-[#E9B1C8]/35 text-[#904C6B] flex items-center justify-center shrink-0">
+                              <Smartphone className="w-5 h-5" aria-hidden="true" />
+                            </span>
+                            <div>
+                              <h3 className="text-[17px] font-bold text-[#371024]">
+                                UPI Refunds &amp; Settlement Details
+                              </h3>
+                              <p className="text-[12.5px] text-[#723351]">
+                                UPI Collections entered above:{" "}
+                                <strong className="text-[#371024]">
+                                  {formatINR(simpleComparison.data.upiCollections)}
+                                </strong>
+                              </p>
+                            </div>
+                          </div>
+
+                          <MoneyField
+                            id="recordedUpiSales"
+                            label="Recorded UPI Sales"
+                            value={form.recordedUpiSales}
+                            onChange={(v) => updateField("recordedUpiSales", v)}
+                            placeholder="e.g., 15000"
+                            helpText="Total UPI sales billed in your software or register."
+                            error={errors.recordedUpiSales}
+                            optional
+                          />
+                          <MoneyField
+                            id="upiRefunds"
+                            label="UPI Refunds"
+                            value={form.upiRefunds}
+                            onChange={(v) => updateField("upiRefunds", v)}
+                            placeholder="0"
+                            helpText="Refunds issued via UPI during the day."
+                            error={errors.upiRefunds}
+                            optional
+                          />
+                          <MoneyField
+                            id="upiSettlementAmount"
+                            label="UPI Settlement Amount"
+                            value={form.upiSettlementAmount}
+                            onChange={(v) => updateField("upiSettlementAmount", v)}
+                            placeholder="Leave blank if pending"
+                            helpText="Bank payout settled so far (shown separately)."
+                            error={errors.upiSettlementAmount}
+                            optional
+                          />
+                        </div>
+
+                        <div className="bg-white border border-[#E9B1C8] rounded-2xl p-5 sm:p-6 space-y-4">
+                          <div className="flex items-center gap-3 pb-3 border-b border-[#E9B1C8]/60">
+                            <span className="w-9 h-9 rounded-xl bg-[#E9B1C8]/35 text-[#904C6B] flex items-center justify-center shrink-0">
+                              <CreditCard className="w-5 h-5" aria-hidden="true" />
+                            </span>
+                            <div>
+                              <h3 className="text-[17px] font-bold text-[#371024]">
+                                Card Refunds &amp; Settlement Details
+                              </h3>
+                              <p className="text-[12.5px] text-[#723351]">
+                                Card Collections entered above:{" "}
+                                <strong className="text-[#371024]">
+                                  {formatINR(simpleComparison.data.cardCollections)}
+                                </strong>
+                              </p>
+                            </div>
+                          </div>
+
+                          <MoneyField
+                            id="recordedCardSales"
+                            label="Recorded Card Sales"
+                            value={form.recordedCardSales}
+                            onChange={(v) => updateField("recordedCardSales", v)}
+                            placeholder="e.g., 5000"
+                            helpText="Total card sales recorded in your billing software."
+                            error={errors.recordedCardSales}
+                            optional
+                          />
+                          <MoneyField
+                            id="cardRefunds"
+                            label="Card Refunds"
+                            value={form.cardRefunds}
+                            onChange={(v) => updateField("cardRefunds", v)}
+                            placeholder="0"
+                            helpText="Card refunds or voided transactions processed today."
+                            error={errors.cardRefunds}
+                            optional
+                          />
+                          <MoneyField
+                            id="cardSettlementAmount"
+                            label="Card Settlement Amount"
+                            value={form.cardSettlementAmount}
+                            onChange={(v) => updateField("cardSettlementAmount", v)}
+                            placeholder="Leave blank if pending"
+                            helpText="Net amount credited to bank (shown separately)."
+                            error={errors.cardSettlementAmount}
+                            optional
+                          />
+                        </div>
+                      </div>
+
+                      {/* Advanced Form Validation & Actions */}
+                      <div className="bg-white border border-[#E9B1C8] rounded-2xl p-5 space-y-4">
+                        {errors.general && (
+                          <p
+                            role="alert"
+                            className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-[13.5px] text-red-800 font-medium"
+                          >
+                            {errors.general}
+                          </p>
+                        )}
+
+                        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                          <button
+                            type="submit"
+                            className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.28)] transition-colors cursor-pointer"
+                          >
+                            <Calculator className="w-4.5 h-4.5" aria-hidden="true" />
+                            <span>Calculate Full Reconciliation</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={handleReset}
+                            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] font-semibold text-[15px] transition-colors cursor-pointer"
+                          >
+                            <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                            <span>Reset</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </form>
             </div>
