@@ -30,7 +30,7 @@ import {
 import { formatINR } from "@/lib/tools/discountProfitEngine";
 import { RECONCILIATION_FAQS, RECONCILIATION_STEPS } from "./dailyReconciliationContent";
 import { DailyReconciliationResults } from "./DailyReconciliationResults";
-import { SimpleCashComparison, SimpleComparisonData } from "./SimpleCashComparison";
+import { DailyPaymentSummaryData, SimpleCashComparison } from "./SimpleCashComparison";
 
 function createInitialForm(dateValue = ""): DailyReconciliationFormValues {
   return {
@@ -172,8 +172,8 @@ export function DailyReconciliationClient() {
 
   const simpleComparison = useMemo<{
     hasAnyInput: boolean;
-    data: SimpleComparisonData;
-    fieldErrors: Partial<Record<"cashSales" | "actualUpiCollections" | "actualCardCollections" | "actualClosingCash", string>>;
+    data: DailyPaymentSummaryData;
+    fieldErrors: Partial<Record<"cashSales" | "actualUpiCollections" | "actualCardCollections", string>>;
   }>(() => {
     const parseSimple = (raw: string, label: string) => {
       const trimmed = raw.trim();
@@ -188,36 +188,27 @@ export function DailyReconciliationClient() {
     const cash = parseSimple(form.cashSales, "Cash Sales");
     const upi = parseSimple(form.actualUpiCollections, "UPI Collections");
     const card = parseSimple(form.actualCardCollections, "Card Collections");
-    const actualCash = parseSimple(form.actualClosingCash, "Actual Cash in Hand");
 
     const fieldErrors: Partial<
-      Record<"cashSales" | "actualUpiCollections" | "actualCardCollections" | "actualClosingCash", string>
+      Record<"cashSales" | "actualUpiCollections" | "actualCardCollections", string>
     > = {};
     if (cash.error) fieldErrors.cashSales = cash.error;
     if (upi.error) fieldErrors.actualUpiCollections = upi.error;
     if (card.error) fieldErrors.actualCardCollections = card.error;
-    if (actualCash.error) fieldErrors.actualClosingCash = actualCash.error;
 
     const totalCollections = Math.round((cash.value + upi.value + card.value + Number.EPSILON) * 100) / 100;
-    const hasActualCash = actualCash.hasValue && !actualCash.error;
-    const cashDifference = hasActualCash
-      ? Math.round((actualCash.value - cash.value + Number.EPSILON) * 100) / 100
-      : null;
 
     return {
-      hasAnyInput: cash.hasValue || upi.hasValue || card.hasValue || actualCash.hasValue,
+      hasAnyInput: cash.hasValue || upi.hasValue || card.hasValue,
       fieldErrors,
       data: {
         cashSales: cash.value,
         upiCollections: upi.value,
         cardCollections: card.value,
         totalCollections,
-        hasActualCash,
-        actualCashInHand: actualCash.value,
-        cashDifference,
       },
     };
-  }, [form.cashSales, form.actualUpiCollections, form.actualCardCollections, form.actualClosingCash]);
+  }, [form.cashSales, form.actualUpiCollections, form.actualCardCollections]);
 
   function clearError(field: ReconciliationFieldErrorKey) {
     if (errors[field] || errors.general) {
@@ -392,13 +383,13 @@ export function DailyReconciliationClient() {
                     </button>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <MoneyField
                       id="cashSales"
                       label="Cash Sales (₹)"
                       value={form.cashSales}
                       onChange={(v) => updateField("cashSales", v)}
-                      placeholder="e.g., 10000"
+                      placeholder="e.g., 5000"
                       helpText="Total cash received from sales today."
                       error={simpleComparison.fieldErrors.cashSales || errors.cashSales}
                       required
@@ -409,7 +400,7 @@ export function DailyReconciliationClient() {
                       label="UPI Collections (₹)"
                       value={form.actualUpiCollections}
                       onChange={(v) => updateField("actualUpiCollections", v)}
-                      placeholder="e.g., 15000"
+                      placeholder="e.g., 8000"
                       helpText="Total received via PhonePe, GPay, Paytm, or UPI."
                       error={
                         simpleComparison.fieldErrors.actualUpiCollections ||
@@ -423,24 +414,11 @@ export function DailyReconciliationClient() {
                       label="Card Collections (₹)"
                       value={form.actualCardCollections}
                       onChange={(v) => updateField("actualCardCollections", v)}
-                      placeholder="e.g., 5000"
+                      placeholder="e.g., 2000"
                       helpText="Total received via debit or credit card machine."
                       error={
                         simpleComparison.fieldErrors.actualCardCollections ||
                         errors.actualCardCollections
-                      }
-                      optional
-                      large
-                    />
-                    <MoneyField
-                      id="actualClosingCash"
-                      label="Actual Cash in Hand (₹)"
-                      value={form.actualClosingCash}
-                      onChange={(v) => updateField("actualClosingCash", v)}
-                      placeholder="e.g., 10000"
-                      helpText="Physical cash counted in your drawer (leave blank to skip)."
-                      error={
-                        simpleComparison.fieldErrors.actualClosingCash || errors.actualClosingCash
                       }
                       optional
                       large
@@ -657,6 +635,16 @@ export function DailyReconciliationClient() {
                             placeholder="0"
                             helpText="Cash brought into the drawer from bank/ATM for change."
                             error={errors.cashWithdrawnFromDrawer}
+                            optional
+                          />
+                          <MoneyField
+                            id="actualClosingCash"
+                            label="Actual Closing Cash"
+                            value={form.actualClosingCash}
+                            onChange={(v) => updateField("actualClosingCash", v)}
+                            placeholder="e.g., 10500"
+                            helpText="Physical cash counted in the drawer at closing time."
+                            error={errors.actualClosingCash}
                             optional
                           />
                         </div>
@@ -1051,6 +1039,12 @@ export function DailyReconciliationClient() {
                       className="hover:text-white underline underline-offset-4"
                     >
                       GSTR &amp; Shift Closing
+                    </Link>
+                    <Link
+                      href="/tools/free-invoice-generator"
+                      className="hover:text-white underline underline-offset-4"
+                    >
+                      Free Invoice Generator
                     </Link>
                     <Link href="/pricing" className="hover:text-white underline underline-offset-4">
                       Plans &amp; Pricing

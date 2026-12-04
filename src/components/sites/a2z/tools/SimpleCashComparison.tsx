@@ -4,7 +4,6 @@ import { useState } from "react";
 import {
   Banknote,
   Check,
-  CheckCircle2,
   Copy,
   CreditCard,
   Info,
@@ -14,54 +13,45 @@ import {
 } from "lucide-react";
 import { formatINR } from "@/lib/tools/discountProfitEngine";
 
-export interface SimpleComparisonData {
+export interface DailyPaymentSummaryData {
   cashSales: number;
   upiCollections: number;
   cardCollections: number;
   totalCollections: number;
-  hasActualCash: boolean;
-  actualCashInHand: number;
-  cashDifference: number | null;
 }
 
-interface SimpleCashComparisonProps {
-  data: SimpleComparisonData;
+interface DailyPaymentSummaryProps {
+  data: DailyPaymentSummaryData;
   onReset: () => void;
 }
 
-function buildSimpleCopyText(data: SimpleComparisonData): string {
-  const lines = [
-    "Simple Cash Comparison (Atriowings Tools)",
-    "----------------------------------------",
-    `Total Cash Sales: ${formatINR(data.cashSales)}`,
-    `Total UPI Collections: ${formatINR(data.upiCollections)}`,
-    `Total Card Collections: ${formatINR(data.cardCollections)}`,
-    `Total Collections: ${formatINR(data.totalCollections)}`,
-  ];
-
-  if (data.hasActualCash && data.cashDifference !== null) {
-    const diffLabel =
-      Math.abs(data.cashDifference) < 1e-9
-        ? "Matched (₹0)"
-        : data.cashDifference > 0
-        ? `+${formatINR(data.cashDifference)} (Extra Cash)`
-        : `-${formatINR(Math.abs(data.cashDifference))} (Short Cash)`;
-    lines.push(`Actual Cash in Hand: ${formatINR(data.actualCashInHand)}`);
-    lines.push(`Cash Difference (Actual Cash - Cash Sales): ${diffLabel}`);
-  }
-
-  lines.push(
-    "",
-    "Note: Simple cash comparison only (excludes opening cash, expenses, refunds, and bank deposits). UPI & Card are digital payments."
-  );
-  return lines.join("\n");
+function formatShare(part: number, total: number): string {
+  if (total <= 0) return "0%";
+  const pct = (part / total) * 100;
+  return `${pct % 1 === 0 ? pct.toFixed(0) : pct.toFixed(1)}%`;
 }
 
-export function SimpleCashComparison({ data, onReset }: SimpleCashComparisonProps) {
+function buildSimpleCopyText(data: DailyPaymentSummaryData): string {
+  return [
+    "Daily Payment Summary (Atriowings Tools)",
+    "----------------------------------------",
+    `Cash Sales: ${formatINR(data.cashSales)} (${formatShare(data.cashSales, data.totalCollections)})`,
+    `UPI Collections: ${formatINR(data.upiCollections)} (${formatShare(data.upiCollections, data.totalCollections)})`,
+    `Card Collections: ${formatINR(data.cardCollections)} (${formatShare(data.cardCollections, data.totalCollections)})`,
+    `Total Daily Collections: ${formatINR(data.totalCollections)}`,
+    "",
+    "Note: Summary of daily collections by payment mode. Open Advanced Cash Reconciliation for full drawer balancing.",
+  ].join("\n");
+}
+
+export function SimpleCashComparison({ data, onReset }: DailyPaymentSummaryProps) {
   const [copied, setCopied] = useState(false);
 
-  const isMatched = data.cashDifference !== null && Math.abs(data.cashDifference) < 1e-9;
-  const isExtra = data.cashDifference !== null && data.cashDifference > 1e-9;
+  const cashPct = data.totalCollections > 0 ? (data.cashSales / data.totalCollections) * 100 : 0;
+  const upiPct =
+    data.totalCollections > 0 ? (data.upiCollections / data.totalCollections) * 100 : 0;
+  const cardPct =
+    data.totalCollections > 0 ? (data.cardCollections / data.totalCollections) * 100 : 0;
 
   async function handleCopy() {
     const text = buildSimpleCopyText(data);
@@ -70,21 +60,7 @@ export function SimpleCashComparison({ data, onReset }: SimpleCashComparisonProp
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
-      try {
-        const textarea = document.createElement("textarea");
-        textarea.value = text;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textarea);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2200);
-      } catch {
-        // Ignore clipboard failure silently
-      }
+      // Ignore clipboard failure silently
     }
   }
 
@@ -97,10 +73,10 @@ export function SimpleCashComparison({ data, onReset }: SimpleCashComparisonProp
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9B1C8]/60">
         <div>
           <span className="inline-flex items-center gap-1.5 text-[11.5px] font-bold uppercase tracking-wider text-[#723351] bg-[#F9EEF3] border border-[#E9B1C8] px-2.5 py-0.5 rounded-full mb-1.5">
-            Simple Cash Comparison
+            Daily Payment Summary
           </span>
           <h2 className="text-[20px] sm:text-[22px] font-extrabold text-[#371024]">
-            Today&rsquo;s Collection Summary
+            Today&rsquo;s Collection Breakdown
           </h2>
         </div>
 
@@ -133,12 +109,17 @@ export function SimpleCashComparison({ data, onReset }: SimpleCashComparisonProp
         </div>
       </div>
 
-      {/* Main 4 Collection Totals */}
+      {/* Main 4 Collection Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="rounded-2xl border border-[#E9B1C8] bg-[#FDF8FA] p-4 space-y-1">
-          <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[#723351]">
-            <Banknote className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
-            <span>Total Cash Sales</span>
+          <div className="flex items-center justify-between gap-2 text-[12.5px] font-semibold text-[#723351]">
+            <span className="inline-flex items-center gap-1.5">
+              <Banknote className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
+              <span>Cash Sales</span>
+            </span>
+            <span className="text-[11.5px] font-bold text-[#904C6B]">
+              {formatShare(data.cashSales, data.totalCollections)}
+            </span>
           </div>
           <div className="text-[22px] font-extrabold text-[#371024] tabular-nums">
             {formatINR(data.cashSales)}
@@ -146,9 +127,14 @@ export function SimpleCashComparison({ data, onReset }: SimpleCashComparisonProp
         </div>
 
         <div className="rounded-2xl border border-[#E9B1C8] bg-[#FDF8FA] p-4 space-y-1">
-          <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[#723351]">
-            <Smartphone className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
-            <span>Total UPI Collections</span>
+          <div className="flex items-center justify-between gap-2 text-[12.5px] font-semibold text-[#723351]">
+            <span className="inline-flex items-center gap-1.5">
+              <Smartphone className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
+              <span>UPI Collections</span>
+            </span>
+            <span className="text-[11.5px] font-bold text-[#904C6B]">
+              {formatShare(data.upiCollections, data.totalCollections)}
+            </span>
           </div>
           <div className="text-[22px] font-extrabold text-[#371024] tabular-nums">
             {formatINR(data.upiCollections)}
@@ -156,9 +142,14 @@ export function SimpleCashComparison({ data, onReset }: SimpleCashComparisonProp
         </div>
 
         <div className="rounded-2xl border border-[#E9B1C8] bg-[#FDF8FA] p-4 space-y-1">
-          <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[#723351]">
-            <CreditCard className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
-            <span>Total Card Collections</span>
+          <div className="flex items-center justify-between gap-2 text-[12.5px] font-semibold text-[#723351]">
+            <span className="inline-flex items-center gap-1.5">
+              <CreditCard className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
+              <span>Card Collections</span>
+            </span>
+            <span className="text-[11.5px] font-bold text-[#904C6B]">
+              {formatShare(data.cardCollections, data.totalCollections)}
+            </span>
           </div>
           <div className="text-[22px] font-extrabold text-[#371024] tabular-nums">
             {formatINR(data.cardCollections)}
@@ -168,7 +159,7 @@ export function SimpleCashComparison({ data, onReset }: SimpleCashComparisonProp
         <div className="rounded-2xl border border-[#904C6B] bg-[#371024] text-white p-4 space-y-1 shadow-sm">
           <div className="flex items-center gap-2 text-[12.5px] font-semibold text-[#E9B1C8]">
             <Wallet className="w-4 h-4" aria-hidden="true" />
-            <span>Total Collections</span>
+            <span>Total Daily Collections</span>
           </div>
           <div className="text-[24px] font-extrabold tabular-nums">
             {formatINR(data.totalCollections)}
@@ -177,75 +168,66 @@ export function SimpleCashComparison({ data, onReset }: SimpleCashComparisonProp
         </div>
       </div>
 
-      {/* Optional Actual Cash in Hand Comparison */}
-      {data.hasActualCash && data.cashDifference !== null && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-          <div className="rounded-2xl border border-[#E9B1C8] bg-white p-4 space-y-1">
-            <div className="text-[12.5px] font-semibold text-[#723351]">Actual Cash in Hand</div>
-            <div className="text-[22px] font-extrabold text-[#371024] tabular-nums">
-              {formatINR(data.actualCashInHand)}
-            </div>
-            <div className="text-[12px] text-[#723351]/85">Physical cash counted in drawer</div>
+      {/* Visual Payment Method Breakdown */}
+      {data.totalCollections > 0 && (
+        <div className="space-y-2.5 pt-1">
+          <div className="flex items-center justify-between text-[12.5px] font-semibold text-[#551F3A]">
+            <span>Payment Method Breakdown</span>
+            <span className="text-[#723351]">100% of {formatINR(data.totalCollections)}</span>
           </div>
-
           <div
-            className={`rounded-2xl border p-4 space-y-1 ${
-              isMatched
-                ? "border-emerald-200 bg-emerald-50/70"
-                : isExtra
-                ? "border-amber-200 bg-amber-50/70"
-                : "border-red-200 bg-red-50/70"
-            }`}
+            className="h-3.5 w-full rounded-full overflow-hidden bg-[#F9EEF3] flex border border-[#E9B1C8]"
+            role="img"
+            aria-label={`Cash ${formatShare(data.cashSales, data.totalCollections)}, UPI ${formatShare(data.upiCollections, data.totalCollections)}, Card ${formatShare(data.cardCollections, data.totalCollections)}`}
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[12.5px] font-semibold text-[#371024]">
-                Cash Difference
-              </span>
-              <span
-                className={`inline-flex items-center gap-1 text-[11.5px] font-bold px-2.5 py-0.5 rounded-full ${
-                  isMatched
-                    ? "bg-emerald-100 text-emerald-800"
-                    : isExtra
-                    ? "bg-amber-100 text-amber-900"
-                    : "bg-red-100 text-red-800"
-                }`}
-              >
-                {isMatched && <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />}
-                {isMatched ? "Matched" : isExtra ? "Extra Cash" : "Short Cash"}
-              </span>
-            </div>
-            <div
-              className={`text-[22px] font-extrabold tabular-nums ${
-                isMatched ? "text-emerald-800" : isExtra ? "text-amber-900" : "text-red-800"
-              }`}
-            >
-              {isMatched
-                ? formatINR(0)
-                : isExtra
-                ? `+${formatINR(data.cashDifference)}`
-                : `-${formatINR(Math.abs(data.cashDifference))}`}
-            </div>
-            <div className="text-[12px] text-[#551F3A]/85">
-              Actual Cash in Hand &minus; Cash Sales
-            </div>
+            {cashPct > 0 && (
+              <div
+                style={{ width: `${cashPct}%` }}
+                className="bg-[#371024] h-full transition-all duration-300"
+                title={`Cash: ${formatINR(data.cashSales)}`}
+              />
+            )}
+            {upiPct > 0 && (
+              <div
+                style={{ width: `${upiPct}%` }}
+                className="bg-[#904C6B] h-full transition-all duration-300"
+                title={`UPI: ${formatINR(data.upiCollections)}`}
+              />
+            )}
+            {cardPct > 0 && (
+              <div
+                style={{ width: `${cardPct}%` }}
+                className="bg-[#E9B1C8] h-full transition-all duration-300"
+                title={`Card: ${formatINR(data.cardCollections)}`}
+              />
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 text-[12px] text-[#551F3A]">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#371024]" aria-hidden="true" />
+              Cash ({formatShare(data.cashSales, data.totalCollections)})
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#904C6B]" aria-hidden="true" />
+              UPI ({formatShare(data.upiCollections, data.totalCollections)})
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#E9B1C8] border border-[#CC8BA6]" aria-hidden="true" />
+              Card ({formatShare(data.cardCollections, data.totalCollections)})
+            </span>
           </div>
         </div>
       )}
 
-      {/* Clear Scope & Digital Payment Notes */}
+      {/* Clear Scope Note */}
       <div className="rounded-2xl bg-[#F9EEF3]/75 border border-[#E9B1C8] px-4 py-3 flex items-start gap-2.5 text-[12.5px] text-[#551F3A] leading-relaxed">
         <Info className="w-4 h-4 text-[#904C6B] shrink-0 mt-0.5" aria-hidden="true" />
-        <div className="space-y-0.5">
-          <p>
-            <strong>Simple cash comparison:</strong> Opening cash, expenses, refunds, and bank
-            deposits are not included here. Open <strong>Advanced Cash Reconciliation</strong> below
-            for full drawer balancing.
-          </p>
-          <p className="text-[#723351]">
-            UPI and Card collections are digital payments and are not expected in your physical cash
-            drawer.
-          </p>
-        </div>
+        <p>
+          <strong>Daily Payment Summary:</strong> Shows total collections by payment mode.
+          Opening cash, expenses, refunds, and physical drawer cash counts are not included
+          here&mdash;open <strong>Advanced Cash Reconciliation</strong> below for full drawer
+          balancing.
+        </p>
       </div>
     </div>
   );
