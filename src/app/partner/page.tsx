@@ -4,6 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { Award, CheckCircle2, Handshake, Headphones, Loader2, TrendingUp } from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
+import { GlassSurface } from "@/components/sites/a2z/motion/GlassSurface";
+import { ScrollReveal } from "@/components/sites/a2z/motion/ScrollReveal";
 
 const BENEFITS = [
   {
@@ -92,36 +94,36 @@ export default function PartnerPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             <div className="lg:col-span-6 space-y-5">
-              <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E9B1C8]/35 border border-[#CC8BA6] text-[#723351] text-[13px] font-semibold">
+              <span className="animate-hero-up inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E9B1C8]/35 border border-[#CC8BA6] text-[#723351] text-[13px] font-semibold" style={{ animationDelay: "0ms" }}>
                 <Handshake className="w-4 h-4" />
                 <span>Atriowings Billing Software Partner Program</span>
               </span>
-              <h1 className="text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-[1.15]">
+              <h1 className="animate-hero-up text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-[1.15]" style={{ animationDelay: "80ms" }}>
                 Grow Your Income by Partnering with Atriowings Billing Software
               </h1>
-              <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-relaxed">
+              <p className="animate-hero-up text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-relaxed" style={{ animationDelay: "160ms" }}>
                 Partner with us as a Chartered Accountant, IT reseller, POS hardware dealer, or
                 business consultant helping retail, supermarket, and textile stores digitize billing.
               </p>
 
               <div className="divide-y divide-[#E9B1C8]/80 border-y border-[#E9B1C8]/80 pt-1">
-                {BENEFITS.map((b) => {
+                {BENEFITS.map((b, idx) => {
                   const Icon = b.icon;
                   return (
-                    <div key={b.title} className="flex items-start gap-4 py-5">
+                    <ScrollReveal key={b.title} variant="left" delayMs={idx * 75} className="flex items-start gap-4 py-5">
                       <Icon className="w-5 h-5 text-[#904C6B] shrink-0 mt-0.5" aria-hidden="true" />
                       <div>
                         <h3 className="text-[16px] font-bold text-[#371024]">{b.title}</h3>
                         <p className="text-[13.5px] text-[#551F3A]/85 leading-[1.6] mt-0.5">{b.desc}</p>
                       </div>
-                    </div>
+                    </ScrollReveal>
                   );
                 })}
               </div>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="bg-white border border-[#CC8BA6] rounded-3xl p-6 sm:p-8 shadow-[0_12px_32px_rgba(55,16,36,0.08)]">
+            <ScrollReveal variant="glass" delayMs={100} className="lg:col-span-6">
+              <GlassSurface variant="light" neonEdge className="rounded-3xl p-6 sm:p-8">
                 {!submitted ? (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <div className="hidden" aria-hidden="true">
@@ -194,7 +196,7 @@ export default function PartnerPage() {
                     <button
                       type="submit"
                       disabled={sending}
-                      className="w-full py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] disabled:opacity-65 text-white font-semibold text-[15px] transition-colors flex items-center justify-center gap-2 cursor-pointer"
+                      className="neon-cta-hover w-full py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] disabled:opacity-65 text-white font-semibold text-[15px] flex items-center justify-center gap-2 cursor-pointer"
                     >
                       {sending && <Loader2 className="w-4 h-4 animate-spin" />}
                       <span>{sending ? "Sending Application..." : "Submit Partner Application"}</span>
@@ -218,8 +220,8 @@ export default function PartnerPage() {
                     </p>
                   </div>
                 )}
-              </div>
-            </div>
+              </GlassSurface>
+            </ScrollReveal>
           </div>
         </div>
       </section>

@@ -1,10 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Database, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Database, Mail, MapPin, Phone } from "lucide-react";
 import { BUSINESS_TYPES, FAQS, FOOTER_COLUMNS, PLATFORMS } from "./data";
+import { ConnectedFaqIllustration } from "./ConnectedFaqIllustration";
 import { ThemedIcon } from "./ThemedIcon";
+import { GlassSurface } from "./motion/GlassSurface";
+import { ImageMaskReveal } from "./motion/ImageMaskReveal";
+import { ScrollReveal } from "./motion/ScrollReveal";
 
 interface PlatformsIndustriesAndFaqProps {
   onOpenDownload: () => void;
@@ -16,7 +20,7 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
       {/* Platforms — Horizontal Editorial Comparison (No Cards) */}
       <section id="platforms" className="w-full bg-white py-16 md:py-24">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="max-w-[700px] mb-12 space-y-3">
+          <ScrollReveal variant="editorial" className="max-w-[700px] mb-12 space-y-3">
             <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]">
               Multi-Platform Access
             </span>
@@ -27,12 +31,14 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
               Every counter, branch, and device stays connected in real time so your stock counts,
               invoices, and customer balances are always up to date.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-[#E9B1C8]/80 border-y border-[#E9B1C8]/80">
             {PLATFORMS.map((p, idx) => (
-              <div
+              <ScrollReveal
                 key={p.title}
+                variant="stagger"
+                delayMs={idx * 80}
                 className={`group py-8 lg:py-10 flex flex-col ${
                   idx === 0
                     ? "lg:pr-8"
@@ -41,17 +47,19 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
                     : "lg:px-8"
                 }`}
               >
-                <div className="overflow-hidden rounded-xl border border-[#E9B1C8]/75 aspect-[16/10] bg-[#FDF8FA] flex items-center justify-center mb-6">
-                  <img
-                    src={p.image}
-                    alt={p.imageAlt}
-                    className={
-                      p.isPortrait
-                        ? "h-full w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                        : "w-full h-full object-cover object-top block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                    }
-                  />
-                </div>
+                <ImageMaskReveal direction={idx === 1 ? "inset" : "up"} delayMs={idx * 90}>
+                  <div className="overflow-hidden rounded-xl border border-[#E9B1C8]/75 aspect-[16/10] bg-[#FDF8FA] flex items-center justify-center mb-6">
+                    <img
+                      src={p.image}
+                      alt={p.imageAlt}
+                      className={
+                        p.isPortrait
+                          ? "h-full w-auto object-contain transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                          : "w-full h-full object-cover object-top block transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                      }
+                    />
+                  </div>
+                </ImageMaskReveal>
                 <div className="flex items-center gap-3 mb-3">
                   <ThemedIcon name={p.icon} className="w-5 h-5 text-[#904C6B] shrink-0" />
                   <div>
@@ -62,31 +70,33 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
                   </div>
                 </div>
                 <p className="text-[14px] text-[#551F3A]/85 leading-[1.65]">{p.desc}</p>
-              </div>
+              </ScrollReveal>
             ))}
           </div>
 
-          {/* Sync & Demo Strip */}
-          <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex items-start sm:items-center gap-3.5">
-              <Database className="w-5 h-5 text-[#904C6B] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
-              <div>
-                <p className="text-[15px] font-bold text-[#371024]">
-                  All Your Counters &amp; Branches in Sync
-                </p>
-                <p className="text-[13.5px] text-[#551F3A]/80">
-                  Automatic daily backups keep your bills, stock, and GST records safe across every branch.
-                </p>
+          {/* Sync & Demo Strip — Light Glassmorphism Highlight */}
+          <ScrollReveal variant="glass" delayMs={80} className="mt-8">
+            <GlassSurface variant="light" neonEdge className="p-5 sm:px-7 sm:py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="flex items-start sm:items-center gap-3.5">
+                <Database className="w-5 h-5 text-[#904C6B] shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
+                <div>
+                  <p className="text-[15px] font-bold text-[#371024]">
+                    All Your Counters &amp; Branches in Sync
+                  </p>
+                  <p className="text-[13.5px] text-[#551F3A]/80">
+                    Automatic daily backups keep your bills, stock, and GST records safe across every branch.
+                  </p>
+                </div>
               </div>
-            </div>
-            <button
-              type="button"
-              onClick={onOpenDownload}
-              className="px-5 py-2.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white text-[14px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
-            >
-              Request a Demo
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={onOpenDownload}
+                className="neon-cta-hover px-5 py-2.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white text-[14px] font-semibold whitespace-nowrap cursor-pointer shrink-0"
+              >
+                Request a Demo
+              </button>
+            </GlassSurface>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -96,53 +106,54 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
         className="w-full bg-[#F9EEF3]/55 py-16 md:py-24 border-t border-[#E9B1C8]/70"
       >
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="max-w-[740px] mb-12 space-y-3">
+          <ScrollReveal variant="editorial" className="max-w-[740px] mb-12 space-y-3">
             <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]">
               Who Uses Atriowings Billing Software
             </span>
             <h2 className="text-[28px] sm:text-[36px] font-extrabold text-[#371024] leading-[1.15] tracking-[-0.02em]">
-              Tailored for Grocery, Retail, Textile &amp; Wholesale
+              Tailored for Grocery, Retail &amp; Textile Businesses
             </h2>
             <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-[1.7]">
               Flexible role-based screens let single-counter shops keep billing simple while
-              supermarkets, textile showrooms, and wholesalers unlock full variant, offer, and B2B
-              credit workflows.
+              supermarkets and textile showrooms unlock full variant, offer, and multi-branch
+              workflows.
             </p>
-          </div>
+          </ScrollReveal>
 
           <div className="divide-y divide-[#CC8BA6]/55 border-y border-[#CC8BA6]/55">
             {BUSINESS_TYPES.map((biz, idx) => {
               const num = String(idx + 1).padStart(2, "0");
               return (
-                <Link
-                  key={biz.title}
-                  href={`/solutions/${biz.slug}`}
-                  className="group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center py-7 md:py-8 hover:bg-white/70 transition-colors px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-xl"
-                >
-                  <div className="md:col-span-5 flex items-center gap-4">
-                    <span className="text-[13px] font-bold text-[#904C6B] tabular-nums w-6 shrink-0">
-                      {num}
-                    </span>
-                    <ThemedIcon
-                      name={biz.icon}
-                      className="w-5.5 h-5.5 text-[#723351] shrink-0 transition-transform duration-200 group-hover:scale-110"
-                    />
-                    <h3 className="text-[20px] font-bold text-[#371024] group-hover:text-[#723351] transition-colors">
-                      {biz.title}
-                    </h3>
-                  </div>
+                <ScrollReveal key={biz.title} variant="left" delayMs={idx * 70}>
+                  <Link
+                    href={`/solutions/${biz.slug}`}
+                    className="interactive-row-glow group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center py-7 md:py-8 hover:bg-white/80 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-xl"
+                  >
+                    <div className="md:col-span-5 flex items-center gap-4">
+                      <span className="text-[13px] font-bold text-[#904C6B] tabular-nums w-6 shrink-0">
+                        {num}
+                      </span>
+                      <ThemedIcon
+                        name={biz.icon}
+                        className="w-5.5 h-5.5 text-[#723351] shrink-0 transition-transform duration-200 group-hover:scale-110"
+                      />
+                      <h3 className="text-[20px] font-bold text-[#371024] group-hover:text-[#723351] transition-colors">
+                        {biz.title}
+                      </h3>
+                    </div>
 
-                  <p className="md:col-span-5 text-[14.5px] text-[#551F3A]/85 leading-[1.65]">
-                    {biz.desc}
-                  </p>
+                    <p className="md:col-span-5 text-[14.5px] text-[#551F3A]/85 leading-[1.65]">
+                      {biz.desc}
+                    </p>
 
-                  <div className="md:col-span-2 flex md:justify-end">
-                    <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#904C6B] group-hover:text-[#371024] transition-colors whitespace-nowrap">
-                      <span>Explore solution</span>
-                      <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                    </span>
-                  </div>
-                </Link>
+                    <div className="md:col-span-2 flex md:justify-end">
+                      <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#904C6B] group-hover:text-[#371024] transition-colors whitespace-nowrap">
+                        <span>Explore solution</span>
+                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </Link>
+                </ScrollReveal>
               );
             })}
           </div>
@@ -154,99 +165,191 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
 
 export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
-      {/* Open Editorial FAQ List (No Cards) */}
-      <section id="faq" className="w-full bg-white py-16 md:py-24 border-t border-[#E9B1C8]/70">
-        <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="mb-10 space-y-3">
-            <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]">
-              Got Questions?
-            </span>
-            <h2 className="text-[28px] sm:text-[36px] font-extrabold text-[#371024] leading-[1.15] tracking-[-0.02em]">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-[15.5px] text-[#551F3A]/85 leading-[1.7]">
-              Clear answers about Atriowings Billing Software&rsquo;s features, supported platforms, GST reports, and
-              deployment.
-            </p>
-          </div>
+      {/* The Connected FAQ — Two-Column Editorial Layout + Custom SVG Motion */}
+      <section
+        ref={sectionRef}
+        id="faq"
+        className="w-full bg-white py-16 md:py-24 border-t border-[#E9B1C8]/70"
+      >
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left Side — Editorial FAQ Content */}
+            <div className="lg:col-span-7">
+              <div className="mb-8 space-y-3">
+                <span
+                  className={`inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B] transition-opacity duration-500 motion-reduce:transition-none ${
+                    inView ? "opacity-100" : "opacity-0 motion-reduce:opacity-100"
+                  }`}
+                >
+                  Got Questions?
+                </span>
+                <h2
+                  className={`text-[28px] sm:text-[36px] font-extrabold text-[#371024] leading-[1.15] tracking-[-0.02em] transition-all duration-500 motion-reduce:transition-none ${
+                    inView
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 translate-y-2 motion-reduce:opacity-100 motion-reduce:translate-y-0"
+                  }`}
+                >
+                  Frequently Asked Questions
+                </h2>
+                <p className="text-[15.5px] text-[#551F3A]/85 leading-[1.7] max-w-[600px]">
+                  Clear answers about Atriowings Billing Software&rsquo;s features, supported
+                  platforms, GST reports, and deployment.
+                </p>
+              </div>
 
-          <div className="divide-y divide-[#E9B1C8] border-y border-[#E9B1C8]">
-            {FAQS.map((faq, idx) => {
-              const isOpen = openIndex === idx;
-              const num = String(idx + 1).padStart(2, "0");
-              return (
-                <div key={faq.q} className="group">
-                  <button
-                    type="button"
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
-                  >
-                    <div className="flex items-baseline gap-4 min-w-0">
-                      <span
-                        className={`text-[12.5px] font-bold tabular-nums shrink-0 ${
-                          isOpen ? "text-[#904C6B]" : "text-[#AE6987]"
-                        }`}
-                      >
-                        {num}
-                      </span>
-                      <h3
-                        className={`text-[16px] sm:text-[17px] font-semibold transition-colors ${
-                          isOpen
-                            ? "text-[#723351]"
-                            : "text-[#371024] group-hover:text-[#723351]"
-                        }`}
-                      >
-                        {faq.q}
-                      </h3>
-                    </div>
-                    <ChevronDown
-                      className={`w-5 h-5 text-[#904C6B] shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180" : ""
+              <div className="divide-y divide-[#E9B1C8] border-y border-[#E9B1C8]">
+                {FAQS.map((faq, idx) => {
+                  const isOpen = openIndex === idx;
+                  const num = String(idx + 1).padStart(2, "0");
+                  const buttonId = `faq-question-${idx}`;
+                  const panelId = `faq-answer-${idx}`;
+
+                  return (
+                    <div
+                      key={faq.q}
+                      style={{ transitionDelay: inView ? `${Math.min(idx * 45, 270)}ms` : "0ms" }}
+                      className={`group transition-all duration-500 ease-out motion-reduce:transition-none ${
+                        inView
+                          ? "opacity-100 translate-y-0"
+                          : "opacity-0 translate-y-2 motion-reduce:opacity-100 motion-reduce:translate-y-0"
                       }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  <div
-                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="pb-5 pl-0 sm:pl-9 text-[14.5px] text-[#551F3A]/85 leading-[1.7] max-w-[780px]">
-                        {faq.a}
+                    >
+                      <button
+                        id={buttonId}
+                        type="button"
+                        onClick={() => setOpenIndex(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#904C6B] rounded-sm"
+                      >
+                        <div className="flex items-baseline gap-4 min-w-0">
+                          <span
+                            className={`text-[12.5px] font-bold tabular-nums shrink-0 transition-colors ${
+                              isOpen ? "text-[#904C6B]" : "text-[#AE6987]"
+                            }`}
+                          >
+                            {num}
+                          </span>
+                          <h3
+                            className={`text-[16px] sm:text-[17px] font-semibold transition-colors ${
+                              isOpen
+                                ? "text-[#723351]"
+                                : "text-[#371024] group-hover:text-[#723351]"
+                            }`}
+                          >
+                            {faq.q}
+                          </h3>
+                        </div>
+
+                        {/* Animated Plus / Minus Indicator */}
+                        <span
+                          className={`relative w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                            isOpen
+                              ? "bg-[#904C6B] text-white"
+                              : "bg-[#F9EEF3] text-[#723351] group-hover:bg-[#E9B1C8]/50"
+                          }`}
+                          aria-hidden="true"
+                        >
+                          <span className="w-2.5 h-[1.75px] bg-current rounded-full" />
+                          <span
+                            className={`absolute w-[1.75px] h-2.5 bg-current rounded-full transition-transform duration-200 motion-reduce:transition-none ${
+                              isOpen ? "rotate-90 scale-y-0" : "rotate-0 scale-y-100"
+                            }`}
+                          />
+                        </span>
+                      </button>
+
+                      <div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={buttonId}
+                        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="pb-5 pl-0 sm:pl-9 text-[14.5px] text-[#551F3A]/85 leading-[1.7] max-w-[640px]">
+                            {faq.a}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-              );
-            })}
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right Side — Connected Answers Animated SVG */}
+            <div className="lg:col-span-5 lg:sticky lg:top-24">
+              <ConnectedFaqIllustration
+                activeIndex={openIndex}
+                totalQuestions={FAQS.length}
+                inView={inView}
+              />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Full-Width Dark Editorial CTA Band */}
-      <section className="w-full bg-[#371024] text-white py-14 md:py-16 border-t border-[#723351]">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-[680px]">
-            <h3 className="text-[24px] sm:text-[28px] font-extrabold leading-tight">
-              Ready to Streamline Your Store Billing?
-            </h3>
-            <p className="text-[14.5px] sm:text-[15.5px] text-[#E9B1C8]/90 leading-relaxed">
-              Request a guided walkthrough of Atriowings Billing Software for your grocery, retail,
-              textile, or wholesale counters.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onOpenDownload}
-            className="px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white text-[15px] font-semibold transition-colors whitespace-nowrap cursor-pointer shrink-0"
-          >
-            Request a Demo
-          </button>
+      {/* Full-Width Dark Editorial CTA Band with Dark Glassmorphism */}
+      <section className="relative overflow-hidden w-full bg-[#371024] text-white py-14 md:py-16 border-t border-[#723351]">
+        <div
+          className="pointer-events-none absolute -top-16 right-[10%] w-[300px] h-[300px] rounded-full bg-[#904C6B]/30 blur-3xl hidden md:block"
+          aria-hidden="true"
+        />
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
+          <ScrollReveal variant="glass">
+            <GlassSurface
+              variant="dark"
+              neonEdge
+              sweep
+              className="p-6 sm:p-8 lg:px-10 lg:py-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
+            >
+              <div className="space-y-2 max-w-[680px]">
+                <h3 className="text-[24px] sm:text-[28px] font-extrabold leading-tight">
+                  Ready to Streamline Your Store Billing?
+                </h3>
+                <p className="text-[14.5px] sm:text-[15.5px] text-[#E9B1C8]/90 leading-relaxed">
+                  Request a guided walkthrough of Atriowings Billing Software for your grocery,
+                  retail, or textile counters.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenDownload}
+                className="neon-cta-hover px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white text-[15px] font-semibold whitespace-nowrap cursor-pointer shrink-0"
+              >
+                Request a Demo
+              </button>
+            </GlassSurface>
+          </ScrollReveal>
         </div>
       </section>
     </>
@@ -255,7 +358,8 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
 
 export function A2ZFooter() {
   return (
-    <footer id="footer" className="w-full bg-[#371024] text-white border-t border-[#723351] print:hidden">
+    <footer id="footer" className="relative w-full bg-[#371024] text-white border-t border-[#723351] print:hidden">
+      <div className="neon-divider-glow w-full" aria-hidden="true" />
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 py-12">
         {/* Top Bar */}
         <div className="flex flex-wrap items-center justify-between gap-6 pb-8 mb-8 border-b border-[#723351]">

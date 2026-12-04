@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { CheckCircle2 } from "lucide-react";
 import { KEY_HIGHLIGHTS, OVERVIEW_TABS } from "./data";
+import { ImageMaskReveal } from "./motion/ImageMaskReveal";
+import { ScrollReveal } from "./motion/ScrollReveal";
 
 const TAB_AUTO_SCROLL_MS = 5000;
 
@@ -25,7 +27,7 @@ export function ProductOverviewSection() {
       <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
         {/* Section Header + Typography-led Key Highlights */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-10 border-b border-[#E9B1C8]/80">
-          <div className="lg:col-span-7 space-y-3">
+          <ScrollReveal variant="editorial" className="lg:col-span-7 space-y-3">
             <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]">
               About Atriowings Billing Software
             </span>
@@ -37,10 +39,10 @@ export function ProductOverviewSection() {
               Atriowings Billing Software connects counter POS, back-office stock, supplier inwarding, and GST
               reporting in a single live PostgreSQL system.
             </p>
-          </div>
+          </ScrollReveal>
 
           {/* Large Typography-Led Figures with Vertical Divider */}
-          <div className="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end divide-y sm:divide-y-0 sm:divide-x divide-[#E9B1C8]">
+          <ScrollReveal variant="right" delayMs={100} className="lg:col-span-5 flex flex-col sm:flex-row lg:justify-end divide-y sm:divide-y-0 sm:divide-x divide-[#E9B1C8]">
             {KEY_HIGHLIGHTS.map((stat, idx) => (
               <div
                 key={stat.label}
@@ -56,7 +58,7 @@ export function ProductOverviewSection() {
                 </div>
               </div>
             ))}
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* Refined Underline Capability Navigation Tabs */}
@@ -77,7 +79,7 @@ export function ProductOverviewSection() {
                 <span>{tab.tabLabel}</span>
                 {active && (
                   <span
-                    className="absolute left-0 right-0 -bottom-px h-[2.5px] bg-[#904C6B] rounded-full"
+                    className="neon-nav-indicator absolute left-0 right-0 -bottom-px h-[2.5px] rounded-full"
                     aria-hidden="true"
                   />
                 )}
@@ -135,15 +137,17 @@ export function ProductOverviewSection() {
             </div>
           </div>
 
-          {/* Large Screenshot with Minimal Framing */}
+          {/* Large Screenshot with Image Mask Reveal */}
           <div className="lg:col-span-7">
-            <div className="group rounded-xl overflow-hidden border border-[#E9B1C8]/80 shadow-[0_24px_60px_-16px_rgba(55,16,36,0.2)] transition-all duration-300 ease-out">
-              <img
-                src={current.image}
-                alt={current.imageAlt}
-                className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.015]"
-              />
-            </div>
+            <ImageMaskReveal direction="up">
+              <div className="group rounded-xl overflow-hidden border border-[#E9B1C8]/80 shadow-[0_24px_60px_-16px_rgba(55,16,36,0.2)] transition-all duration-300 ease-out">
+                <img
+                  src={current.image}
+                  alt={current.imageAlt}
+                  className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.015]"
+                />
+              </div>
+            </ImageMaskReveal>
           </div>
         </div>
       </div>

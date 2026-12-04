@@ -33,7 +33,7 @@ export function A2ZPage() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#371024] overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-white text-[#371024] overflow-x-clip">
       <A2ZHeader onOpenDownload={openDownload} />
       <main className="flex-1">
         <HeroSection onOpenDownload={openDownload} />

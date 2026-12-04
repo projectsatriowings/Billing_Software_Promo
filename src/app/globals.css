@@ -106,3 +106,523 @@
 .animate-vyh-marquee:hover {
   animation-play-state: paused;
 }
+
+@keyframes eco-float-a {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes eco-float-b {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes eco-pulse-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes eco-orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eco-signal-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-eco-float-a {
+  animation: eco-float-a 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-eco-float-b {
+  animation: eco-float-b 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-eco-glow {
+  animation: eco-pulse-glow 5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.animate-eco-orbit {
+  animation: eco-orbit-slow 52s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.animate-eco-signal {
+  animation: eco-signal-flow 1.8s linear infinite;
+}
+
+.eco-paused,
+.eco-paused * {
+  animation-play-state: paused !important;
+}
+
+/* 4-Step Workflow Timeline Animations (5.3s seamless loop: 1.5s x 3 + 0.8s hold/reset) */
+@keyframes workflow-beam-flow {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  4% {
+    stroke-dashoffset: 1000;
+    opacity: 1;
+  }
+  28% {
+    stroke-dashoffset: 667;
+    opacity: 1;
+  }
+  56% {
+    stroke-dashoffset: 333;
+    opacity: 1;
+  }
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  93% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes workflow-lead-travel {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  4% {
+    left: 0%;
+    opacity: 1;
+  }
+  28% {
+    left: 33.3333%;
+    opacity: 1;
+  }
+  56% {
+    left: 66.6667%;
+    opacity: 1;
+  }
+  85% {
+    left: 100%;
+    opacity: 1;
+  }
+  93% {
+    left: 100%;
+    opacity: 0.9;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes workflow-vertical-flow {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  4% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  85%,
+  93% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes workflow-node-1 {
+  0%,
+  16%,
+  100% {
+    background-color: #371024;
+    box-shadow: 0 0 0 0 rgba(233, 177, 200, 0);
+  }
+  3%,
+  10% {
+    background-color: #904c6b;
+    box-shadow: 0 0 14px 4px rgba(233, 177, 200, 0.8);
+  }
+}
+
+@keyframes workflow-node-2 {
+  0%,
+  22%,
+  40%,
+  100% {
+    background-color: #371024;
+    box-shadow: 0 0 0 0 rgba(233, 177, 200, 0);
+  }
+  27%,
+  34% {
+    background-color: #904c6b;
+    box-shadow: 0 0 14px 4px rgba(233, 177, 200, 0.8);
+  }
+}
+
+@keyframes workflow-node-3 {
+  0%,
+  50%,
+  68%,
+  100% {
+    background-color: #371024;
+    box-shadow: 0 0 0 0 rgba(233, 177, 200, 0);
+  }
+  55%,
+  62% {
+    background-color: #904c6b;
+    box-shadow: 0 0 14px 4px rgba(233, 177, 200, 0.8);
+  }
+}
+
+@keyframes workflow-node-4 {
+  0%,
+  79%,
+  96%,
+  100% {
+    background-color: #371024;
+    box-shadow: 0 0 0 0 rgba(233, 177, 200, 0);
+  }
+  84%,
+  92% {
+    background-color: #904c6b;
+    box-shadow: 0 0 14px 4px rgba(233, 177, 200, 0.8);
+  }
+}
+
+.animate-workflow-beam {
+  animation: workflow-beam-flow 5.3s linear infinite;
+}
+
+.animate-workflow-lead {
+  transform: translate(-50%, -50%);
+  animation: workflow-lead-travel 5.3s linear infinite;
+  will-change: left, opacity;
+}
+
+.animate-workflow-vertical {
+  transform-origin: top center;
+  animation: workflow-vertical-flow 5.3s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-workflow-node-1 {
+  animation: workflow-node-1 5.3s ease-in-out infinite;
+}
+
+.animate-workflow-node-2 {
+  animation: workflow-node-2 5.3s ease-in-out infinite;
+}
+
+.animate-workflow-node-3 {
+  animation: workflow-node-3 5.3s ease-in-out infinite;
+}
+
+.animate-workflow-node-4 {
+  animation: workflow-node-4 5.3s ease-in-out infinite;
+}
+
+/* Industry Solutions SVG Storytelling Animations */
+@keyframes retail-scan-beam {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(28px);
+    opacity: 0.95;
+  }
+}
+
+@keyframes industry-signal-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes textile-measure-slide {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(64px);
+  }
+}
+
+@keyframes textile-stitch-trace {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -240;
+  }
+}
+
+.animate-retail-scan {
+  animation: retail-scan-beam 2.8s ease-in-out infinite;
+}
+
+.animate-industry-signal {
+  animation: industry-signal-flow 2s linear infinite;
+}
+
+.animate-textile-measure {
+  animation: textile-measure-slide 3.6s ease-in-out infinite;
+}
+
+.animate-textile-stitch {
+  stroke-dasharray: 240;
+  animation: textile-stitch-trace 5.2s ease-in-out infinite;
+}
+
+/* Connected FAQ SVG Signal & Halo Animations */
+@keyframes faq-signal-dash {
+  from {
+    stroke-dashoffset: 56;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes faq-halo-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.faq-signal-flow {
+  animation: faq-signal-dash 1.8s linear infinite;
+}
+
+.faq-node-halo {
+  animation: faq-halo-pulse 2.2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Atriowings Visual & Motion Design System (Glassmorphism, Restrained Neon,
+   Image Mask Reveals & Scroll Choreography)
+   ========================================================================== */
+
+.glass-light {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(249, 238, 243, 0.72) 100%);
+  border: 1px solid rgba(233, 177, 200, 0.72);
+  box-shadow:
+    0 18px 44px -18px rgba(55, 16, 36, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.glass-dark {
+  background: linear-gradient(145deg, rgba(85, 31, 58, 0.72) 0%, rgba(55, 16, 36, 0.84) 100%);
+  border: 1px solid rgba(233, 177, 200, 0.24);
+  box-shadow:
+    0 24px 56px -20px rgba(24, 5, 15, 0.55),
+    inset 0 1px 0 rgba(233, 177, 200, 0.22);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+@media (max-width: 767px) {
+  .glass-light {
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .glass-dark {
+    background: rgba(55, 16, 36, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Restrained Brand-Derived Neon Accents */
+.neon-edge-rose {
+  box-shadow:
+    0 0 0 1px rgba(233, 177, 200, 0.52),
+    0 10px 28px -10px rgba(144, 76, 107, 0.34),
+    0 0 18px -6px rgba(233, 177, 200, 0.38);
+}
+
+.neon-edge-dark {
+  box-shadow:
+    0 0 0 1px rgba(233, 177, 200, 0.32),
+    0 14px 36px -14px rgba(144, 76, 107, 0.48),
+    0 0 22px -6px rgba(204, 139, 166, 0.32);
+}
+
+.neon-cta-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, background-color 200ms ease;
+}
+
+.neon-cta-hover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 26px -6px rgba(144, 76, 107, 0.45),
+    0 0 16px -2px rgba(233, 177, 200, 0.55);
+}
+
+.neon-cta-hover:active {
+  transform: translateY(0px) scale(0.985);
+}
+
+.neon-nav-indicator {
+  background: linear-gradient(90deg, #e9b1c8 0%, #904c6b 50%, #e9b1c8 100%);
+  box-shadow: 0 0 10px rgba(233, 177, 200, 0.72);
+}
+
+.neon-divider-glow {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(233, 177, 200, 0.75) 50%, transparent 100%);
+  box-shadow: 0 0 12px rgba(233, 177, 200, 0.35);
+}
+
+.interactive-row-glow {
+  transition: background-color 220ms ease, box-shadow 240ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.interactive-row-glow:hover {
+  box-shadow: 0 12px 30px -16px rgba(144, 76, 107, 0.28);
+}
+
+@keyframes hero-reveal-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-reveal-mask {
+  from {
+    opacity: 0;
+    clip-path: inset(8% 4% 8% 4% round 16px);
+    transform: scale(1.03);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0% 0% 0% 0% round 16px);
+    transform: scale(1);
+  }
+}
+
+.animate-hero-up {
+  animation: hero-reveal-up 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-mask {
+  animation: hero-reveal-mask 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes glass-sweep-beam {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  65% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.glass-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(233, 177, 200, 0.24), transparent);
+  pointer-events: none;
+  animation: glass-sweep-beam 7.5s ease-in-out infinite;
+}
+
+@keyframes neon-path-pulse {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-neon-path {
+  animation: neon-path-pulse 3.6s linear infinite;
+}
+
+@keyframes neon-node-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+.animate-neon-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neon-node-breathe 3.2s ease-in-out infinite;
+}

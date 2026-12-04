@@ -4,6 +4,8 @@ import { use, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Loader2, Mail, MapPin, Phone } from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
+import { GlassSurface } from "@/components/sites/a2z/motion/GlassSurface";
+import { ScrollReveal } from "@/components/sites/a2z/motion/ScrollReveal";
 
 const COMPANY_PAGES: Record<string, { title: string; subtitle: string; body: string[] }> = {
   careers: {
@@ -122,19 +124,22 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
 
           <div className="space-y-6">
             <div className="space-y-3 pb-6 border-b border-[#E9B1C8]">
-              <h1 className="text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-tight">
+              <h1 className="animate-hero-up text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-tight" style={{ animationDelay: "0ms" }}>
                 {info.title}
               </h1>
-              <p className="text-[16.5px] font-medium text-[#723351]">{info.subtitle}</p>
+              <p className="animate-hero-up text-[16.5px] font-medium text-[#723351]" style={{ animationDelay: "90ms" }}>
+                {info.subtitle}
+              </p>
             </div>
-            <div className="space-y-4 text-[15.5px] text-[#551F3A]/85 leading-[1.7]">
+            <ScrollReveal variant="editorial" className="space-y-4 text-[15.5px] text-[#551F3A]/85 leading-[1.7]">
               {info.body.map((p) => (
                 <p key={p}>{p}</p>
               ))}
-            </div>
+            </ScrollReveal>
 
             {isContactPage && (
-              <div className="pt-4 space-y-8">
+              <ScrollReveal variant="glass" delayMs={80} className="pt-4 space-y-8">
+                <GlassSurface variant="light" neonEdge className="p-6 sm:p-8 space-y-8">
                 <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E9B1C8] border-y border-[#E9B1C8]">
                   <div className="py-4 sm:py-5 sm:pr-6 space-y-1.5">
                     <div className="flex items-center gap-2 text-[13px] font-bold text-[#723351]">
@@ -250,7 +255,7 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
                     <button
                       type="submit"
                       disabled={sending}
-                      className="px-6 py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] disabled:opacity-65 text-white font-semibold text-[14.5px] transition-colors inline-flex items-center gap-2 cursor-pointer"
+                      className="neon-cta-hover px-6 py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] disabled:opacity-65 text-white font-semibold text-[14.5px] inline-flex items-center gap-2 cursor-pointer"
                     >
                       {sending && <Loader2 className="w-4 h-4 animate-spin" />}
                       <span>{sending ? "Sending Message..." : "Send Message"}</span>
@@ -273,7 +278,8 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
                     </p>
                   </div>
                 )}
-              </div>
+                </GlassSurface>
+              </ScrollReveal>
             )}
 
             <div className="pt-2">
