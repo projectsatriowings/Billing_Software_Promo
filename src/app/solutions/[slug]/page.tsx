@@ -2,11 +2,18 @@
 
 import { use } from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
 import { getSolutionPage } from "@/components/sites/a2z/pageContent";
 import { SOLUTION_MENU_GROUPS } from "@/components/sites/a2z/data";
 import { ThemedIcon } from "@/components/sites/a2z/ThemedIcon";
+import { SupermarketPage } from "@/components/sites/a2z/solutions/SupermarketPage";
+import { ProvisionLedgerPage } from "@/components/sites/a2z/solutions/ProvisionLedgerPage";
+import { DepartmentalStorePage } from "@/components/sites/a2z/solutions/DepartmentalStorePage";
+import { ProduceMartPage } from "@/components/sites/a2z/solutions/ProduceMartPage";
+import { MiniMartPage } from "@/components/sites/a2z/solutions/MiniMartPage";
+import { RetailCommandPage } from "@/components/sites/a2z/solutions/RetailCommandPage";
+import { TextileSolutionExperience } from "@/components/sites/a2z/solutions/TextileSolutionExperience";
 
 export default function SolutionDetailPage({
   params,
@@ -20,25 +27,32 @@ export default function SolutionDetailPage({
     <PageShell>
       {(openDownload) => (
         <>
+          {slug === "supermarket" ? (
+            <SupermarketPage onOpenDownload={() => openDownload()} />
+          ) : slug === "provision-store" || slug === "kirana" ? (
+            <ProvisionLedgerPage onOpenDownload={() => openDownload()} />
+          ) : slug === "departmental" ? (
+            <DepartmentalStorePage onOpenDownload={() => openDownload()} />
+          ) : slug === "fruits-vegetables" ? (
+            <ProduceMartPage onOpenDownload={() => openDownload()} />
+          ) : slug === "minimart" ? (
+            <MiniMartPage onOpenDownload={() => openDownload()} />
+          ) : slug === "retail" ? (
+            <RetailCommandPage onOpenDownload={() => openDownload()} />
+          ) : slug === "clothing" ? (
+            <TextileSolutionExperience onOpenDownload={() => openDownload()} />
+          ) : (
+            <>
           <section className="w-full bg-gradient-to-b from-[#F9EEF3]/75 via-white to-white pt-8 pb-14 md:pb-20">
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-              <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
-                <div className="text-[13px] text-[#723351] flex flex-wrap items-center gap-2">
-                  <Link href="/" className="hover:underline font-semibold text-[#904C6B]">
-                    Home
-                  </Link>
-                  <span>&rsaquo;</span>
-                  <span className="text-[#904C6B]">{page.category}</span>
-                  <span>&rsaquo;</span>
-                  <span className="font-semibold text-[#371024]">{page.title}</span>
-                </div>
-                <Link
-                  href="/"
-                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#551F3A] hover:text-[#904C6B] transition-colors"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                  <span>Back to Home</span>
+              <div className="mb-8 text-[13px] text-[#723351] flex flex-wrap items-center gap-2">
+                <Link href="/" className="hover:underline font-semibold text-[#904C6B]">
+                  Home
                 </Link>
+                <span>&rsaquo;</span>
+                <span className="text-[#904C6B]">{page.category}</span>
+                <span>&rsaquo;</span>
+                <span className="font-semibold text-[#371024]">{page.title}</span>
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -187,6 +201,8 @@ export default function SolutionDetailPage({
               </div>
             </div>
           </section>
+            </>
+          )}
         </>
       )}
     </PageShell>

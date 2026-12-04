@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Database, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Database, Mail, MapPin, Phone } from "lucide-react";
 import { BUSINESS_TYPES, FAQS, FOOTER_COLUMNS, PLATFORMS } from "./data";
+import { ConnectedFaqIllustration } from "./ConnectedFaqIllustration";
 import { ThemedIcon } from "./ThemedIcon";
 
 interface PlatformsIndustriesAndFaqProps {
@@ -154,76 +155,155 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
 
 export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
-      {/* Open Editorial FAQ List (No Cards) */}
-      <section id="faq" className="w-full bg-white py-16 md:py-24 border-t border-[#E9B1C8]/70">
-        <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="mb-10 space-y-3">
-            <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]">
-              Got Questions?
-            </span>
-            <h2 className="text-[28px] sm:text-[36px] font-extrabold text-[#371024] leading-[1.15] tracking-[-0.02em]">
-              Frequently Asked Questions
-            </h2>
-            <p className="text-[15.5px] text-[#551F3A]/85 leading-[1.7]">
-              Clear answers about Atriowings Billing Software&rsquo;s features, supported platforms, GST reports, and
-              deployment.
-            </p>
-          </div>
+      {/* The Connected FAQ — Two-Column Editorial Layout + Custom SVG Motion */}
+      <section
+        ref={sectionRef}
+        id="faq"
+        className="w-full bg-white py-16 md:py-24 border-t border-[#E9B1C8]/70"
+      >
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Left Side — Editorial FAQ Content */}
+            <div className="lg:col-span-7">
+              <div className="mb-8 space-y-3">
+                <span
+                  className={`inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B] transition-opacity duration-500 motion-reduce:transition-none ${
+                    inView ? "opacity-100" : "opacity-0 motion-reduce:opacity-100"
+                  }`}
+                >
+                  Got Questions?
+                </span>
+                <h2
+                  className={`text-[28px] sm:text-[36px] font-extrabold text-[#371024] leading-[1.15] tracking-[-0.02em] transition-all duration-500 motion-reduce:transition-none ${
+                    inView
+                      ? "opacity-100 translate-y-0"
+                      : "opacity-0 translate-y-2 motion-reduce:opacity-100 motion-reduce:translate-y-0"
+                  }`}
+                >
+                  Frequently Asked Questions
+                </h2>
+                <p className="text-[15.5px] text-[#551F3A]/85 leading-[1.7] max-w-[600px]">
+                  Clear answers about Atriowings Billing Software&rsquo;s features, supported
+                  platforms, GST reports, and deployment.
+                </p>
+              </div>
 
-          <div className="divide-y divide-[#E9B1C8] border-y border-[#E9B1C8]">
-            {FAQS.map((faq, idx) => {
-              const isOpen = openIndex === idx;
-              const num = String(idx + 1).padStart(2, "0");
-              return (
-                <div key={faq.q} className="group">
-                  <button
-                    type="button"
-                    onClick={() => setOpenIndex(isOpen ? null : idx)}
-                    aria-expanded={isOpen}
-                    className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
-                  >
-                    <div className="flex items-baseline gap-4 min-w-0">
-                      <span
-                        className={`text-[12.5px] font-bold tabular-nums shrink-0 ${
-                          isOpen ? "text-[#904C6B]" : "text-[#AE6987]"
-                        }`}
-                      >
-                        {num}
-                      </span>
-                      <h3
-                        className={`text-[16px] sm:text-[17px] font-semibold transition-colors ${
-                          isOpen
-                            ? "text-[#723351]"
-                            : "text-[#371024] group-hover:text-[#723351]"
-                        }`}
-                      >
-                        {faq.q}
-                      </h3>
-                    </div>
-                    <ChevronDown
-                      className={`w-5 h-5 text-[#904C6B] shrink-0 transition-transform duration-200 ${
-                        isOpen ? "rotate-180" : ""
+              <div className="divide-y divide-[#E9B1C8] border-y border-[#E9B1C8]">
+                {FAQS.map((faq, idx) => {
+                  const isOpen = openIndex === idx;
+                  const num = String(idx + 1).padStart(2, "0");
+                  const buttonId = `faq-question-${idx}`;
+                  const panelId = `faq-answer-${idx}`;
+
+                  return (
+                    <div
+                      key={faq.q}
+                      style={{ transitionDelay: inView ? `${Math.min(idx * 45, 270)}ms` : "0ms" }}
+                      className={`group transition-all duration-500 ease-out motion-reduce:transition-none ${
+                        inView
+                          ? "opacity-100 translate-y-0"
+                          : "opacity-0 translate-y-2 motion-reduce:opacity-100 motion-reduce:translate-y-0"
                       }`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  <div
-                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
-                      isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
-                    }`}
-                  >
-                    <div className="overflow-hidden">
-                      <div className="pb-5 pl-0 sm:pl-9 text-[14.5px] text-[#551F3A]/85 leading-[1.7] max-w-[780px]">
-                        {faq.a}
+                    >
+                      <button
+                        id={buttonId}
+                        type="button"
+                        onClick={() => setOpenIndex(isOpen ? null : idx)}
+                        aria-expanded={isOpen}
+                        aria-controls={panelId}
+                        className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#904C6B] rounded-sm"
+                      >
+                        <div className="flex items-baseline gap-4 min-w-0">
+                          <span
+                            className={`text-[12.5px] font-bold tabular-nums shrink-0 transition-colors ${
+                              isOpen ? "text-[#904C6B]" : "text-[#AE6987]"
+                            }`}
+                          >
+                            {num}
+                          </span>
+                          <h3
+                            className={`text-[16px] sm:text-[17px] font-semibold transition-colors ${
+                              isOpen
+                                ? "text-[#723351]"
+                                : "text-[#371024] group-hover:text-[#723351]"
+                            }`}
+                          >
+                            {faq.q}
+                          </h3>
+                        </div>
+
+                        {/* Animated Plus / Minus Indicator */}
+                        <span
+                          className={`relative w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+                            isOpen
+                              ? "bg-[#904C6B] text-white"
+                              : "bg-[#F9EEF3] text-[#723351] group-hover:bg-[#E9B1C8]/50"
+                          }`}
+                          aria-hidden="true"
+                        >
+                          <span className="w-2.5 h-[1.75px] bg-current rounded-full" />
+                          <span
+                            className={`absolute w-[1.75px] h-2.5 bg-current rounded-full transition-transform duration-200 motion-reduce:transition-none ${
+                              isOpen ? "rotate-90 scale-y-0" : "rotate-0 scale-y-100"
+                            }`}
+                          />
+                        </span>
+                      </button>
+
+                      <div
+                        id={panelId}
+                        role="region"
+                        aria-labelledby={buttonId}
+                        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                          isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="pb-5 pl-0 sm:pl-9 text-[14.5px] text-[#551F3A]/85 leading-[1.7] max-w-[640px]">
+                            {faq.a}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </div>
-              );
-            })}
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Right Side — Connected Answers Animated SVG */}
+            <div className="lg:col-span-5 lg:sticky lg:top-24">
+              <ConnectedFaqIllustration
+                activeIndex={openIndex}
+                totalQuestions={FAQS.length}
+                inView={inView}
+              />
+            </div>
           </div>
         </div>
       </section>

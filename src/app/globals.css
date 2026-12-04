@@ -360,3 +360,92 @@
 .animate-workflow-node-4 {
   animation: workflow-node-4 5.3s ease-in-out infinite;
 }
+
+/* Industry Solutions SVG Storytelling Animations */
+@keyframes retail-scan-beam {
+  0%,
+  100% {
+    transform: translateY(0px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(28px);
+    opacity: 0.95;
+  }
+}
+
+@keyframes industry-signal-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes textile-measure-slide {
+  0%,
+  100% {
+    transform: translateX(0px);
+  }
+  50% {
+    transform: translateX(64px);
+  }
+}
+
+@keyframes textile-stitch-trace {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -240;
+  }
+}
+
+.animate-retail-scan {
+  animation: retail-scan-beam 2.8s ease-in-out infinite;
+}
+
+.animate-industry-signal {
+  animation: industry-signal-flow 2s linear infinite;
+}
+
+.animate-textile-measure {
+  animation: textile-measure-slide 3.6s ease-in-out infinite;
+}
+
+.animate-textile-stitch {
+  stroke-dasharray: 240;
+  animation: textile-stitch-trace 5.2s ease-in-out infinite;
+}
+
+/* Connected FAQ SVG Signal & Halo Animations */
+@keyframes faq-signal-dash {
+  from {
+    stroke-dashoffset: 56;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes faq-halo-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.faq-signal-flow {
+  animation: faq-signal-dash 1.8s linear infinite;
+}
+
+.faq-node-halo {
+  animation: faq-halo-pulse 2.2s ease-in-out infinite;
+}

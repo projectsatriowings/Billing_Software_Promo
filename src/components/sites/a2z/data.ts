@@ -6,10 +6,8 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { label: "Overview", href: "/#overview" },
   { label: "Features", href: "/#features" },
-  { label: "Screens", href: "/#screenshots" },
   { label: "Platforms", href: "/#platforms" },
   { label: "Pricing", href: "/pricing" },
-  { label: "FAQ", href: "/#faq" },
 ];
 
 export interface SolutionNavLink {
