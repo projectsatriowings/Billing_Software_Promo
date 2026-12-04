@@ -172,15 +172,15 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
                 onMouseLeave={scheduleCloseMenu}
                 className="absolute left-1/2 -translate-x-1/3 top-full pt-3 w-[640px] xl:w-[680px] z-50 animate-in fade-in duration-150"
               >
-                <div className="bg-white border border-[#E9B1C8] rounded-2xl shadow-[0_20px_50px_-12px_rgba(55,16,36,0.22)] p-6 grid grid-cols-[1.55fr_1fr] gap-6 divide-x divide-[#E9B1C8]/60">
+                <div className="bg-white border border-[#E9B1C8] rounded-2xl shadow-[0_20px_50px_-12px_rgba(55,16,36,0.22)] p-6 grid grid-cols-[1.45fr_1fr] gap-6 divide-x divide-[#E9B1C8]/60">
                   {SOLUTION_MENU_GROUPS.map((group, groupIdx) => (
-                    <div key={group.title} className={groupIdx === 1 ? "pl-6" : ""}>
+                    <div key={group.title} className={`min-w-0 ${groupIdx === 1 ? "pl-6" : ""}`}>
                       <h3 className="text-[13.5px] font-bold text-[#371024] mb-3.5 px-2">
                         {group.title}
                       </h3>
                       <div
                         className={`grid gap-1.5 ${
-                          group.items.length <= 3 ? "grid-cols-1" : "grid-cols-2"
+                          group.items.length <= 4 ? "grid-cols-1" : "grid-cols-2"
                         }`}
                       >
                         {group.items.map((item) => {
@@ -191,7 +191,7 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
                               key={item.slug}
                               href={itemHref}
                               onClick={() => setSolutionsOpen(false)}
-                              className={`group flex items-center gap-2.5 p-2 rounded-xl transition-colors ${
+                              className={`group flex items-center gap-2.5 p-2 rounded-xl min-w-0 transition-colors ${
                                 activeItem ? "bg-[#F9EEF3]" : "hover:bg-[#F9EEF3]"
                               }`}
                             >

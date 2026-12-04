@@ -215,7 +215,7 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     subtitle: "High-volume counter checkout, BOGO & festive offers, customer display & branch stock transfers.",
     description:
       "Keep multiple checkout lanes moving quickly on one synced stock and billing system. Pair barcode scanners, Customer-Facing Displays, BOGO promotions, and inter-branch stock transfers with real-time owner visibility.",
-    heroImage: "/images/a2z/real/supermarket-catalogue.jpeg",
+    heroImage: "/images/a2z/real/supermarket-hero.png",
     transparentHero: true,
     highlights: [
       {
@@ -273,8 +273,8 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     subtitle: "Bulk B2B GST invoicing, party credit limits, pending dues tracking & Wholesale A4 prints.",
     description:
       "Built for wholesalers, traders, and distributors. Generate B2B GST invoices with party GSTIN, manage credit limits and multi-invoice payment allocations, apply bulk rate tiers, and print clean Wholesale A4 bills.",
-    heroImage: "/images/a2z/real/wholesale-billing.jpeg",
-    transparentHero: false,
+    heroImage: "/images/a2z/hero-billing-transparent.png",
+    transparentHero: true,
     highlights: [
       {
         title: "B2B GST & Wholesale A4 Prints",
