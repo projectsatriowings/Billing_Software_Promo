@@ -45,8 +45,8 @@ export function AppShowcaseSection() {
             See Atriowings Billing Software in Action
           </h2>
           <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85 leading-relaxed">
-            Explore the counter POS, textile variant matrix, GST print layouts, and sales analytics
-            built for speed at every billing desk.
+            Explore real screens from the counter POS, grocery &amp; textile catalogues, wholesale
+            billing, GST printouts, and owner sales analytics.
           </p>
         </div>
 

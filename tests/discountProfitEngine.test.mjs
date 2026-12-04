@@ -279,7 +279,8 @@ test("PDF Generation & Copy Summary produce valid output", () => {
   const pdfText = new TextDecoder().decode(pdfBytes);
   assert.ok(pdfText.startsWith("%PDF-1.4\n"));
   assert.ok(pdfText.endsWith("%%EOF\n"));
-  assert.match(pdfText, /ATRIOWINGS TOOLS/);
+  assert.match(pdfText, /ATRIOWINGS BILLING SOFTWARE/);
+  assert.match(pdfText, /Atriowings Tools/);
   assert.match(pdfText, /Cotton Shirt/);
   assert.match(pdfText, /Rs\. 800/);
 });

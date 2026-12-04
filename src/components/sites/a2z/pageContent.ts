@@ -211,28 +211,28 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
   supermarket: {
     slug: "supermarket",
     category: "Industry Solutions",
-    title: "Supermarket & Multi-Branch Chain POS",
-    subtitle: "High-volume counter checkout, promotion coupons, CFD sync & branch stock transfers.",
+    title: "Grocery, Supermarket & Chain POS",
+    subtitle: "High-volume counter checkout, BOGO & festive offers, customer display & branch stock transfers.",
     description:
-      "Keep multiple checkout lanes running smoothly on one centralized PostgreSQL database. Pair EAN-13 barcode scanners, Customer-Facing Displays, promo coupons, and inter-branch stock transfers with real-time owner visibility.",
+      "Keep multiple checkout lanes moving quickly on one synced stock and billing system. Pair barcode scanners, Customer-Facing Displays, BOGO promotions, and inter-branch stock transfers with real-time owner visibility.",
     heroImage: "/images/a2z/real/supermarket-catalogue.jpeg",
     transparentHero: true,
     highlights: [
       {
         title: "Multi-Counter Live Sync",
-        desc: "Every lane, web terminal, and Windows desktop client reads and writes to the same live stock ledger.",
+        desc: "Every checkout lane, web terminal, and Windows desktop counter stays synced to the same live stock count.",
       },
       {
-        title: "Coupons & Bill-Level Promotions",
-        desc: "Apply line-level discounts, festive coupon codes, and loyalty redemptions right at checkout.",
+        title: "BOGO & Bill-Level Promotions",
+        desc: "Run Buy-2-Get-1-Free offers, festive coupon codes, and loyalty point redemptions right at checkout.",
       },
       {
         title: "Inter-Branch Stock Transfers",
-        desc: "Move stock across godowns and store branches with complete stock movement history.",
+        desc: "Move grocery and FMCG stock across godowns and store branches with complete movement history.",
       },
     ],
     steps: [
-      "Configure branches, counters, and staff role permissions",
+      "Configure branches, counters, and staff permissions",
       "Connect barcode scanners, printers & Customer-Facing Displays",
       "Monitor live sales, low-stock alerts, and branch transfers",
     ],
@@ -256,7 +256,7 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
         desc: "Inward assorted garment packs rapidly and print thermal barcode stickers straight from the purchase.",
       },
       {
-        title: "Atomic Exchanges & Damaged Stock",
+        title: "Instant Exchanges & Damaged Stock",
         desc: "Handle size swaps cleanly with linked credit notes and isolate damaged items from sellable stock.",
       },
     ],
@@ -264,6 +264,35 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
       "Set up apparel styles with Size, Colour & Pattern variants",
       "Inward purchases by size ratio and print thermal barcode labels",
       "Scan tags at the POS counter and process exchanges in one click",
+    ],
+  },
+  wholesale: {
+    slug: "wholesale",
+    category: "Industry Solutions",
+    title: "Wholesale & Distribution Billing Software",
+    subtitle: "Bulk B2B GST invoicing, party credit limits, pending dues tracking & Wholesale A4 prints.",
+    description:
+      "Built for wholesalers, traders, and distributors. Generate B2B GST invoices with party GSTIN, manage credit limits and multi-invoice payment allocations, apply bulk rate tiers, and print clean Wholesale A4 bills.",
+    heroImage: "/images/a2z/real/wholesale-billing.jpeg",
+    transparentHero: false,
+    highlights: [
+      {
+        title: "B2B GST & Wholesale A4 Prints",
+        desc: "Print detailed Wholesale A4 tax invoices with party GSTIN, HSN summaries, and amount in words.",
+      },
+      {
+        title: "Party Credit & Payment Allocation",
+        desc: "Set customer credit limits, record part-payments across multiple bills, and track pending receivables.",
+      },
+      {
+        title: "Bulk Pricing & Godown Stock",
+        desc: "Apply wholesale rate tiers and transfer bulk stock cleanly between godowns and sales branches.",
+      },
+    ],
+    steps: [
+      "Add B2B party profiles with GSTIN and credit limits",
+      "Create bulk wholesale GST invoices and print or share PDFs",
+      "Track pending party dues, collections, and GSTR-1 B2B filings",
     ],
   },
 };

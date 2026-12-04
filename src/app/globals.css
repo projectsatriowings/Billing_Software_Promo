@@ -10,10 +10,10 @@
   --font-sans: var(--font-poppins), "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --font-heading: var(--font-poppins), "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --color-vyapar-red: #904c6b;
-  --color-vyapar-red-hover: #723351;
-  --color-vyapar-red-soft: #f9eef3;
-  --color-vyapar-dark: #371024;
+  --color-brand-primary: #904c6b;
+  --color-brand-primary-hover: #723351;
+  --color-brand-soft: #f9eef3;
+  --color-brand-dark: #371024;
   --color-theme-blush: #e9b1c8;
   --color-theme-rose: #cc8ba6;
   --color-theme-mauve: #ae6987;

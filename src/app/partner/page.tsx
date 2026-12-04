@@ -27,6 +27,8 @@ export default function PartnerPage() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
+  const [website, setWebsite] = useState("");
+  const [formLoadedAt] = useState(() => Date.now());
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -52,6 +54,8 @@ export default function PartnerPage() {
           phone: cleaned,
           city: city.trim(),
           sourcePage: "/partner",
+          website,
+          formLoadedAt,
         }),
       });
 
@@ -122,6 +126,18 @@ export default function PartnerPage() {
               <div className="bg-white border border-[#CC8BA6] rounded-3xl p-6 sm:p-8 shadow-[0_12px_32px_rgba(55,16,36,0.08)]">
                 {!submitted ? (
                   <form onSubmit={handleSubmit} className="space-y-4">
+                    <div className="hidden" aria-hidden="true">
+                      <label htmlFor="partner-website">Website</label>
+                      <input
+                        id="partner-website"
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                      />
+                    </div>
                     <h2 className="text-[22px] font-bold text-[#371024]">
                       Become an Atriowings Billing Software Partner
                     </h2>
@@ -185,6 +201,14 @@ export default function PartnerPage() {
                       {sending && <Loader2 className="w-4 h-4 animate-spin" />}
                       <span>{sending ? "Sending Application..." : "Submit Partner Application"}</span>
                     </button>
+
+                    <p className="text-[11.5px] text-[#723351]/90 text-center leading-relaxed">
+                      Your details are used only to respond to your enquiry. Read our{" "}
+                      <Link href="/company/privacy" className="underline font-semibold text-[#551F3A]">
+                        Privacy Policy
+                      </Link>
+                      .
+                    </p>
                   </form>
                 ) : (
                   <div className="text-center py-8 space-y-3">

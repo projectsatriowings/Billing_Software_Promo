@@ -60,7 +60,7 @@ export default function SolutionDetailPage({
                       onClick={() => openDownload()}
                       className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.25)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
                     >
-                      <span>Request App &amp; Demo</span>
+                      <span>Request a Demo</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                     <Link

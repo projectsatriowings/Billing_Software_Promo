@@ -47,6 +47,8 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
+  const [formLoadedAt] = useState(() => Date.now());
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -82,6 +84,8 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
           email: email.trim(),
           message: message.trim(),
           sourcePage: `/company/${slug}`,
+          website,
+          formLoadedAt,
         }),
       });
 
@@ -167,6 +171,18 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
                 </div>
                 {!submitted ? (
                   <form onSubmit={handleContactSubmit} className="space-y-4">
+                    <div className="hidden" aria-hidden="true">
+                      <label htmlFor="contact-website">Website</label>
+                      <input
+                        id="contact-website"
+                        type="text"
+                        name="website"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={website}
+                        onChange={(e) => setWebsite(e.target.value)}
+                      />
+                    </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-[13px] font-semibold text-[#551F3A] mb-1">
@@ -237,6 +253,14 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
                       {sending && <Loader2 className="w-4 h-4 animate-spin" />}
                       <span>{sending ? "Sending Message..." : "Send Message"}</span>
                     </button>
+
+                    <p className="text-[11.5px] text-[#723351]/90 leading-relaxed">
+                      Your details are used only to respond to your enquiry. Read our{" "}
+                      <Link href="/company/privacy" className="underline font-semibold text-[#551F3A]">
+                        Privacy Policy
+                      </Link>
+                      .
+                    </p>
                   </form>
                 ) : (
                   <div className="bg-[#F9EEF3]/70 border border-[#CC8BA6] rounded-2xl p-6 text-center space-y-2.5">

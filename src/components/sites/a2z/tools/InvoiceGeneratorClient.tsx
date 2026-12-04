@@ -34,7 +34,7 @@ import {
 import { downloadInvoicePdf } from "@/lib/tools/invoiceGeneratorPdf";
 import { INVOICE_GENERATOR_FAQS, INVOICE_GENERATOR_STEPS } from "./invoiceGeneratorContent";
 
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 
 function createItem(id: string, name = "", quantity = "1", rate = ""): InvoiceLineItemForm {
   return { id, name, quantity, rate };
@@ -302,11 +302,10 @@ export function InvoiceGeneratorClient() {
                           value={effectiveForm.businessName}
                           onChange={(e) => updateField("businessName", e.target.value)}
                           placeholder="e.g., Shree Krishna Store"
-                          className={`w-full px-3.5 py-2.5 rounded-xl border text-[14.5px] outline-none focus:ring-2 ${
-                            errors.businessName
-                              ? "border-red-500 focus:ring-red-500/20"
-                              : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
-                          }`}
+                          className={`w-full px-3.5 py-2.5 rounded-xl border text-[14.5px] outline-none focus:ring-2 ${errors.businessName
+                            ? "border-red-500 focus:ring-red-500/20"
+                            : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
+                            }`}
                         />
                         {errors.businessName && (
                           <p role="alert" className="text-[12px] text-red-700 font-medium">
@@ -368,11 +367,10 @@ export function InvoiceGeneratorClient() {
                           value={effectiveForm.customerName}
                           onChange={(e) => updateField("customerName", e.target.value)}
                           placeholder="e.g., Ravi Kumar"
-                          className={`w-full px-3.5 py-2.5 rounded-xl border text-[14.5px] outline-none focus:ring-2 ${
-                            errors.customerName
-                              ? "border-red-500 focus:ring-red-500/20"
-                              : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
-                          }`}
+                          className={`w-full px-3.5 py-2.5 rounded-xl border text-[14.5px] outline-none focus:ring-2 ${errors.customerName
+                            ? "border-red-500 focus:ring-red-500/20"
+                            : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
+                            }`}
                         />
                         {errors.customerName && (
                           <p role="alert" className="text-[12px] text-red-700 font-medium">
@@ -426,9 +424,8 @@ export function InvoiceGeneratorClient() {
                             type="text"
                             value={effectiveForm.invoiceNumber}
                             onChange={(e) => updateField("invoiceNumber", e.target.value)}
-                            className={`w-full px-3 py-2 rounded-xl border text-[13.5px] font-mono outline-none ${
-                              errors.invoiceNumber ? "border-red-500" : "border-[#CC8BA6] focus:border-[#904C6B]"
-                            }`}
+                            className={`w-full px-3 py-2 rounded-xl border text-[13.5px] font-mono outline-none ${errors.invoiceNumber ? "border-red-500" : "border-[#CC8BA6] focus:border-[#904C6B]"
+                              }`}
                           />
                           {errors.invoiceNumber && (
                             <p role="alert" className="text-[11.5px] text-red-700">{errors.invoiceNumber}</p>
@@ -520,9 +517,8 @@ export function InvoiceGeneratorClient() {
                                   value={item.name}
                                   onChange={(e) => updateItem(item.id, "name", e.target.value)}
                                   placeholder="Item / Service Name *"
-                                  className={`w-full px-3 py-2 rounded-xl border bg-white text-[13.5px] outline-none ${
-                                    rowErr?.name ? "border-red-500" : "border-[#CC8BA6] focus:border-[#904C6B]"
-                                  }`}
+                                  className={`w-full px-3 py-2 rounded-xl border bg-white text-[13.5px] outline-none ${rowErr?.name ? "border-red-500" : "border-[#CC8BA6] focus:border-[#904C6B]"
+                                    }`}
                                 />
                                 {rowErr?.name && (
                                   <p role="alert" className="text-[11.5px] text-red-700">{rowErr.name}</p>
@@ -537,9 +533,8 @@ export function InvoiceGeneratorClient() {
                                   value={item.quantity}
                                   onChange={(e) => updateItem(item.id, "quantity", e.target.value)}
                                   placeholder="Qty *"
-                                  className={`w-full px-3 py-2 rounded-xl border bg-white text-[13.5px] outline-none ${
-                                    rowErr?.quantity ? "border-red-500" : "border-[#CC8BA6] focus:border-[#904C6B]"
-                                  }`}
+                                  className={`w-full px-3 py-2 rounded-xl border bg-white text-[13.5px] outline-none ${rowErr?.quantity ? "border-red-500" : "border-[#CC8BA6] focus:border-[#904C6B]"
+                                    }`}
                                 />
                                 {rowErr?.quantity && (
                                   <p role="alert" className="text-[11.5px] text-red-700">{rowErr.quantity}</p>
@@ -554,9 +549,8 @@ export function InvoiceGeneratorClient() {
                                   value={item.rate}
                                   onChange={(e) => updateItem(item.id, "rate", e.target.value)}
                                   placeholder="Rate (₹) *"
-                                  className={`w-full px-3 py-2 rounded-xl border bg-white text-[13.5px] outline-none ${
-                                    rowErr?.rate ? "border-red-500" : "border-[#CC8BA6] focus:border-[#904C6B]"
-                                  }`}
+                                  className={`w-full px-3 py-2 rounded-xl border bg-white text-[13.5px] outline-none ${rowErr?.rate ? "border-red-500" : "border-[#CC8BA6] focus:border-[#904C6B]"
+                                    }`}
                                 />
                                 {rowErr?.rate && (
                                   <p role="alert" className="text-[11.5px] text-red-700">{rowErr.rate}</p>
@@ -584,9 +578,8 @@ export function InvoiceGeneratorClient() {
                           value={effectiveForm.discount}
                           onChange={(e) => updateField("discount", e.target.value)}
                           placeholder="0"
-                          className={`w-full px-3.5 py-2 rounded-xl border text-[14px] outline-none ${
-                            errors.discount ? "border-red-500" : "border-[#CC8BA6] focus:border-[#904C6B]"
-                          }`}
+                          className={`w-full px-3.5 py-2 rounded-xl border text-[14px] outline-none ${errors.discount ? "border-red-500" : "border-[#CC8BA6] focus:border-[#904C6B]"
+                            }`}
                         />
                         {errors.discount && (
                           <p role="alert" className="text-[11.5px] text-red-700">{errors.discount}</p>
@@ -618,11 +611,10 @@ export function InvoiceGeneratorClient() {
                                 key={rate}
                                 type="button"
                                 onClick={() => updateField("gstRate", rate)}
-                                className={`px-3 py-1.5 rounded-xl text-[13px] font-semibold border cursor-pointer ${
-                                  effectiveForm.gstRate === rate
-                                    ? "bg-[#904C6B] border-[#904C6B] text-white"
-                                    : "bg-white border-[#CC8BA6] text-[#551F3A]"
-                                }`}
+                                className={`px-3 py-1.5 rounded-xl text-[13px] font-semibold border cursor-pointer ${effectiveForm.gstRate === rate
+                                  ? "bg-[#904C6B] border-[#904C6B] text-white"
+                                  : "bg-white border-[#CC8BA6] text-[#551F3A]"
+                                  }`}
                               >
                                 {rate}%
                               </button>
@@ -638,22 +630,20 @@ export function InvoiceGeneratorClient() {
                             <button
                               type="button"
                               onClick={() => updateField("supplyType", "intra-state")}
-                              className={`px-3 py-2 rounded-xl text-[13px] font-semibold border cursor-pointer ${
-                                effectiveForm.supplyType === "intra-state"
-                                  ? "bg-[#904C6B] border-[#904C6B] text-white"
-                                  : "bg-white border-[#CC8BA6] text-[#551F3A]"
-                              }`}
+                              className={`px-3 py-2 rounded-xl text-[13px] font-semibold border cursor-pointer ${effectiveForm.supplyType === "intra-state"
+                                ? "bg-[#904C6B] border-[#904C6B] text-white"
+                                : "bg-white border-[#CC8BA6] text-[#551F3A]"
+                                }`}
                             >
                               Intra-state (CGST + SGST)
                             </button>
                             <button
                               type="button"
                               onClick={() => updateField("supplyType", "inter-state")}
-                              className={`px-3 py-2 rounded-xl text-[13px] font-semibold border cursor-pointer ${
-                                effectiveForm.supplyType === "inter-state"
-                                  ? "bg-[#904C6B] border-[#904C6B] text-white"
-                                  : "bg-white border-[#CC8BA6] text-[#551F3A]"
-                              }`}
+                              className={`px-3 py-2 rounded-xl text-[13px] font-semibold border cursor-pointer ${effectiveForm.supplyType === "inter-state"
+                                ? "bg-[#904C6B] border-[#904C6B] text-white"
+                                : "bg-white border-[#CC8BA6] text-[#551F3A]"
+                                }`}
                             >
                               Inter-state (IGST)
                             </button>
@@ -953,9 +943,8 @@ export function InvoiceGeneratorClient() {
                   return (
                     <div
                       key={faq.q}
-                      className={`bg-white border rounded-2xl overflow-hidden transition-colors ${
-                        isOpen ? "border-[#904C6B]" : "border-[#E9B1C8] hover:border-[#904C6B]"
-                      }`}
+                      className={`bg-white border rounded-2xl overflow-hidden transition-colors ${isOpen ? "border-[#904C6B]" : "border-[#E9B1C8] hover:border-[#904C6B]"
+                        }`}
                     >
                       <button
                         type="button"
@@ -965,20 +954,18 @@ export function InvoiceGeneratorClient() {
                       >
                         <div className="flex items-center gap-3.5 min-w-0">
                           <span
-                            className={`text-[12px] font-bold px-2.5 py-1 rounded-lg shrink-0 ${
-                              isOpen
-                                ? "bg-[#904C6B] text-white"
-                                : "bg-[#E9B1C8]/35 text-[#723351]"
-                            }`}
+                            className={`text-[12px] font-bold px-2.5 py-1 rounded-lg shrink-0 ${isOpen
+                              ? "bg-[#904C6B] text-white"
+                              : "bg-[#E9B1C8]/35 text-[#723351]"
+                              }`}
                           >
                             {num}
                           </span>
                           <h3 className="text-[15.5px] font-semibold text-[#371024]">{faq.q}</h3>
                         </div>
                         <ChevronDown
-                          className={`w-4.5 h-4.5 text-[#904C6B] shrink-0 transition-transform ${
-                            isOpen ? "rotate-180" : ""
-                          }`}
+                          className={`w-4.5 h-4.5 text-[#904C6B] shrink-0 transition-transform ${isOpen ? "rotate-180" : ""
+                            }`}
                           aria-hidden="true"
                         />
                       </button>
@@ -1000,14 +987,14 @@ export function InvoiceGeneratorClient() {
               <div className="bg-[#371024] text-white rounded-3xl p-7 sm:p-10 shadow-[0_12px_30px_rgba(55,16,36,0.18)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
                 <div className="space-y-3 max-w-[680px]">
                   <span className="inline-block text-[11.5px] font-bold uppercase tracking-widest text-[#371024] bg-[#E9B1C8] px-3 py-1 rounded-full">
-                    A2Z Billing by Atriowings
+                    Atriowings Billing Software
                   </span>
                   <h2 className="text-[24px] sm:text-[30px] font-extrabold leading-tight">
                     Need Full GST Billing, Inventory &amp; Customer Ledgers?
                   </h2>
                   <p className="text-[14.5px] sm:text-[15.5px] text-[#E9B1C8]/90 leading-relaxed">
                     Upgrade from manual invoices to automated GST billing, barcode scanning,
-                    payment tracking, and stock management with A2Z Billing Software.
+                    payment tracking, and stock management with Atriowings Billing Software.
                   </p>
                   <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-[13px] text-[#E9B1C8]">
                     <Link

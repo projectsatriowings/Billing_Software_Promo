@@ -20,38 +20,74 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
             <div className="lg:col-span-5 space-y-5 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E9B1C8]/35 border border-[#CC8BA6] text-[#723351] text-[13px] font-semibold">
                 <span className="w-2 h-2 rounded-full bg-[#904C6B]" />
-                <span>Retail, Supermarket &amp; Textile POS</span>
+                <span>Grocery, Retail, Textile &amp; Wholesale POS</span>
               </div>
 
               <h1 className="text-[30px] sm:text-[38px] lg:text-[44px] font-extrabold text-[#371024] leading-[1.18] tracking-[-0.02em]">
-                GST Billing &amp; POS
-                <br className="hidden sm:inline" /> for Your Business
+                Fast Billing, Stock &amp; GST
+                <br className="hidden sm:inline" /> Built for Your Store
               </h1>
 
               <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-[1.65] max-w-[540px] mx-auto lg:mx-0">
-                Manage GST and non-GST invoicing, barcode POS, size and colour variants, customer
-                receivables, UPI/card payments, and GSTR reports with Atriowings Billing Software.
+                Clear checkout queues faster, keep stock accurate across sizes and branches, accept
+                Cash, UPI, or Card, and stay ready for GST filing—all in one easy-to-use system.
               </p>
 
-              {/* CTA Button */}
-              <div className="flex justify-center lg:justify-start pt-1">
+              {/* CTA Buttons */}
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => onOpenDownload()}
                   className="px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.28)] transition-all whitespace-nowrap cursor-pointer"
                 >
-                  Request App &amp; Demo
+                  Request a Demo
                 </button>
+                <a
+                  href="#screenshots"
+                  className="px-5 py-3.5 rounded-xl border border-[#CC8BA6] bg-white hover:bg-[#F9EEF3] text-[#551F3A] font-semibold text-[15px] transition-all whitespace-nowrap"
+                >
+                  Explore Live Screens
+                </a>
               </div>
             </div>
 
-            {/* Right Hero Visual */}
-            <div className="lg:col-span-7 flex justify-center lg:justify-end">
-              <img
-                src="/sites/vyapar/images/hero-billing-transparent.png"
-                alt="Atriowings Billing Software POS and Inventory Software Overview"
-                className="w-full max-w-[480px] sm:max-w-[580px] md:max-w-[640px] lg:max-w-full lg:scale-105 xl:scale-110 lg:origin-right xl:translate-x-6 h-auto object-contain"
-              />
+            {/* Right Hero Visual — Real Software Screenshots */}
+            <div className="lg:col-span-7 relative pb-6 sm:pb-10 lg:pb-8">
+              <div className="relative rounded-2xl border border-[#CC8BA6]/80 bg-white shadow-[0_22px_55px_-16px_rgba(55,16,36,0.24)] overflow-hidden">
+                <div className="flex items-center justify-between px-4 py-2.5 bg-[#371024] text-white text-[12px]">
+                  <div className="flex items-center gap-2">
+                    <span className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#E9B1C8]/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-[#CC8BA6]/80" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/60" />
+                    </span>
+                    <span className="font-semibold tracking-wide text-white/90 ml-1">
+                      Atriowings POS &mdash; Counter Checkout
+                    </span>
+                  </div>
+                  <span className="hidden sm:inline-block text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-white/15 text-[#F9EEF3]">
+                    GST &amp; Non-GST Ready
+                  </span>
+                </div>
+                <img
+                  src="/images/a2z/real/pos-terminal.jpeg"
+                  alt="Atriowings Billing Software Counter POS Terminal with barcode scanning and Cash, UPI, Card payment settlement"
+                  className="w-full h-auto block object-cover object-top"
+                />
+              </div>
+
+              {/* Overlapping Owner Sales Dashboard Preview */}
+              <div className="hidden sm:block absolute -bottom-2 -right-2 lg:-right-4 w-[44%] max-w-[280px] rounded-xl border-2 border-white bg-white shadow-[0_18px_40px_-10px_rgba(55,16,36,0.3)] overflow-hidden">
+                <div className="px-3 py-1.5 bg-[#723351] text-white text-[11px] font-semibold flex items-center justify-between">
+                  <span>Live Sales &amp; Profit</span>
+                  <span className="text-[#E9B1C8]">Owner View</span>
+                </div>
+                <img
+                  src="/images/a2z/real/sales-dashboard.jpeg"
+                  alt="Atriowings Billing Software live Retail Sales Overview and Profit dashboard"
+                  className="w-full h-auto block object-cover object-top"
+                />
+              </div>
             </div>
           </div>
         </div>
