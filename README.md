@@ -27,7 +27,11 @@ Runs all `.test.mjs` suites under `tests/` using Node.js's built-in test runner 
 - `tests/discountProfitEngine.test.mjs` — Discount impact, break-even limits, margin/markup math, and PDF reports
 - `tests/mrpDiscountEngine.test.mjs` — MRP/discount/GST calculations, successive discounts, and PDF reports
 - `tests/smartReorderEngine.test.mjs` — Reorder point, safety stock, supplier lead time, and PDF reports
-- `tests/contactRoute.test.mjs` — Demo/partner/contact API validation, rate limiting, spam protection, and SMTP handling
+- `tests/contactRoute.test.mjs` — Contact service validation, rate limiting, spam protection, and SMTP handling
+- `tests/contactApiRoute.test.mjs` — Next.js `/api/contact` HTTP `POST` route integration tests (mocked SMTP, isolated rate limiter)
+- `tests/tsLoader.test.mjs` — Centralized TypeScript test loader (`tests/helpers/loadTsModule.mjs`) verification
+
+All PDF tests structurally parse and extract text from generated PDF bytes using `unpdf` (`tests/helpers/pdfValidation.mjs`). No production SMTP credentials are required to run `npm run test` or `npm run check`.
 
 ### Run an Individual Test File
 

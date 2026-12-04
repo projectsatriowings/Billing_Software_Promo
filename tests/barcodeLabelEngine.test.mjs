@@ -1,41 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { createRequire } from "node:module";
-import ts from "typescript";
-
-const require = createRequire(import.meta.url);
-
-function loadTsModule(relativePath, cache = new Map()) {
-  const fullPath = path.resolve(process.cwd(), relativePath);
-  if (cache.has(fullPath)) return cache.get(fullPath);
-
-  const source = fs.readFileSync(fullPath, "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2020,
-      esModuleInterop: true,
-    },
-  });
-
-  const mod = { exports: {} };
-  cache.set(fullPath, mod.exports);
-
-  const localRequire = (specifier) => {
-    if (specifier.startsWith(".")) {
-      const targetTs = path.resolve(path.dirname(fullPath), `${specifier}.ts`);
-      return loadTsModule(path.relative(process.cwd(), targetTs), cache);
-    }
-    return require(specifier);
-  };
-
-  const fn = new Function("exports", "require", "module", "__filename", "__dirname", outputText);
-  fn(mod.exports, localRequire, mod, fullPath, path.dirname(fullPath));
-  cache.set(fullPath, mod.exports);
-  return mod.exports;
-}
+import { loadTsModule } from "./helpers/loadTsModule.mjs";
+import { assertTruncatedPdfFails, validatePdfDocument } from "./helpers/pdfValidation.mjs";
 
 const barcodeEngine = loadTsModule("src/lib/tools/barcodeLabelEngine.ts");
 const barcodePdf = loadTsModule("src/lib/tools/barcodeLabelPdf.ts");
@@ -218,7 +184,7 @@ test("CSV Import validates rows and reports row-level errors for invalid barcode
   assert.match(parsed.errors[0], /Row 3/);
 });
 
-test("Vector PDF Label Sheet generation supports multi-product & QR/1D labels", () => {
+test("Vector PDF Label Sheet generation supports multi-product & QR/1D labels", async () => {
   const p1 = barcodeEngine.validateProductForm(
     {
       productName: "Notebook",
@@ -243,9 +209,55 @@ test("Vector PDF Label Sheet generation supports multi-product & QR/1D labels", 
   ).product;
 
   const pdfBytes = barcodePdf.generateLabelSheetPdfBytes([p1, p2], DEFAULT_SETTINGS);
-  const pdfText = new TextDecoder().decode(pdfBytes);
-  assert.ok(pdfText.startsWith("%PDF-1.4\n"));
-  assert.ok(pdfText.endsWith("%%EOF\n"));
-  assert.match(pdfText, /Notebook/);
-  assert.match(pdfText, /Kurta/);
+  await validatePdfDocument(pdfBytes, {
+    label: "Barcode Label Sheet (1-page multi-product)",
+    expectedPageCount: 1,
+    expectedTexts: ["Notebook", "NOTEBOOK001", "Kurta", "PRODUCT-001", "Rs. 70", "Rs. 999"],
+  });
+  await assertTruncatedPdfFails(pdfBytes);
+});
+
+test("Vector PDF Label Sheet paginates cleanly across multiple pages and handles empty lists safely", async () => {
+  const firstBatch = barcodeEngine.validateProductForm(
+    {
+      productName: "Page One Rice",
+      barcodeValue: "RICE-101",
+      format: "CODE128",
+      mrp: "150",
+      sellingPrice: "135",
+      copies: "18",
+    },
+    "p1"
+  ).product;
+  const secondBatch = barcodeEngine.validateProductForm(
+    {
+      productName: "Page Two Dal",
+      barcodeValue: "DAL-202",
+      format: "CODE128",
+      mrp: "210",
+      sellingPrice: "190",
+      copies: "4",
+    },
+    "p2"
+  ).product;
+
+  const multiPageBytes = barcodePdf.generateLabelSheetPdfBytes(
+    [firstBatch, secondBatch],
+    DEFAULT_SETTINGS
+  );
+  await validatePdfDocument(multiPageBytes, {
+    label: "Barcode Label Sheet (2-page paginated)",
+    expectedPageCount: 2,
+    pageTexts: [
+      { pageIndex: 0, includes: ["Page One Rice", "RICE-101"] },
+      { pageIndex: 1, includes: ["Page Two Dal", "DAL-202"] },
+    ],
+  });
+
+  // Empty input still produces a structurally valid blank 1-page PDF without crashing
+  const emptyBytes = barcodePdf.generateLabelSheetPdfBytes([], DEFAULT_SETTINGS);
+  await validatePdfDocument(emptyBytes, {
+    label: "Barcode Label Sheet (empty)",
+    expectedPageCount: 1,
+  });
 });
