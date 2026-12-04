@@ -871,12 +871,6 @@ export function SmartReorderClient() {
                     >
                       Barcode &amp; Product Label Studio
                     </Link>
-                    <Link
-                      href="/tools/daily-cash-upi-reconciliation"
-                      className="hover:text-white underline underline-offset-4"
-                    >
-                      Daily Cash &amp; UPI Reconciliation
-                    </Link>
                   </div>
                 </div>
 

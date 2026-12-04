@@ -1004,12 +1004,6 @@ export function InvoiceGeneratorClient() {
                       MRP &amp; Discount Calculator
                     </Link>
                     <Link
-                      href="/tools/daily-cash-upi-reconciliation"
-                      className="hover:text-white underline underline-offset-4"
-                    >
-                      Daily Cash &amp; UPI Reconciliation
-                    </Link>
-                    <Link
                       href="/solutions/invoicing"
                       className="hover:text-white underline underline-offset-4"
                     >

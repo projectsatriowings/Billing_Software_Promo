@@ -41,12 +41,6 @@ export const SOLUTION_MENU_GROUPS: SolutionMenuGroup[] = [
         icon: "barcode",
       },
       {
-        label: "Daily Cash & UPI Reconciliation",
-        slug: "daily-cash-upi-reconciliation",
-        href: "/tools/daily-cash-upi-reconciliation",
-        icon: "wallet",
-      },
-      {
         label: "Discount & Profit Impact",
         slug: "discount-profit-impact-analyzer",
         href: "/tools/discount-profit-impact-analyzer",
@@ -631,10 +625,6 @@ export const ATRIOWINGS_TOOLS_LINKS: FooterLink[] = [
   {
     label: "Discount & Profit Impact Analyzer",
     href: "/tools/discount-profit-impact-analyzer",
-  },
-  {
-    label: "Daily Cash & UPI Reconciliation",
-    href: "/tools/daily-cash-upi-reconciliation",
   },
   {
     label: "Smart Reorder Planner",
