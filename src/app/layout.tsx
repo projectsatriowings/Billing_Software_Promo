@@ -10,13 +10,13 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "A2Z Billing — GST Billing, POS, Inventory & Wholesale Software",
+  title: "Atriowings Billing Software — GST Billing, POS, Inventory & Wholesale Software",
   description:
-    "A2Z Billing helps retail stores, supermarkets, textile shops, and wholesalers manage GST & non-GST billing, inventory, variants, receivables, and GSTR reports on Web, Windows Desktop, and Android.",
+    "Atriowings Billing Software helps retail stores, supermarkets, textile shops, and wholesalers manage GST & non-GST billing, inventory, variants, receivables, and GSTR reports on Web, Windows Desktop, and Android.",
   openGraph: {
-    title: "A2Z Billing — GST Billing, POS, Inventory & Wholesale Software",
+    title: "Atriowings Billing Software — GST Billing, POS, Inventory & Wholesale Software",
     description:
-      "Manage GST and non-GST invoicing, barcode POS, size/colour variants, customer receivables, UPI/card payments, and GSTR-1/2B/3B reporting with A2Z Billing.",
+      "Manage GST and non-GST invoicing, barcode POS, size/colour variants, customer receivables, UPI/card payments, and GSTR-1/2B/3B reporting with Atriowings Billing Software.",
     type: "website",
   },
 };

@@ -18,7 +18,7 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     subtitle: "Keep books accurate with paise-exact ledgers, margin tracking, and GSTR-1, 2B & 3B reports.",
     description:
       "Every invoice, return, credit note, expense, and supplier payment feeds directly into your live PostgreSQL ledger. Reconcile cashier shifts by denomination and export CA-ready GSTR-1, GSTR-2B ITC, and GSTR-3B summaries.",
-    heroImage: "/images/a2z/real/sales-dashboard.jpeg",
+    heroImage: "/images/a2z/real/gst-overview.jpeg",
     highlights: [
       {
         title: "GSTR-1, 2B ITC & 3B Ready",
@@ -157,7 +157,7 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     title: "OCR Supplier Bill Converter & Purchase Inwarding",
     subtitle: "Turn paper or PDF supplier invoices into structured purchase and stock entries faster.",
     description:
-      "Reduce manual typing at the back office. Upload or scan supplier purchase bills using A2Z Billing's OCR converter, verify line items, size ratios, and tax rates, and post inward stock directly into your live inventory ledger.",
+      "Reduce manual typing at the back office. Upload or scan supplier purchase bills using Atriowings Billing Software's OCR converter, verify line items, size ratios, and tax rates, and post inward stock directly into your live inventory ledger.",
     heroImage: "/images/a2z/real/product-variants.jpeg",
     highlights: [
       {
@@ -215,7 +215,7 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
     subtitle: "High-volume counter checkout, promotion coupons, CFD sync & branch stock transfers.",
     description:
       "Keep multiple checkout lanes running smoothly on one centralized PostgreSQL database. Pair EAN-13 barcode scanners, Customer-Facing Displays, promo coupons, and inter-branch stock transfers with real-time owner visibility.",
-    heroImage: "/images/a2z/real/supermarket-hero.png",
+    heroImage: "/images/a2z/real/supermarket-catalogue.jpeg",
     transparentHero: true,
     highlights: [
       {
@@ -280,8 +280,8 @@ export function getSolutionPage(slug: string): SolutionPageData {
     slug,
     category: "Business Management Solutions",
     title: readable,
-    subtitle: `Explore ${readable} in A2Z Billing for retail, textile, and wholesale businesses.`,
-    description: `Streamline your daily operations with A2Z Billing's ${readable} — engineered for paise-exact GST compliance, role-based access control, and real-time multi-counter PostgreSQL sync.`,
+    subtitle: `Explore ${readable} in Atriowings Billing Software for retail, textile, and wholesale businesses.`,
+    description: `Streamline your daily operations with Atriowings Billing Software's ${readable} — engineered for paise-exact GST compliance, role-based access control, and real-time multi-counter PostgreSQL sync.`,
     heroImage: "/images/a2z/real/pos-terminal.jpeg",
     highlights: [
       {

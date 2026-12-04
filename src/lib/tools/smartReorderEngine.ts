@@ -542,7 +542,7 @@ export function buildSmartReorderCopyText(
 
   const lines = [
     "ATRIOWINGS TOOLS — SMART REORDER PLANNER SUMMARY",
-    `Generated via A2Z Billing (Atriowings) on ${dateLabel}`,
+    `Generated via Atriowings Billing Software on ${dateLabel}`,
     "------------------------------------------------------------",
     `Product: ${result.productName}`,
     `Stock Health Status: ${statusMeta.label}`,

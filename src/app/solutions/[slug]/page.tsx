@@ -145,7 +145,7 @@ export default function SolutionDetailPage({
           <section className="w-full bg-[#F9EEF3]/55 py-12 md:py-16 border-t border-[#E9B1C8]/70">
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
               <h2 className="text-[22px] sm:text-[26px] font-extrabold text-[#371024] text-center mb-8">
-                Explore All A2Z Billing Solutions
+                Explore All Atriowings Billing Software Solutions
               </h2>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {SOLUTION_MENU_GROUPS.map((group) => (
@@ -156,11 +156,12 @@ export default function SolutionDetailPage({
                     <h3 className="text-[15px] font-bold text-[#723351]">{group.title}</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {group.items.map((item) => {
-                        const isCurrent = item.slug === slug;
+                        const itemHref = item.href ?? `/solutions/${item.slug}`;
+                        const isCurrent = !item.href && item.slug === slug;
                         return (
                           <Link
                             key={item.slug}
-                            href={`/solutions/${item.slug}`}
+                            href={itemHref}
                             className={`group flex items-center gap-3 p-2.5 rounded-xl border transition-all duration-200 ${isCurrent
                                 ? "bg-[#904C6B] border-[#904C6B] text-white"
                                 : "bg-[#FDF8FA] border-[#E9B1C8]/70 text-[#371024] hover:border-[#904C6B] hover:bg-[#F9EEF3]"

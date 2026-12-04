@@ -100,7 +100,7 @@ export function DiscountProfitAnalyzerClient() {
           {/* Print-only Brand Header */}
           <div className="hidden print:block max-w-[1200px] mx-auto px-6 pt-6 pb-4 border-b border-[#E9B1C8]">
             <div className="text-[12px] font-bold uppercase tracking-wider text-[#904C6B]">
-              Atriowings Tools &middot; A2Z Billing
+              Atriowings Tools &middot; Atriowings Billing Software
             </div>
             <div className="text-[22px] font-extrabold text-[#371024]">
               Discount &amp; Profit Impact Analyzer Report
@@ -540,7 +540,7 @@ export function DiscountProfitAnalyzerClient() {
               <div className="bg-[#371024] text-white rounded-3xl p-7 sm:p-10 shadow-[0_12px_30px_rgba(55,16,36,0.18)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
                 <div className="space-y-3 max-w-[680px]">
                   <span className="inline-block text-[11.5px] font-bold uppercase tracking-widest text-[#371024] bg-[#E9B1C8] px-3 py-1 rounded-full">
-                    A2Z Billing by Atriowings
+                    Atriowings Billing Software
                   </span>
                   <h2 className="text-[24px] sm:text-[30px] font-extrabold leading-tight">
                     Manage Your Business Smarter with Our Billing Software

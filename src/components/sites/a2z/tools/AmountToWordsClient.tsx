@@ -671,13 +671,13 @@ export function AmountToWordsClient() {
               <div className="bg-[#371024] text-white rounded-3xl p-7 sm:p-10 shadow-[0_12px_30px_rgba(55,16,36,0.18)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
                 <div className="space-y-3 max-w-[680px]">
                   <span className="inline-block text-[11.5px] font-bold uppercase tracking-widest text-[#371024] bg-[#E9B1C8] px-3 py-1 rounded-full">
-                    A2Z Billing by Atriowings
+                    Atriowings Billing Software
                   </span>
                   <h2 className="text-[24px] sm:text-[30px] font-extrabold leading-tight">
                     Generate Compliant GST Invoices with Amount in Words Automatically
                   </h2>
                   <p className="text-[14.5px] sm:text-[15.5px] text-[#E9B1C8]/90 leading-relaxed">
-                    Stop typing invoice amounts in words manually. A2Z Billing automatically prints
+                    Stop typing invoice amounts in words manually. Atriowings Billing Software automatically prints
                     paise-exact totals, GST summaries, and amount in words on every A4, A5, and
                     thermal bill.
                   </p>

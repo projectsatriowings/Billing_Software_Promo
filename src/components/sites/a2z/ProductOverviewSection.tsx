@@ -26,14 +26,14 @@ export function ProductOverviewSection() {
         {/* Section Header */}
         <div className="text-center max-w-[760px] mx-auto mb-10 space-y-3">
           <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-[#E9B1C8]/35 px-3 py-1 rounded-full">
-            About A2Z Billing
+            About Atriowings Billing Software
           </span>
           <h2 className="text-[26px] sm:text-[34px] font-extrabold text-[#371024] leading-tight">
             One Platform for Billing, Inventory, Variants &amp; GST
           </h2>
           <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85 leading-relaxed">
             Built for retail shops, supermarkets, and textile &amp; apparel stores,
-            A2Z Billing connects counter POS, back-office stock, supplier inwarding, and GST
+            Atriowings Billing Software connects counter POS, back-office stock, supplier inwarding, and GST
             reporting in a single live PostgreSQL system.
           </p>
         </div>

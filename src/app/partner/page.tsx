@@ -90,10 +90,10 @@ export default function PartnerPage() {
             <div className="lg:col-span-6 space-y-5">
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E9B1C8]/35 border border-[#CC8BA6] text-[#723351] text-[13px] font-semibold">
                 <Handshake className="w-4 h-4" />
-                <span>A2Z Billing Partner Program</span>
+                <span>Atriowings Billing Software Partner Program</span>
               </span>
               <h1 className="text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-[1.15]">
-                Grow Your Income by Partnering with A2Z Billing
+                Grow Your Income by Partnering with Atriowings Billing Software
               </h1>
               <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-relaxed">
                 Partner with us as a Chartered Accountant, IT reseller, POS hardware dealer, or
@@ -123,7 +123,7 @@ export default function PartnerPage() {
                 {!submitted ? (
                   <form onSubmit={handleSubmit} className="space-y-4">
                     <h2 className="text-[22px] font-bold text-[#371024]">
-                      Become an A2Z Billing Partner
+                      Become an Atriowings Billing Software Partner
                     </h2>
                     <p className="text-[13.5px] text-[#723351]">
                       Fill in your details and our partner onboarding team will reach out shortly.

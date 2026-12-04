@@ -108,42 +108,10 @@ export function DiscountProfitResults({ result, calculationDate }: DiscountProfi
 
   const primaryCards = [
     {
-      label: "Original Selling Price",
-      value: formatINR(result.originalSellingPrice),
-      sub: "Per unit before discount",
-      tone: "text-[#371024]",
-    },
-    {
       label: "Discount Amount",
       value: formatINR(result.discountAmount),
       sub: `${formatPercentage(result.discountPercentage)} off per unit`,
       tone: "text-[#723351]",
-    },
-    {
-      label: "Final Selling Price",
-      value: formatINR(result.discountedSellingPrice),
-      sub: "Customer pays per unit",
-      tone: "text-[#371024]",
-    },
-    {
-      label: "Profit Per Unit After Discount",
-      value: formatINR(result.profitAfterDiscount),
-      sub:
-        result.status === "loss"
-          ? "Net loss per unit"
-          : result.status === "break-even"
-          ? "Break-even (₹0 profit)"
-          : "Net profit per unit",
-      tone: statusStyle.textAccent,
-    },
-    {
-      label: "Profit Margin After Discount",
-      value: formatPercentage(result.newProfitMargin),
-      sub:
-        result.newProfitMargin === null
-          ? "Final selling price is ₹0"
-          : `Original margin was ${formatPercentage(result.originalProfitMargin)}`,
-      tone: result.status === "loss" ? "text-red-700" : "text-[#371024]",
     },
     {
       label: "Total Profit Based on Quantity",
@@ -294,7 +262,7 @@ export function DiscountProfitResults({ result, calculationDate }: DiscountProfi
         )}
 
         {/* Primary Result Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {primaryCards.map((card) => (
             <div
               key={card.label}

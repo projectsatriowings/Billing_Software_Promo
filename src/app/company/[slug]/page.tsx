@@ -2,12 +2,12 @@
 
 import { use, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2, Mail, MapPin, Phone } from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
 
 const COMPANY_PAGES: Record<string, { title: string; subtitle: string; body: string[] }> = {
   careers: {
-    title: "Careers at A2Z Billing",
+    title: "Careers at Atriowings Billing Software",
     subtitle: "Build modern POS, GST billing, and inventory software for Indian stores.",
     body: [
       "We are a product-first team working to make GST billing, POS checkout, and variant inventory effortless for retail, supermarket, and textile businesses.",
@@ -15,7 +15,7 @@ const COMPANY_PAGES: Record<string, { title: string; subtitle: string; body: str
     ],
   },
   "contact-us": {
-    title: "Contact A2Z Billing",
+    title: "Contact Atriowings Billing Software",
     subtitle: "Questions about features, pricing, or live demos? Send us a message directly.",
     body: [
       "Fill in your name, mobile number, or email below—your message is sent straight to our team via email and we will follow up promptly.",
@@ -23,9 +23,9 @@ const COMPANY_PAGES: Record<string, { title: string; subtitle: string; body: str
   },
   terms: {
     title: "Terms & Conditions",
-    subtitle: "Clear terms governing the use of A2Z Billing Software.",
+    subtitle: "Clear terms governing the use of Atriowings Billing Software.",
     body: [
-      "By using A2Z Billing on Web, Windows Desktop, or Android Mobile, you agree to use the software for lawful business invoicing, inventory, and accounting purposes.",
+      "By using Atriowings Billing Software on Web, Windows Desktop, or Android Mobile, you agree to use the software for lawful business invoicing, inventory, and accounting purposes.",
       "Your business data remains yours. Subscription renewals, onboarding, and multi-branch access follow your selected plan.",
     ],
   },
@@ -33,7 +33,7 @@ const COMPANY_PAGES: Record<string, { title: string; subtitle: string; body: str
     title: "Privacy Policy",
     subtitle: "Your business records remain private and under your control.",
     body: [
-      "A2Z Billing protects your invoices, inventory ledgers, and GST reports with role-based access control and PostgreSQL backup support.",
+      "Atriowings Billing Software protects your invoices, inventory ledgers, and GST reports with role-based access control and PostgreSQL backup support.",
       "You retain full ownership of your business records and backups at all times.",
     ],
   },
@@ -56,8 +56,8 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
       .split("-")
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
       .join(" "),
-    subtitle: "A2Z Billing Information",
-    body: ["Learn more about A2Z Billing for retail, supermarket, and textile businesses."],
+    subtitle: "Atriowings Billing Software Information",
+    body: ["Learn more about Atriowings Billing Software for retail, supermarket, and textile businesses."],
   };
 
   async function handleContactSubmit(e: React.FormEvent) {
@@ -128,7 +128,43 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
             </div>
 
             {isContactPage && (
-              <div className="pt-4">
+              <div className="pt-4 space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div className="bg-[#F9EEF3]/60 border border-[#E9B1C8] rounded-2xl p-4 space-y-1.5">
+                    <div className="flex items-center gap-2 text-[13px] font-bold text-[#723351]">
+                      <MapPin className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
+                      <span>Office Address</span>
+                    </div>
+                    <p className="text-[13px] text-[#371024] leading-relaxed">
+                      No. 1, Gurudev Complex, 57th St, Venkatraman Nagar, Korattur, Chennai, Tamil
+                      Nadu 600 080.
+                    </p>
+                  </div>
+                  <div className="bg-[#F9EEF3]/60 border border-[#E9B1C8] rounded-2xl p-4 space-y-1.5">
+                    <div className="flex items-center gap-2 text-[13px] font-bold text-[#723351]">
+                      <Phone className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
+                      <span>Phone</span>
+                    </div>
+                    <a
+                      href="tel:+918825948859"
+                      className="block text-[14px] font-semibold text-[#371024] hover:text-[#904C6B]"
+                    >
+                      +91 88259 48859
+                    </a>
+                  </div>
+                  <div className="bg-[#F9EEF3]/60 border border-[#E9B1C8] rounded-2xl p-4 space-y-1.5">
+                    <div className="flex items-center gap-2 text-[13px] font-bold text-[#723351]">
+                      <Mail className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
+                      <span>Email</span>
+                    </div>
+                    <a
+                      href="mailto:billing@atriowings.in"
+                      className="block text-[14px] font-semibold text-[#371024] hover:text-[#904C6B]"
+                    >
+                      billing@atriowings.in
+                    </a>
+                  </div>
+                </div>
                 {!submitted ? (
                   <form onSubmit={handleContactSubmit} className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

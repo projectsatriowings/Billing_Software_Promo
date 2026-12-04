@@ -28,6 +28,11 @@ function escapeHtml(value: string): string {
 
 function cleanField(value: unknown, maxLength = 300): string {
   if (typeof value !== "string") return "";
+  return value.replace(/[\r\n]+/g, " ").trim().slice(0, maxLength);
+}
+
+function cleanMultilineField(value: unknown, maxLength = 2000): string {
+  if (typeof value !== "string") return "";
   return value.trim().slice(0, maxLength);
 }
 
@@ -57,10 +62,10 @@ export async function POST(request: Request) {
   const name = cleanField(body.name, 120);
   const phoneDigits = cleanField(body.phone, 20).replace(/\D/g, "");
   const email = cleanField(body.email, 160);
-  const platform = cleanField(body.platform, 80);
+  const platform = cleanField(body.platform, 200);
   const businessType = cleanField(body.businessType, 80);
   const city = cleanField(body.city, 120);
-  const message = cleanField(body.message, 2000);
+  const message = cleanMultilineField(body.message, 2000);
   const sourcePage = cleanField(body.sourcePage, 160) || "/";
 
   if (phoneDigits.length < 10 && !email) {
@@ -79,7 +84,7 @@ export async function POST(request: Request) {
 
   const smtpUser = (process.env.SMTP_USER ?? "").trim();
   const smtpPass = (process.env.SMTP_PASS ?? "").trim();
-  const smtpHost = (process.env.SMTP_HOST ?? "smtp.gmail.com").trim();
+  const smtpHost = (process.env.SMTP_HOST ?? "smtp.hostinger.com").trim();
   const smtpPort = Number(process.env.SMTP_PORT ?? "465");
   const smtpSecure =
     process.env.SMTP_SECURE !== undefined
@@ -107,8 +112,9 @@ export async function POST(request: Request) {
       : "New Demo Request";
 
   const subjectTarget = name || (phoneDigits ? `+91 ${phoneDigits}` : email);
-  const subject = `[A2Z Billing] ${subjectPrefix} — ${subjectTarget}`;
+  const subject = `Atriowings Billing Software — ${subjectPrefix} (${subjectTarget})`;
 
+  const submittedAt = new Date().toISOString();
   const rows: { label: string; value: string }[] = [
     { label: "Inquiry Type", value: subjectPrefix },
     ...(name ? [{ label: "Name / Business", value: name }] : []),
@@ -119,34 +125,59 @@ export async function POST(request: Request) {
     ...(city ? [{ label: "City / State", value: city }] : []),
     ...(message ? [{ label: "Message", value: message }] : []),
     { label: "Source Page", value: sourcePage },
-    { label: "Submitted At", value: new Date().toISOString() },
+    { label: "Submitted At", value: submittedAt },
   ];
 
-  const text = rows.map((r) => `${r.label}: ${r.value}`).join("\n");
-  const html = `
-    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #E9B1C8; border-radius: 12px; overflow: hidden;">
-      <div style="background: #371024; color: #ffffff; padding: 18px 24px;">
-        <h2 style="margin: 0; font-size: 18px;">A2Z Billing — ${escapeHtml(subjectPrefix)}</h2>
-      </div>
-      <div style="padding: 20px 24px; background: #ffffff;">
-        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-          ${rows
-            .map(
-              (r) => `
-            <tr>
-              <td style="padding: 8px 12px 8px 0; color: #723351; font-weight: 600; vertical-align: top; width: 160px; border-bottom: 1px solid #F9EEF3;">
-                ${escapeHtml(r.label)}
-              </td>
-              <td style="padding: 8px 0; color: #371024; border-bottom: 1px solid #F9EEF3; white-space: pre-wrap;">
-                ${escapeHtml(r.value)}
-              </td>
-            </tr>`
-            )
-            .join("")}
-        </table>
-      </div>
+  const text = [
+    `Atriowings Billing Software — ${subjectPrefix}`,
+    "",
+    ...rows.map((r) => `${r.label}: ${r.value}`),
+    "",
+    "Sent via the Atriowings Billing Software website inquiry form.",
+  ].join("\n");
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>${escapeHtml(subject)}</title>
+</head>
+<body style="margin: 0; padding: 16px; background-color: #F9EEF3; font-family: Arial, Helvetica, sans-serif; color: #371024;">
+  <div style="max-width: 600px; margin: 0 auto; background-color: #ffffff; border: 1px solid #E9B1C8; border-radius: 12px; overflow: hidden;">
+    <div style="background-color: #371024; color: #ffffff; padding: 18px 24px;">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 700;">Atriowings Billing Software &mdash; ${escapeHtml(subjectPrefix)}</h2>
     </div>
-  `;
+    <div style="padding: 20px 24px; background-color: #ffffff;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+        ${rows
+          .map(
+            (r) => `
+          <tr>
+            <td style="padding: 8px 12px 8px 0; color: #723351; font-weight: 600; vertical-align: top; width: 160px; border-bottom: 1px solid #F9EEF3;">
+              ${escapeHtml(r.label)}
+            </td>
+            <td style="padding: 8px 0; color: #371024; border-bottom: 1px solid #F9EEF3; white-space: pre-wrap;">
+              ${escapeHtml(r.value)}
+            </td>
+          </tr>`
+          )
+          .join("")}
+      </table>
+      <p style="margin: 16px 0 0; font-size: 12px; color: #723351;">
+        Sent via the Atriowings Billing Software website inquiry form.
+      </p>
+    </div>
+  </div>
+</body>
+</html>`;
+
+  const safeReplyToName = name.replace(/["<>]/g, "");
+  const replyTo = email
+    ? safeReplyToName
+      ? `"${safeReplyToName}" <${email}>`
+      : email
+    : smtpUser;
 
   try {
     const transporter = nodemailer.createTransport({
@@ -160,9 +191,13 @@ export async function POST(request: Request) {
     });
 
     await transporter.sendMail({
-      from: `"A2Z Billing Website" <${smtpUser}>`,
+      from: `"Atriowings Billing Software" <${smtpUser}>`,
       to: toEmail,
-      replyTo: email || undefined,
+      replyTo,
+      envelope: {
+        from: smtpUser,
+        to: toEmail,
+      },
       subject,
       text,
       html,
