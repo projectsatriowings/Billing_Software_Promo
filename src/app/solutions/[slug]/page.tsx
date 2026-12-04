@@ -20,7 +20,7 @@ export default function SolutionDetailPage({
     <PageShell>
       {(openDownload) => (
         <>
-          <section className="w-full bg-gradient-to-b from-[#E9B1C8]/30 via-[#E9B1C8]/10 to-white pt-6 pb-14 md:pb-20">
+          <section className="w-full bg-gradient-to-b from-[#F9EEF3]/75 via-white to-white pt-8 pb-14 md:pb-20">
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
               <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
                 <div className="text-[13px] text-[#723351] flex flex-wrap items-center gap-2">
@@ -34,23 +34,23 @@ export default function SolutionDetailPage({
                 </div>
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#551F3A] bg-white border border-[#CC8BA6] hover:border-[#904C6B] hover:text-[#904C6B] px-3.5 py-1.5 rounded-full transition-colors"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#551F3A] hover:text-[#904C6B] transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>Back to Home</span>
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <div className="lg:col-span-6 space-y-5">
-                  <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-[#E9B1C8]/35 px-3 py-1 rounded-full">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <div className="lg:col-span-5 space-y-5">
+                  <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]">
                     {page.category}
                   </span>
-                  <h1 className="text-[30px] sm:text-[40px] font-extrabold text-[#371024] leading-[1.15]">
+                  <h1 className="text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-[1.13] tracking-[-0.02em]">
                     {page.title}
                   </h1>
                   <p className="text-[16px] font-medium text-[#723351]">{page.subtitle}</p>
-                  <p className="text-[15px] text-[#551F3A]/85 leading-relaxed">
+                  <p className="text-[15px] text-[#551F3A]/85 leading-[1.7]">
                     {page.description}
                   </p>
 
@@ -58,35 +58,35 @@ export default function SolutionDetailPage({
                     <button
                       type="button"
                       onClick={() => openDownload()}
-                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.25)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.25)] transition-colors cursor-pointer"
                     >
                       <span>Request a Demo</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                     <Link
                       href="/pricing"
-                      className="px-6 py-3.5 rounded-xl border border-[#904C6B] text-[#723351] font-semibold text-[15px] hover:bg-[#E9B1C8]/20 transition-all duration-200 hover:-translate-y-0.5"
+                      className="px-6 py-3.5 rounded-xl border border-[#CC8BA6] text-[#551F3A] font-semibold text-[15px] hover:bg-[#F9EEF3] transition-colors"
                     >
                       View Plans &amp; Pricing
                     </Link>
                   </div>
                 </div>
 
-                <div className="lg:col-span-6 flex justify-center">
+                <div className="lg:col-span-7 flex justify-center">
                   {page.transparentHero ? (
-                    <div className="group w-full max-w-[620px] transition-all duration-300 ease-out hover:-translate-y-1">
+                    <div className="group w-full max-w-[620px]">
                       <img
                         src={page.heroImage}
                         alt={page.title}
-                        className="w-full h-auto block object-contain drop-shadow-[0_18px_32px_rgba(55,16,36,0.18)] transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                        className="w-full h-auto block object-contain drop-shadow-[0_18px_32px_rgba(55,16,36,0.18)] transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                       />
                     </div>
                   ) : (
-                    <div className="group w-full max-w-[560px] rounded-2xl overflow-hidden shadow-[0_16px_40px_-10px_rgba(55,16,36,0.2)] hover:-translate-y-1 transition-all duration-300 ease-out">
+                    <div className="group w-full rounded-xl overflow-hidden border border-[#E9B1C8]/80 shadow-[0_24px_60px_-16px_rgba(55,16,36,0.22)]">
                       <img
                         src={page.heroImage}
                         alt={page.title}
-                        className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                        className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.015]"
                       />
                     </div>
                   )}
@@ -95,66 +95,69 @@ export default function SolutionDetailPage({
             </div>
           </section>
 
-          {/* Key Capabilities */}
-          <section className="w-full bg-white py-14 md:py-20 border-t border-[#E9B1C8]">
+          {/* Key Capabilities — Horizontal Editorial Columns (No Cards) */}
+          <section className="w-full bg-white py-16 md:py-20 border-t border-[#E9B1C8]/80">
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-              <h2 className="text-[24px] sm:text-[30px] font-extrabold text-[#371024] text-center mb-10">
+              <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] mb-10">
                 Key Capabilities
               </h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {page.highlights.map((h) => (
+              <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#E9B1C8]/80 border-y border-[#E9B1C8]/80">
+                {page.highlights.map((h, idx) => (
                   <div
                     key={h.title}
-                    className="group bg-[#F9EEF3]/55 border border-[#CC8BA6]/70 rounded-2xl p-6 space-y-2.5 hover:-translate-y-1.5 hover:border-[#904C6B] hover:bg-white hover:shadow-[0_14px_30px_-8px_rgba(144,76,107,0.18)] transition-all duration-300 ease-out"
+                    className={`py-7 md:py-8 space-y-2.5 ${
+                      idx === 0
+                        ? "md:pr-8"
+                        : idx === page.highlights.length - 1
+                        ? "md:pl-8"
+                        : "md:px-8"
+                    }`}
                   >
-                    <div className="w-10 h-10 rounded-xl bg-[#E9B1C8]/35 text-[#904C6B] flex items-center justify-center transition-all duration-300 group-hover:bg-[#904C6B] group-hover:text-white group-hover:scale-110">
-                      <CheckCircle2 className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-[17px] font-bold text-[#371024] group-hover:text-[#723351] transition-colors">
-                      {h.title}
-                    </h3>
-                    <p className="text-[14px] text-[#551F3A]/80 leading-relaxed">{h.desc}</p>
+                    <CheckCircle2 className="w-5 h-5 text-[#904C6B]" aria-hidden="true" />
+                    <h3 className="text-[18px] font-bold text-[#371024]">{h.title}</h3>
+                    <p className="text-[14px] text-[#551F3A]/85 leading-[1.65]">{h.desc}</p>
                   </div>
                 ))}
-              </div>
-
-              {/* 3 Steps Banner */}
-              <div className="mt-12 rounded-3xl bg-[#371024] text-white p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-[0_12px_30px_rgba(55,16,36,0.18)]">
-                <div className="space-y-2">
-                  <h3 className="text-[20px] font-bold">Get Started in 3 Simple Steps</h3>
-                  <ol className="space-y-1.5 text-[14px] text-[#E9B1C8]">
-                    {page.steps.map((s, i) => (
-                      <li key={s}>
-                        {i + 1}. {s}
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => openDownload()}
-                  className="px-6 py-3 rounded-xl bg-[#E9B1C8] hover:bg-[#CC8BA6] text-[#371024] font-bold text-[14.5px] shrink-0 transition-all duration-200 hover:-translate-y-0.5 cursor-pointer"
-                >
-                  Book Free Walkthrough
-                </button>
               </div>
             </div>
           </section>
 
-          {/* Explore Other Solutions */}
-          <section className="w-full bg-[#F9EEF3]/55 py-12 md:py-16 border-t border-[#E9B1C8]/70">
+          {/* Full-Width 3 Steps Banner */}
+          <section className="w-full bg-[#371024] text-white py-12 md:py-14 border-y border-[#723351]">
+            <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="space-y-2.5">
+                <h3 className="text-[22px] font-bold">Get Started in 3 Simple Steps</h3>
+                <ol className="space-y-1.5 text-[14.5px] text-[#E9B1C8]">
+                  {page.steps.map((s, i) => (
+                    <li key={s}>
+                      {i + 1}. {s}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+              <button
+                type="button"
+                onClick={() => openDownload()}
+                className="px-6 py-3.5 rounded-xl bg-[#E9B1C8] hover:bg-[#CC8BA6] text-[#371024] font-bold text-[14.5px] shrink-0 transition-colors cursor-pointer"
+              >
+                Book Free Walkthrough
+              </button>
+            </div>
+          </section>
+
+          {/* Explore Other Solutions — Clean Open Directory */}
+          <section className="w-full bg-[#F9EEF3]/45 py-14 md:py-18">
             <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-              <h2 className="text-[22px] sm:text-[26px] font-extrabold text-[#371024] text-center mb-8">
+              <h2 className="text-[24px] sm:text-[28px] font-extrabold text-[#371024] mb-8">
                 Explore All Atriowings Billing Software Solutions
               </h2>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
                 {SOLUTION_MENU_GROUPS.map((group) => (
-                  <div
-                    key={group.title}
-                    className="bg-white border border-[#E9B1C8] rounded-2xl p-6 space-y-4"
-                  >
-                    <h3 className="text-[15px] font-bold text-[#723351]">{group.title}</h3>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div key={group.title} className="space-y-3">
+                    <h3 className="text-[14px] font-bold uppercase tracking-wider text-[#723351] pb-2 border-b border-[#CC8BA6]/60">
+                      {group.title}
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 divide-y sm:divide-y-0">
                       {group.items.map((item) => {
                         const itemHref = item.href ?? `/solutions/${item.slug}`;
                         const isCurrent = !item.href && item.slug === slug;
@@ -162,20 +165,17 @@ export default function SolutionDetailPage({
                           <Link
                             key={item.slug}
                             href={itemHref}
-                            className={`group flex items-center gap-3 p-2.5 rounded-xl border transition-all duration-200 ${isCurrent
-                                ? "bg-[#904C6B] border-[#904C6B] text-white"
-                                : "bg-[#FDF8FA] border-[#E9B1C8]/70 text-[#371024] hover:border-[#904C6B] hover:bg-[#F9EEF3]"
-                              }`}
+                            className={`group flex items-center gap-3 py-3 border-b border-[#E9B1C8]/60 transition-colors ${
+                              isCurrent
+                                ? "text-[#904C6B] font-bold"
+                                : "text-[#371024] hover:text-[#723351]"
+                            }`}
                           >
-                            <span
-                              className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 transition-colors ${isCurrent
-                                  ? "bg-white/20 text-white"
-                                  : "bg-[#E9B1C8]/35 text-[#904C6B] group-hover:bg-[#904C6B] group-hover:text-white"
-                                }`}
-                            >
-                              <ThemedIcon name={item.icon} className="w-4 h-4" />
-                            </span>
-                            <span className="text-[13.5px] font-semibold leading-snug">
+                            <ThemedIcon
+                              name={item.icon}
+                              className="w-4 h-4 text-[#904C6B] shrink-0"
+                            />
+                            <span className="text-[14px] font-semibold leading-snug">
                               {item.label}
                             </span>
                           </Link>

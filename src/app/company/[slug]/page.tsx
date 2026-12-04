@@ -110,8 +110,8 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
 
   return (
     <PageShell>
-      <section className="w-full bg-gradient-to-b from-[#E9B1C8]/30 via-[#E9B1C8]/10 to-white pt-6 pb-16">
-        <div className="max-w-[900px] mx-auto px-4 sm:px-6 lg:px-10">
+      <section className="w-full bg-gradient-to-b from-[#F9EEF3]/65 via-white to-white pt-8 pb-20">
+        <div className="max-w-[960px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-[13px] text-[#723351] mb-8 flex items-center gap-2">
             <Link href="/" className="hover:underline font-medium">
               Home
@@ -120,50 +120,52 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
             <span className="font-semibold text-[#371024]">{info.title}</span>
           </div>
 
-          <div className="bg-white border border-[#E9B1C8] rounded-3xl p-7 sm:p-10 shadow-xs space-y-5">
-            <h1 className="text-[30px] sm:text-[38px] font-extrabold text-[#371024]">
-              {info.title}
-            </h1>
-            <p className="text-[16px] font-medium text-[#723351]">{info.subtitle}</p>
-            <div className="space-y-4 text-[15px] text-[#551F3A]/85 leading-relaxed pt-2 border-t border-[#E9B1C8]/50">
+          <div className="space-y-6">
+            <div className="space-y-3 pb-6 border-b border-[#E9B1C8]">
+              <h1 className="text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-tight">
+                {info.title}
+              </h1>
+              <p className="text-[16.5px] font-medium text-[#723351]">{info.subtitle}</p>
+            </div>
+            <div className="space-y-4 text-[15.5px] text-[#551F3A]/85 leading-[1.7]">
               {info.body.map((p) => (
                 <p key={p}>{p}</p>
               ))}
             </div>
 
             {isContactPage && (
-              <div className="pt-4 space-y-6">
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="bg-[#F9EEF3]/60 border border-[#E9B1C8] rounded-2xl p-4 space-y-1.5">
+              <div className="pt-4 space-y-8">
+                <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#E9B1C8] border-y border-[#E9B1C8]">
+                  <div className="py-4 sm:py-5 sm:pr-6 space-y-1.5">
                     <div className="flex items-center gap-2 text-[13px] font-bold text-[#723351]">
                       <MapPin className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
                       <span>Office Address</span>
                     </div>
-                    <p className="text-[13px] text-[#371024] leading-relaxed">
+                    <p className="text-[13.5px] text-[#371024] leading-relaxed">
                       No. 1, Gurudev Complex, 57th St, Venkatraman Nagar, Korattur, Chennai, Tamil
                       Nadu 600 080.
                     </p>
                   </div>
-                  <div className="bg-[#F9EEF3]/60 border border-[#E9B1C8] rounded-2xl p-4 space-y-1.5">
+                  <div className="py-4 sm:py-5 sm:px-6 space-y-1.5">
                     <div className="flex items-center gap-2 text-[13px] font-bold text-[#723351]">
                       <Phone className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
                       <span>Phone</span>
                     </div>
                     <a
                       href="tel:+918825948859"
-                      className="block text-[14px] font-semibold text-[#371024] hover:text-[#904C6B]"
+                      className="block text-[14.5px] font-semibold text-[#371024] hover:text-[#904C6B]"
                     >
                       +91 88259 48859
                     </a>
                   </div>
-                  <div className="bg-[#F9EEF3]/60 border border-[#E9B1C8] rounded-2xl p-4 space-y-1.5">
+                  <div className="py-4 sm:py-5 sm:pl-6 space-y-1.5">
                     <div className="flex items-center gap-2 text-[13px] font-bold text-[#723351]">
                       <Mail className="w-4 h-4 text-[#904C6B]" aria-hidden="true" />
                       <span>Email</span>
                     </div>
                     <a
                       href="mailto:billing@atriowings.in"
-                      className="block text-[14px] font-semibold text-[#371024] hover:text-[#904C6B]"
+                      className="block text-[14.5px] font-semibold text-[#371024] hover:text-[#904C6B]"
                     >
                       billing@atriowings.in
                     </a>

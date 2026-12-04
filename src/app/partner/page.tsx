@@ -104,17 +104,15 @@ export default function PartnerPage() {
                 business consultant helping retail, supermarket, and textile stores digitize billing.
               </p>
 
-              <div className="space-y-4 pt-2">
+              <div className="divide-y divide-[#E9B1C8]/80 border-y border-[#E9B1C8]/80 pt-1">
                 {BENEFITS.map((b) => {
                   const Icon = b.icon;
                   return (
-                    <div key={b.title} className="flex items-start gap-3.5">
-                      <div className="w-10 h-10 rounded-xl bg-[#904C6B] text-white flex items-center justify-center shrink-0">
-                        <Icon className="w-5 h-5" />
-                      </div>
+                    <div key={b.title} className="flex items-start gap-4 py-5">
+                      <Icon className="w-5 h-5 text-[#904C6B] shrink-0 mt-0.5" aria-hidden="true" />
                       <div>
                         <h3 className="text-[16px] font-bold text-[#371024]">{b.title}</h3>
-                        <p className="text-[13.5px] text-[#551F3A]/80">{b.desc}</p>
+                        <p className="text-[13.5px] text-[#551F3A]/85 leading-[1.6] mt-0.5">{b.desc}</p>
                       </div>
                     </div>
                   );
