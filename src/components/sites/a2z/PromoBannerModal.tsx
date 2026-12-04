@@ -7,6 +7,7 @@ import { PROMO_BANNERS } from "./data";
 
 const FIRST_POPUP_DELAY_MS = 10_000; // 10 seconds after opening
 const SECOND_POPUP_DELAY_MS = 60_000; // 1 minute after the first popup
+const PROMO_DISMISSED_KEY = "atriowings_promo_dismissed";
 
 interface PromoBannerModalProps {
   isDownloadModalOpen: boolean;
@@ -43,8 +44,21 @@ export function PromoBannerModal({
       return;
     }
 
+    try {
+      if (sessionStorage.getItem(PROMO_DISMISSED_KEY) === "1") {
+        return;
+      }
+    } catch {
+      // Ignore storage errors in restricted modes
+    }
+
     const showOrQueue = (index: number) => {
       if (index >= PROMO_BANNERS.length) return;
+      try {
+        if (sessionStorage.getItem(PROMO_DISMISSED_KEY) === "1") return;
+      } catch {
+        // Ignore
+      }
       if (downloadOpenRef.current) {
         queuedIndexRef.current = index;
       } else {
@@ -66,15 +80,30 @@ export function PromoBannerModal({
     };
   }, [isToolsRoute]);
 
+  function dismissPopup() {
+    setVisibleIndex(null);
+    queuedIndexRef.current = null;
+    try {
+      sessionStorage.setItem(PROMO_DISMISSED_KEY, "1");
+    } catch {
+      // Ignore storage errors in restricted modes
+    }
+  }
+
   useEffect(() => {
     if (isToolsRoute || visibleIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
-        setVisibleIndex(null);
+        dismissPopup();
       }
     }
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, [isToolsRoute, visibleIndex]);
 
   if (isToolsRoute || visibleIndex === null) return null;
@@ -84,13 +113,13 @@ export function PromoBannerModal({
 
     function handleRequestDemo(e: React.MouseEvent) {
       e.stopPropagation();
-      setVisibleIndex(null);
+      dismissPopup();
       onRequestDemo();
     }
 
     function handleImageNavigate() {
       const href = banner.targetHref;
-      setVisibleIndex(null);
+      dismissPopup();
 
       const hashIndex = href.indexOf("#");
       const targetId = hashIndex !== -1 ? href.slice(hashIndex + 1) : "";
@@ -108,7 +137,7 @@ export function PromoBannerModal({
     return (
       <div
         className="fixed inset-0 z-[90] flex items-center justify-center bg-[#1B0611]/70 backdrop-blur-xs p-3 sm:p-6"
-        onClick={() => setVisibleIndex(null)}
+        onClick={dismissPopup}
         role="dialog"
         aria-modal="true"
         aria-label={banner.title}
@@ -121,7 +150,7 @@ export function PromoBannerModal({
           {/* Close Button */}
           <button
             type="button"
-            onClick={() => setVisibleIndex(null)}
+            onClick={dismissPopup}
             aria-label="Close promotional banner"
             className="absolute right-3 top-3 z-20 w-9 h-9 rounded-full bg-[#371024]/85 hover:bg-[#371024] text-white border border-white/25 flex items-center justify-center shadow-lg transition-transform duration-200 hover:scale-105 cursor-pointer"
           >

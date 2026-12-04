@@ -44,6 +44,6 @@ export const INVOICE_GENERATOR_FAQS = [
   },
   {
     q: "Can I create e-invoices or e-way bills with this tool?",
-    a: "No. This free utility is for generating simple A4 PDF and printable invoices. For automated GST invoicing, e-invoicing, inventory, and party ledgers, use A2Z Billing Software.",
+    a: "No. This free utility is for generating simple A4 PDF and printable invoices. For automated GST invoicing, GSTR reports, inventory, and party ledgers, use Atriowings Billing Software.",
   },
 ];

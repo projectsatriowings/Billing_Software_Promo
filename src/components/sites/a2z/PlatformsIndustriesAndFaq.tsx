@@ -27,8 +27,8 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
               Run Across Web, Windows Desktop &amp; Mobile
             </h2>
             <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85 leading-relaxed">
-              Every counter, branch, and device connects to a central PostgreSQL database so stock
-              and invoices stay synchronized in real time.
+              Every counter, branch, and device stays connected in real time so your stock counts,
+              invoices, and customer balances are always up to date.
             </p>
           </div>
 
@@ -74,10 +74,10 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
               </span>
               <div>
                 <p className="text-[14.5px] font-bold text-[#371024]">
-                  Centralized PostgreSQL Architecture
+                  All Your Counters &amp; Branches in Sync
                 </p>
                 <p className="text-[13px] text-[#551F3A]/80">
-                  Multi-tenant, multi-branch database with CLI backup and restore scripts.
+                  Automatic daily backups keep your bills, stock, and GST records safe across every branch.
                 </p>
               </div>
             </div>
@@ -86,7 +86,7 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
               onClick={onOpenDownload}
               className="px-5 py-2.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white text-[14px] font-semibold transition-colors whitespace-nowrap cursor-pointer"
             >
-              Request App &amp; Demo
+              Request a Demo
             </button>
           </div>
         </div>
@@ -100,16 +100,16 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
               Who Uses Atriowings Billing Software
             </span>
             <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
-              Tailored for Retail, Supermarket &amp; Textile Businesses
+              Tailored for Grocery, Retail, Textile &amp; Wholesale
             </h2>
             <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85">
-              Configurable role-based modules let single-counter retail shops keep things simple
-              while supermarkets and textile stores unlock full variant, transfer, and POS
-              workflows.
+              Flexible role-based screens let single-counter shops keep billing simple while
+              supermarkets, textile showrooms, and wholesalers unlock full variant, offer, and B2B
+              credit workflows.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {BUSINESS_TYPES.map((biz) => (
               <Link
                 key={biz.title}
@@ -224,8 +224,8 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
               Ready to Streamline Your Store Billing?
             </h3>
             <p className="text-[13.5px] text-[#E9B1C8]/90">
-              Request a guided walkthrough of Atriowings Billing Software for your retail, supermarket, or textile
-              counters.
+              Request a guided walkthrough of Atriowings Billing Software for your grocery, retail,
+              textile, or wholesale counters.
             </p>
           </div>
           <button
@@ -233,7 +233,7 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
             onClick={onOpenDownload}
             className="px-6 py-3 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white text-[14.5px] font-semibold transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_rgba(144,76,107,0.35)] active:translate-y-0 whitespace-nowrap cursor-pointer"
           >
-            Request App &amp; Demo
+            Request a Demo
           </button>
         </div>
       </div>

@@ -21,6 +21,15 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setMobileMenuOpen(false);
@@ -150,15 +159,15 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
                 onMouseLeave={scheduleCloseMenu}
                 className="absolute left-1/2 -translate-x-1/3 top-full pt-3 w-[640px] xl:w-[680px] z-50 animate-in fade-in duration-150"
               >
-                <div className="bg-white border border-[#E9B1C8] rounded-2xl shadow-[0_20px_50px_-12px_rgba(55,16,36,0.22)] p-6 grid grid-cols-[1.55fr_1fr] gap-6 divide-x divide-[#E9B1C8]/60">
+                <div className="bg-white border border-[#E9B1C8] rounded-2xl shadow-[0_20px_50px_-12px_rgba(55,16,36,0.22)] p-6 grid grid-cols-[1.45fr_1fr] gap-6 divide-x divide-[#E9B1C8]/60">
                   {SOLUTION_MENU_GROUPS.map((group, groupIdx) => (
-                    <div key={group.title} className={groupIdx === 1 ? "pl-6" : ""}>
+                    <div key={group.title} className={`min-w-0 ${groupIdx === 1 ? "pl-6" : ""}`}>
                       <h3 className="text-[13.5px] font-bold text-[#371024] mb-3.5 px-2">
                         {group.title}
                       </h3>
                       <div
                         className={`grid gap-1.5 ${
-                          group.items.length <= 3 ? "grid-cols-1" : "grid-cols-2"
+                          group.items.length <= 4 ? "grid-cols-1" : "grid-cols-2"
                         }`}
                       >
                         {group.items.map((item) => {
@@ -169,7 +178,7 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
                               key={item.slug}
                               href={itemHref}
                               onClick={() => setSolutionsOpen(false)}
-                              className={`group flex items-center gap-2.5 p-2 rounded-xl transition-colors ${
+                              className={`group flex items-center gap-2.5 p-2 rounded-xl min-w-0 transition-colors ${
                                 activeItem ? "bg-[#F9EEF3]" : "hover:bg-[#F9EEF3]"
                               }`}
                             >
@@ -222,7 +231,7 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
             onClick={() => onOpenDownload()}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#904C6B] text-white font-semibold hover:bg-[#723351] transition-colors cursor-pointer whitespace-nowrap"
           >
-            <span>Request Demo</span>
+            <span>Request a Demo</span>
           </button>
         </nav>
 
@@ -233,12 +242,14 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
             onClick={() => onOpenDownload()}
             className="px-3.5 py-1.5 rounded-lg bg-[#904C6B] hover:bg-[#723351] text-white text-[12.5px] font-semibold cursor-pointer"
           >
-            Request Demo
+            Request a Demo
           </button>
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
             className="p-2 rounded-lg border border-[#CC8BA6] text-[#551F3A] cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -248,7 +259,10 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-[#E9B1C8] px-4 py-4 max-h-[82vh] overflow-y-auto shadow-lg">
+        <div
+          id="mobile-nav-drawer"
+          className="lg:hidden bg-white border-t border-[#E9B1C8] px-4 py-4 max-h-[82dvh] overflow-y-auto shadow-lg"
+        >
           <div className="flex flex-col gap-1.5 text-[15px] font-medium text-[#551F3A]">
             <Link
               href="/"
@@ -263,6 +277,7 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
             {/* Mobile Solutions Accordion */}
             <button
               type="button"
+              aria-expanded={mobileSolutionsOpen}
               onClick={() => setMobileSolutionsOpen((prev) => !prev)}
               className={`py-2.5 px-3 rounded-lg flex items-center justify-between text-left cursor-pointer ${
                 isSolutions ? "bg-[#F9EEF3] text-[#904C6B] font-semibold" : "hover:bg-[#E9B1C8]/20"
@@ -335,7 +350,7 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
               }}
               className="mt-2 py-2.5 px-4 rounded-lg bg-[#904C6B] hover:bg-[#723351] text-white text-center font-semibold cursor-pointer"
             >
-              Request Demo
+              Request a Demo
             </button>
           </div>
         </div>

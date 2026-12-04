@@ -1,28 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { createRequire } from "node:module";
-import ts from "typescript";
-
-const require = createRequire(import.meta.url);
-
-function loadTsModule(relativePath) {
-  const fullPath = path.resolve(process.cwd(), relativePath);
-  const source = fs.readFileSync(fullPath, "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2020,
-      esModuleInterop: true,
-    },
-  });
-
-  const mod = { exports: {} };
-  const fn = new Function("exports", "require", "module", "__filename", "__dirname", outputText);
-  fn(mod.exports, require, mod, fullPath, path.dirname(fullPath));
-  return mod.exports;
-}
+import { loadTsModule } from "./helpers/loadTsModule.mjs";
 
 const atw = loadTsModule("src/lib/tools/amountToWordsEngine.ts");
 

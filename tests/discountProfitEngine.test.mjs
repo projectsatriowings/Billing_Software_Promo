@@ -1,41 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { createRequire } from "node:module";
-import ts from "typescript";
-
-const require = createRequire(import.meta.url);
-
-function loadTsModule(relativePath, cache = new Map()) {
-  const fullPath = path.resolve(process.cwd(), relativePath);
-  if (cache.has(fullPath)) return cache.get(fullPath);
-
-  const source = fs.readFileSync(fullPath, "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2020,
-      esModuleInterop: true,
-    },
-  });
-
-  const mod = { exports: {} };
-  cache.set(fullPath, mod.exports);
-
-  const localRequire = (specifier) => {
-    if (specifier.startsWith(".")) {
-      const targetTs = path.resolve(path.dirname(fullPath), `${specifier}.ts`);
-      return loadTsModule(path.relative(process.cwd(), targetTs), cache);
-    }
-    return require(specifier);
-  };
-
-  const fn = new Function("exports", "require", "module", "__filename", "__dirname", outputText);
-  fn(mod.exports, localRequire, mod, fullPath, path.dirname(fullPath));
-  cache.set(fullPath, mod.exports);
-  return mod.exports;
-}
+import { loadTsModule } from "./helpers/loadTsModule.mjs";
+import { assertTruncatedPdfFails, validatePdfDocument } from "./helpers/pdfValidation.mjs";
 
 const engine = loadTsModule("src/lib/tools/discountProfitEngine.ts");
 const pdfMod = loadTsModule("src/lib/tools/discountProfitPdf.ts");
@@ -261,7 +227,7 @@ test("Edge Case - Decimal currency values & very large quantities", () => {
   assert.equal(engine.formatINR(100000), "₹1,00,000");
 });
 
-test("PDF Generation & Copy Summary produce valid output", () => {
+test("PDF Generation & Copy Summary produce valid output", async () => {
   const r = engine.calculateDiscountProfit({
     productName: "Cotton Shirt",
     purchaseCost: 600,
@@ -276,10 +242,15 @@ test("PDF Generation & Copy Summary produce valid output", () => {
   assert.match(copyText, /25%/);
 
   const pdfBytes = pdfMod.generateDiscountProfitPdfBytes(r, "03 Dec 2026");
-  const pdfText = new TextDecoder().decode(pdfBytes);
-  assert.ok(pdfText.startsWith("%PDF-1.4\n"));
-  assert.ok(pdfText.endsWith("%%EOF\n"));
-  assert.match(pdfText, /ATRIOWINGS TOOLS/);
-  assert.match(pdfText, /Cotton Shirt/);
-  assert.match(pdfText, /Rs\. 800/);
+  await validatePdfDocument(pdfBytes, {
+    label: "Discount & Profit Impact PDF",
+    expectedPageCount: 1,
+    expectedTexts: [
+      "ATRIOWINGS BILLING SOFTWARE",
+      "Atriowings Tools",
+      "Cotton Shirt",
+      "Rs. 800",
+    ],
+  });
+  await assertTruncatedPdfFails(pdfBytes);
 });

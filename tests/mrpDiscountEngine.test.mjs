@@ -1,41 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { createRequire } from "node:module";
-import ts from "typescript";
-
-const require = createRequire(import.meta.url);
-
-function loadTsModule(relativePath, cache = new Map()) {
-  const fullPath = path.resolve(process.cwd(), relativePath);
-  if (cache.has(fullPath)) return cache.get(fullPath);
-
-  const source = fs.readFileSync(fullPath, "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2020,
-      esModuleInterop: true,
-    },
-  });
-
-  const mod = { exports: {} };
-  cache.set(fullPath, mod.exports);
-
-  const localRequire = (specifier) => {
-    if (specifier.startsWith(".")) {
-      const targetTs = path.resolve(path.dirname(fullPath), `${specifier}.ts`);
-      return loadTsModule(path.relative(process.cwd(), targetTs), cache);
-    }
-    return require(specifier);
-  };
-
-  const fn = new Function("exports", "require", "module", "__filename", "__dirname", outputText);
-  fn(mod.exports, localRequire, mod, fullPath, path.dirname(fullPath));
-  cache.set(fullPath, mod.exports);
-  return mod.exports;
-}
+import { loadTsModule } from "./helpers/loadTsModule.mjs";
+import { assertTruncatedPdfFails, validatePdfDocument } from "./helpers/pdfValidation.mjs";
 
 const mrpEngine = loadTsModule("src/lib/tools/mrpDiscountEngine.ts");
 const mrpPdf = loadTsModule("src/lib/tools/mrpDiscountPdf.ts");
@@ -152,7 +118,7 @@ test("Validation catches invalid MRP, >100% discount, selling > MRP, decimal qua
   assert.ok(invalidGst.errors.price);
 });
 
-test("PDF Generation & Copy Summary produce valid output", () => {
+test("PDF Generation & Copy Summary produce valid output", async () => {
   const main = mrpEngine.calculateFromMrp(1000, 20, 2);
   const multi = mrpEngine.calculateMultipleDiscounts(1000, 20, 10, 0);
   const gst = mrpEngine.calculateGstBreakdown(1000, 18, "exclusive");
@@ -163,9 +129,15 @@ test("PDF Generation & Copy Summary produce valid output", () => {
   assert.match(copyText, /₹1,180/);
 
   const pdfBytes = mrpPdf.generateMrpDiscountPdfBytes(main, multi, gst, "03 Dec 2026");
-  const pdfText = new TextDecoder().decode(pdfBytes);
-  assert.ok(pdfText.startsWith("%PDF-1.4\n"));
-  assert.ok(pdfText.endsWith("%%EOF\n"));
-  assert.match(pdfText, /MRP & Discount Calculation Report/);
-  assert.match(pdfText, /Rs\. 1,600/);
+  await validatePdfDocument(pdfBytes, {
+    label: "MRP & Discount Calculation PDF",
+    expectedPageCount: 1,
+    expectedTexts: [
+      "MRP & Discount Calculation Report",
+      "Rs. 1,600",
+      "28%",
+      "Rs. 1,180",
+    ],
+  });
+  await assertTruncatedPdfFails(pdfBytes);
 });

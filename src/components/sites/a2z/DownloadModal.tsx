@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { CheckCircle2, Loader2, X } from "lucide-react";
 
 interface DownloadModalProps {
@@ -15,6 +16,8 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
   const [businessType, setBusinessType] = useState<"Retail" | "Supermarket" | "Textile">("Retail");
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(["Windows Desktop"]);
   const platformSummary = selectedPlatforms.join(", ");
+  const [website, setWebsite] = useState("");
+  const [formLoadedAt] = useState(() => Date.now());
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -35,6 +38,7 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
+    if (sending) return;
     const cleaned = phone.replace(/\D/g, "");
     if (cleaned.length < 10) {
       setError("Please enter a valid 10-digit mobile number.");
@@ -62,6 +66,8 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
           businessType,
           platform,
           sourcePage: typeof window !== "undefined" ? window.location.pathname : "/",
+          website,
+          formLoadedAt,
         }),
       });
 
@@ -74,21 +80,6 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
         setError(data.error || "Unable to send demo request right now. Please try again.");
         setSending(false);
         return;
-      }
-
-      try {
-        const existing = JSON.parse(localStorage.getItem("a2z_demo_requests") || "[]");
-        existing.push({
-          name: name.trim(),
-          phone: `+91 ${cleaned}`,
-          email: email.trim(),
-          businessType,
-          platform,
-          requestedAt: new Date().toISOString(),
-        });
-        localStorage.setItem("a2z_demo_requests", JSON.stringify(existing));
-      } catch {
-        // Ignore storage errors in restricted browsing modes
       }
 
       setSubmitted(true);
@@ -120,13 +111,25 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
         {!submitted ? (
           <>
             <h2 className="text-[22px] font-bold text-[#371024] mb-1.5 pr-6">
-              Request Atriowings Billing Software Demo &amp; Access
+              Request a Live Demo of Atriowings Billing Software
             </h2>
             <p className="text-[13.5px] text-[#723351] mb-5">
               Share your details and our team will email or call you back with a live walkthrough.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-3">
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="demo-website">Website</label>
+                <input
+                  id="demo-website"
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                />
+              </div>
               <input
                 type="text"
                 value={name}
@@ -218,8 +221,16 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
                 className="w-full py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] disabled:opacity-65 text-white font-semibold text-[15px] transition-colors flex items-center justify-center gap-2 cursor-pointer"
               >
                 {sending && <Loader2 className="w-4 h-4 animate-spin" />}
-                <span>{sending ? "Sending Request..." : "Request App & Demo"}</span>
+                <span>{sending ? "Sending Request..." : "Request a Demo"}</span>
               </button>
+
+              <p className="text-[11.5px] text-[#723351]/90 text-center leading-relaxed">
+                Your details are used only to respond to your enquiry. Read our{" "}
+                <Link href="/company/privacy" onClick={onClose} className="underline font-semibold text-[#551F3A]">
+                  Privacy Policy
+                </Link>
+                .
+              </p>
             </form>
           </>
         ) : (
@@ -227,8 +238,8 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
             <CheckCircle2 className="w-12 h-12 text-[#904C6B] mx-auto" />
             <h2 className="text-[20px] font-bold text-[#371024]">Demo Request Sent!</h2>
             <p className="text-[14px] text-[#723351] leading-relaxed">
-              Your demo inquiry for <strong>+91 {phone}</strong> ({businessType} · {platformSummary}) has
-              been emailed to our team.
+              Thank you for your interest in Atriowings Billing Software! Your demo request has
+              been received. Our team will contact you shortly.
             </p>
             <div className="text-[13px] text-[#551F3A] bg-[#E9B1C8]/15 border border-[#CC8BA6]/50 rounded-xl p-3 text-left space-y-1">
               {name.trim() && (

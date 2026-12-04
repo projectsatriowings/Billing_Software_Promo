@@ -1,41 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import fs from "node:fs";
-import path from "node:path";
-import { createRequire } from "node:module";
-import ts from "typescript";
-
-const require = createRequire(import.meta.url);
-
-function loadTsModule(relativePath, cache = new Map()) {
-  const fullPath = path.resolve(process.cwd(), relativePath);
-  if (cache.has(fullPath)) return cache.get(fullPath);
-
-  const source = fs.readFileSync(fullPath, "utf8");
-  const { outputText } = ts.transpileModule(source, {
-    compilerOptions: {
-      module: ts.ModuleKind.CommonJS,
-      target: ts.ScriptTarget.ES2020,
-      esModuleInterop: true,
-    },
-  });
-
-  const mod = { exports: {} };
-  cache.set(fullPath, mod.exports);
-
-  const localRequire = (specifier) => {
-    if (specifier.startsWith(".")) {
-      const targetTs = path.resolve(path.dirname(fullPath), `${specifier}.ts`);
-      return loadTsModule(path.relative(process.cwd(), targetTs), cache);
-    }
-    return require(specifier);
-  };
-
-  const fn = new Function("exports", "require", "module", "__filename", "__dirname", outputText);
-  fn(mod.exports, localRequire, mod, fullPath, path.dirname(fullPath));
-  cache.set(fullPath, mod.exports);
-  return mod.exports;
-}
+import { loadTsModule } from "./helpers/loadTsModule.mjs";
+import { assertTruncatedPdfFails, validatePdfDocument } from "./helpers/pdfValidation.mjs";
 
 const recEngine = loadTsModule("src/lib/tools/dailyReconciliationEngine.ts");
 const recPdf = loadTsModule("src/lib/tools/dailyReconciliationPdf.ts");
@@ -277,9 +243,9 @@ test("Edge Cases - Decimals, zero amounts, and large transaction values stay fin
   assert.ok(Number.isFinite(r.totalRecordedCollections));
 });
 
-test("PDF Generation & Copy Summary produce valid daily report output", () => {
+test("PDF Generation & Copy Summary produce valid daily report output", async () => {
   const r = recEngine.calculateDailyReconciliation({
-    businessName: "Atriowings Retail",
+    businessName: "Atriowings Retail — Counter ₹1",
     reconciliationDate: "2026-12-03",
     openingCash: 5000,
     cashSales: 10000,
@@ -306,10 +272,16 @@ test("PDF Generation & Copy Summary produce valid daily report output", () => {
   assert.match(copyText, /Attention Required/);
 
   const pdfBytes = recPdf.generateDailyReconciliationPdfBytes(r);
-  const pdfText = new TextDecoder().decode(pdfBytes);
-  assert.ok(pdfText.startsWith("%PDF-1.4\n"));
-  assert.ok(pdfText.endsWith("%%EOF\n"));
-  assert.match(pdfText, /Daily Cash & UPI Reconciliation Report/);
-  assert.match(pdfText, /Atriowings Retail/);
-  assert.match(pdfText, /Rs\. 10,500/);
+  await validatePdfDocument(pdfBytes, {
+    label: "Daily Reconciliation PDF",
+    expectedPageCount: 1,
+    expectedTexts: [
+      "Daily Cash & UPI Reconciliation Report",
+      "Atriowings Retail - Counter Rs. 1",
+      "Rs. 10,500",
+      "Rs. 14,500",
+      "OVERALL STATUS: ATTENTION REQUIRED",
+    ],
+  });
+  await assertTruncatedPdfFails(pdfBytes);
 });

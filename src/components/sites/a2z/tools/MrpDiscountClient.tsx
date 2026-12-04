@@ -37,7 +37,7 @@ import {
   MRP_STEPS,
 } from "./mrpDiscountContent";
 
-const emptySubscribe = () => () => {};
+const emptySubscribe = () => () => { };
 
 function formatCalculationDate(date: Date): string {
   return new Intl.DateTimeFormat("en-IN", {
@@ -370,11 +370,10 @@ export function MrpDiscountClient() {
                           key={ex.label}
                           type="button"
                           onClick={() => handleQuickExample(ex.mrp, ex.discount)}
-                          className={`px-3 py-1 rounded-full text-[12px] font-semibold border transition-colors cursor-pointer ${
-                            active
-                              ? "bg-[#904C6B] border-[#904C6B] text-white"
-                              : "bg-[#FDF8FA] border-[#E9B1C8] text-[#551F3A] hover:border-[#904C6B]"
-                          }`}
+                          className={`px-3 py-1 rounded-full text-[12px] font-semibold border transition-colors cursor-pointer ${active
+                            ? "bg-[#904C6B] border-[#904C6B] text-white"
+                            : "bg-[#FDF8FA] border-[#E9B1C8] text-[#551F3A] hover:border-[#904C6B]"
+                            }`}
                         >
                           {ex.label}
                         </button>
@@ -389,11 +388,10 @@ export function MrpDiscountClient() {
                         MRP (₹) <span className="text-[#904C6B]">*</span>
                       </label>
                       <div
-                        className={`flex items-center border rounded-xl overflow-hidden bg-white focus-within:ring-2 ${
-                          primaryLive.mrpError
-                            ? "border-red-500 focus-within:border-red-600 focus-within:ring-red-500/20"
-                            : "border-[#CC8BA6] focus-within:border-[#904C6B] focus-within:ring-[#904C6B]/20"
-                        }`}
+                        className={`flex items-center border rounded-xl overflow-hidden bg-white focus-within:ring-2 ${primaryLive.mrpError
+                          ? "border-red-500 focus-within:border-red-600 focus-within:ring-red-500/20"
+                          : "border-[#CC8BA6] focus-within:border-[#904C6B] focus-within:ring-[#904C6B]/20"
+                          }`}
                       >
                         <span className="px-4 py-3 bg-[#E9B1C8]/20 text-[#551F3A] text-[16px] font-semibold border-r border-[#E9B1C8]">
                           ₹
@@ -425,11 +423,10 @@ export function MrpDiscountClient() {
                         Discount (%) <span className="text-[#904C6B]">*</span>
                       </label>
                       <div
-                        className={`flex items-center border rounded-xl overflow-hidden bg-white focus-within:ring-2 ${
-                          primaryLive.discountError
-                            ? "border-red-500 focus-within:border-red-600 focus-within:ring-red-500/20"
-                            : "border-[#CC8BA6] focus-within:border-[#904C6B] focus-within:ring-[#904C6B]/20"
-                        }`}
+                        className={`flex items-center border rounded-xl overflow-hidden bg-white focus-within:ring-2 ${primaryLive.discountError
+                          ? "border-red-500 focus-within:border-red-600 focus-within:ring-red-500/20"
+                          : "border-[#CC8BA6] focus-within:border-[#904C6B] focus-within:ring-[#904C6B]/20"
+                          }`}
                       >
                         <input
                           id="main-discount"
@@ -560,9 +557,8 @@ export function MrpDiscountClient() {
                         <span>Calculate Discount % from Original &amp; Selling Prices</span>
                       </span>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#904C6B] transition-transform ${
-                          openPanels.reverse ? "rotate-180" : ""
-                        }`}
+                        className={`w-5 h-5 text-[#904C6B] transition-transform ${openPanels.reverse ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
@@ -639,9 +635,8 @@ export function MrpDiscountClient() {
                         <span>Multiple Successive Discounts (e.g., 20% + 10% off)</span>
                       </span>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#904C6B] transition-transform ${
-                          openPanels.multi ? "rotate-180" : ""
-                        }`}
+                        className={`w-5 h-5 text-[#904C6B] transition-transform ${openPanels.multi ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
@@ -755,9 +750,8 @@ export function MrpDiscountClient() {
                         <span>GST-Inclusive Calculation (Extract GST from Price)</span>
                       </span>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#904C6B] transition-transform ${
-                          openPanels["gst-inclusive"] ? "rotate-180" : ""
-                        }`}
+                        className={`w-5 h-5 text-[#904C6B] transition-transform ${openPanels["gst-inclusive"] ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
@@ -788,11 +782,10 @@ export function MrpDiscountClient() {
                                   key={rate}
                                   type="button"
                                   onClick={() => setGstIncRate(rate)}
-                                  className={`px-3 py-2 rounded-xl text-[13px] font-semibold border cursor-pointer ${
-                                    gstIncRate === rate
-                                      ? "bg-[#904C6B] border-[#904C6B] text-white"
-                                      : "bg-white border-[#CC8BA6] text-[#551F3A]"
-                                  }`}
+                                  className={`px-3 py-2 rounded-xl text-[13px] font-semibold border cursor-pointer ${gstIncRate === rate
+                                    ? "bg-[#904C6B] border-[#904C6B] text-white"
+                                    : "bg-white border-[#CC8BA6] text-[#551F3A]"
+                                    }`}
                                 >
                                   {rate}%
                                 </button>
@@ -839,9 +832,8 @@ export function MrpDiscountClient() {
                         <span>GST-Exclusive Calculation (Add GST to Base Price)</span>
                       </span>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#904C6B] transition-transform ${
-                          openPanels["gst-exclusive"] ? "rotate-180" : ""
-                        }`}
+                        className={`w-5 h-5 text-[#904C6B] transition-transform ${openPanels["gst-exclusive"] ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
@@ -872,11 +864,10 @@ export function MrpDiscountClient() {
                                   key={rate}
                                   type="button"
                                   onClick={() => setGstExcRate(rate)}
-                                  className={`px-3 py-2 rounded-xl text-[13px] font-semibold border cursor-pointer ${
-                                    gstExcRate === rate
-                                      ? "bg-[#904C6B] border-[#904C6B] text-white"
-                                      : "bg-white border-[#CC8BA6] text-[#551F3A]"
-                                  }`}
+                                  className={`px-3 py-2 rounded-xl text-[13px] font-semibold border cursor-pointer ${gstExcRate === rate
+                                    ? "bg-[#904C6B] border-[#904C6B] text-white"
+                                    : "bg-white border-[#CC8BA6] text-[#551F3A]"
+                                    }`}
                                 >
                                   {rate}%
                                 </button>
@@ -923,9 +914,8 @@ export function MrpDiscountClient() {
                         <span>Quantity-Based Price Calculation</span>
                       </span>
                       <ChevronDown
-                        className={`w-5 h-5 text-[#904C6B] transition-transform ${
-                          openPanels.quantity ? "rotate-180" : ""
-                        }`}
+                        className={`w-5 h-5 text-[#904C6B] transition-transform ${openPanels.quantity ? "rotate-180" : ""
+                          }`}
                         aria-hidden="true"
                       />
                     </button>
@@ -1096,9 +1086,8 @@ export function MrpDiscountClient() {
                   return (
                     <div
                       key={faq.q}
-                      className={`bg-white border rounded-2xl overflow-hidden transition-colors ${
-                        isOpen ? "border-[#904C6B]" : "border-[#E9B1C8] hover:border-[#904C6B]"
-                      }`}
+                      className={`bg-white border rounded-2xl overflow-hidden transition-colors ${isOpen ? "border-[#904C6B]" : "border-[#E9B1C8] hover:border-[#904C6B]"
+                        }`}
                     >
                       <button
                         type="button"
@@ -1108,20 +1097,18 @@ export function MrpDiscountClient() {
                       >
                         <div className="flex items-center gap-3.5 min-w-0">
                           <span
-                            className={`text-[12px] font-bold px-2.5 py-1 rounded-lg shrink-0 ${
-                              isOpen
-                                ? "bg-[#904C6B] text-white"
-                                : "bg-[#E9B1C8]/35 text-[#723351]"
-                            }`}
+                            className={`text-[12px] font-bold px-2.5 py-1 rounded-lg shrink-0 ${isOpen
+                              ? "bg-[#904C6B] text-white"
+                              : "bg-[#E9B1C8]/35 text-[#723351]"
+                              }`}
                           >
                             {num}
                           </span>
                           <h3 className="text-[15.5px] font-semibold text-[#371024]">{faq.q}</h3>
                         </div>
                         <ChevronDown
-                          className={`w-4.5 h-4.5 text-[#904C6B] shrink-0 transition-transform ${
-                            isOpen ? "rotate-180" : ""
-                          }`}
+                          className={`w-4.5 h-4.5 text-[#904C6B] shrink-0 transition-transform ${isOpen ? "rotate-180" : ""
+                            }`}
                           aria-hidden="true"
                         />
                       </button>
@@ -1143,7 +1130,7 @@ export function MrpDiscountClient() {
               <div className="bg-[#371024] text-white rounded-3xl p-7 sm:p-10 shadow-[0_12px_30px_rgba(55,16,36,0.18)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
                 <div className="space-y-3 max-w-[680px]">
                   <span className="inline-block text-[11.5px] font-bold uppercase tracking-widest text-[#371024] bg-[#E9B1C8] px-3 py-1 rounded-full">
-                    A2Z Billing by Atriowings
+                    Atriowings Billing Software
                   </span>
                   <h2 className="text-[24px] sm:text-[30px] font-extrabold leading-tight">
                     Apply Counter Discounts &amp; GST Automatically on Every Bill

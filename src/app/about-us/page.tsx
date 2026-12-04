@@ -1,29 +1,37 @@
 "use client";
 
 import Link from "next/link";
-import { ShieldCheck, Sparkles, MapPin, Users, Award, ArrowRight } from "lucide-react";
+import {
+  ShieldCheck,
+  Sparkles,
+  Layers,
+  Receipt,
+  FileSpreadsheet,
+  ArrowRight,
+  Database,
+} from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
 
 const VALUES = [
   {
-    icon: "/sites/vyapar/images/vyh-ic-gst-ready-billing.webp",
-    title: "Built for Bharat",
-    desc: "Designed from the ground up for Indian retail stores, supermarkets, and textile businesses across metros and tier-2/3 towns.",
+    icon: Receipt,
+    title: "GST & Non-GST Ready",
+    desc: "Built for Indian retail stores, supermarkets, and textile businesses with integer-exact CGST, SGST, and IGST calculations.",
   },
   {
-    icon: "/sites/vyapar/images/vyh-ic-work-without-internet.webp",
-    title: "Offline-First Reliability",
-    desc: "Business never stops when the internet drops. Create invoices, track stock, and record payments offline with automatic cloud sync.",
+    icon: Database,
+    title: "Live PostgreSQL Architecture",
+    desc: "All billing counters, branches, and devices stay connected to a central PostgreSQL ledger with CLI backup and restore support.",
   },
   {
-    icon: "/sites/vyapar/images/vyh-ic-secure-ssl-data-protection.webp",
-    title: "Bank-Grade Data Security",
-    desc: "End-to-end encrypted backups, auto-sync across devices, and role-based staff permissions keep your business data safe.",
+    icon: ShieldCheck,
+    title: "Role-Based Access Control",
+    desc: "Five configurable roles (Owner, Manager, Cashier, Accountant, Counter) with branch-scoped permissions and module toggles.",
   },
   {
-    icon: "/sites/vyapar/images/vyh-ic-trusted-by-icai-professionals.webp",
-    title: "CA & Tax Ready",
-    desc: "Accurate GSTR-1, GSTR-2, GSTR-3B, e-Invoicing, and e-Way bills trusted by Chartered Accountants and tax professionals.",
+    icon: FileSpreadsheet,
+    title: "CA-Ready GST Reports",
+    desc: "Built-in GSTR-1 (with 9B credit/debit notes), GSTR-2B ITC reconciliation, and GSTR-3B preparation.",
   },
 ];
 
@@ -43,102 +51,105 @@ export default function AboutUsPage() {
 
           <div className="text-center max-w-[780px] mx-auto space-y-4 mb-12">
             <h1 className="text-[34px] sm:text-[46px] font-extrabold text-[#371024] leading-[1.15] tracking-[-0.02em]">
-              Built for <span className="text-[#904C6B]">Businesses.</span>
+              Built for <span className="text-[#904C6B]">Retailers.</span>
               <br />
-              Built for <span className="text-[#904C6B]">Bharat.</span>
+              Built for <span className="text-[#904C6B]">Growing Stores.</span>
             </h1>
             <p className="text-[15.5px] sm:text-[17px] text-[#551F3A]/85 leading-relaxed">
-              Vyapar simplifies business for millions of Indian MSMEs through easy-to-use digital
-              solutions for GST billing, accounting, inventory, and payments, which save time and
-              let them focus on growing their businesses efficiently.
+              Atriowings Billing Software helps retail shops, supermarkets, textile showrooms, and
+              wholesalers manage GST &amp; non-GST billing, inventory, size/colour variants, and
+              shift reconciliation in one unified platform.
             </p>
           </div>
 
-          {/* Bento Grid inspired by Vyapar About Us */}
+          {/* Bento Grid using genuine Atriowings Billing Software screenshots & verified specs */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
-            {/* Col 1: 1.5 Cr+ Card */}
+            {/* Col 1: Core Architecture Card */}
             <div className="md:col-span-3 flex flex-col justify-end">
               <div className="rounded-3xl bg-gradient-to-br from-[#904C6B] to-[#551F3A] text-white p-7 shadow-[0_12px_30px_rgba(55,16,36,0.18)] flex flex-col justify-between min-h-[260px]">
                 <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center">
-                  <Users className="w-6 h-6 text-[#E9B1C8]" />
+                  <Layers className="w-6 h-6 text-[#E9B1C8]" />
                 </div>
                 <div className="space-y-1.5 mt-8">
-                  <div className="text-[13px] font-medium text-[#E9B1C8]">Trusted By</div>
-                  <div className="text-[36px] font-extrabold leading-none">1.5 Cr+</div>
-                  <div className="text-[14px] text-white/90">Businesses all over India</div>
+                  <div className="text-[13px] font-medium text-[#E9B1C8]">Print Formats</div>
+                  <div className="text-[34px] font-extrabold leading-none">4 Formats</div>
+                  <div className="text-[14px] text-white/90">58mm, 80mm, A4 &amp; A5 Bills</div>
                 </div>
               </div>
             </div>
 
-            {/* Col 2: Retailer + Secure */}
+            {/* Col 2: POS Terminal + Security */}
             <div className="md:col-span-3 flex flex-col gap-5">
               <div className="relative rounded-3xl overflow-hidden border border-[#CC8BA6] bg-[#371024] min-h-[230px] flex-1">
                 <img
-                  src="/sites/vyapar/images/vyh-img-retailers-and-kirana-stores-scaled.webp"
-                  alt="Retailer using Vyapar"
-                  className="w-full h-full object-cover opacity-85"
+                  src="/images/a2z/real/pos-terminal.jpeg"
+                  alt="Atriowings Billing Software POS Terminal"
+                  className="w-full h-full object-cover object-top opacity-85"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#371024]/85 via-transparent to-[#371024]/40 p-5 flex flex-col justify-between">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#371024]/90 via-[#371024]/25 to-[#371024]/45 p-5 flex flex-col justify-between">
                   <span className="inline-block self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-white text-[12px] font-semibold">
-                    Retailer
+                    Counter POS
                   </span>
                   <p className="text-white text-[13.5px] font-medium">
-                    Fast POS &amp; Retail billing in seconds
+                    Fast barcode checkout &amp; split Cash/UPI/Card payments
                   </p>
                 </div>
               </div>
 
               <div className="rounded-3xl bg-[#723351] text-white p-6 flex items-center justify-between gap-4 shadow-md">
                 <div>
-                  <div className="text-[18px] font-bold leading-snug">Secure.</div>
-                  <div className="text-[18px] font-bold leading-snug text-[#E9B1C8]">Reliable.</div>
+                  <div className="text-[18px] font-bold leading-snug">Paise-Exact.</div>
+                  <div className="text-[18px] font-bold leading-snug text-[#E9B1C8]">Auditable.</div>
                 </div>
                 <ShieldCheck className="w-10 h-10 text-[#E9B1C8] shrink-0" />
               </div>
             </div>
 
-            {/* Col 3: 4.8+ Rating + Mobile App */}
+            {/* Col 3: Tax Engine + Mobile Scanner */}
             <div className="md:col-span-3 flex flex-col gap-5">
               <div className="rounded-3xl bg-[#E9B1C8]/45 border border-[#CC8BA6] p-6 text-[#371024] shadow-xs">
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[34px] font-extrabold text-[#371024]">4.8+</span>
-                  <Award className="w-7 h-7 text-[#723351]" />
+                  <span className="text-[30px] font-extrabold text-[#371024]">5 Roles</span>
+                  <ShieldCheck className="w-7 h-7 text-[#723351]" />
                 </div>
-                <div className="text-[14px] font-semibold text-[#551F3A]">Ratings on Playstore</div>
+                <div className="text-[14px] font-semibold text-[#551F3A]">
+                  Owner to Counter Access Control
+                </div>
               </div>
 
-              <div className="rounded-3xl bg-white border border-[#E9B1C8] p-5 flex-1 flex flex-col items-center justify-center shadow-xs">
+              <div className="rounded-3xl bg-white border border-[#E9B1C8] p-4 flex-1 flex flex-col items-center justify-center shadow-xs overflow-hidden">
                 <img
-                  src="/sites/vyapar/images/Phone-Screen-without-buttons-1-867x1024.webp"
-                  alt="Vyapar Mobile App"
-                  className="h-[170px] w-auto object-contain"
+                  src="/images/a2z/real/mobile-scanner.jpeg"
+                  alt="Atriowings Billing Software Mobile App and Scanner"
+                  className="h-[180px] w-auto object-contain rounded-xl"
                 />
               </div>
             </div>
 
-            {/* Col 4: Small Business + 100+ Cities */}
+            {/* Col 4: GST Overview + Multi-Language */}
             <div className="md:col-span-3 flex flex-col gap-5">
               <div className="relative rounded-3xl overflow-hidden border border-[#CC8BA6] bg-[#371024] min-h-[190px]">
                 <img
-                  src="/sites/vyapar/images/vyh-img-accurate-gst-billing-and-invoicing.webp"
-                  alt="Small Business Owner"
-                  className="w-full h-full object-cover opacity-85"
+                  src="/images/a2z/real/gst-overview.jpeg"
+                  alt="Atriowings Billing Software GST Compliance Overview"
+                  className="w-full h-full object-cover object-top opacity-85"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#371024]/85 via-transparent to-[#371024]/40 p-5 flex flex-col justify-between">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#371024]/90 via-[#371024]/25 to-[#371024]/45 p-5 flex flex-col justify-between">
                   <span className="inline-block self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-white text-[12px] font-semibold">
-                    Small Business
+                    GST Compliance
                   </span>
                   <p className="text-white text-[13px] font-medium">
-                    Simplify Everyday Business
+                    GSTR-1, GSTR-2B ITC &amp; GSTR-3B
                   </p>
                 </div>
               </div>
 
               <div className="rounded-3xl bg-[#371024] text-white p-6 flex-1 flex flex-col justify-between shadow-lg">
-                <MapPin className="w-7 h-7 text-[#E9B1C8]" />
+                <Sparkles className="w-7 h-7 text-[#E9B1C8]" />
                 <div className="mt-4">
-                  <div className="text-[14px] text-[#E9B1C8] font-medium">Powering Businesses in</div>
-                  <div className="text-[26px] font-extrabold mt-0.5">100+ Cities</div>
+                  <div className="text-[14px] text-[#E9B1C8] font-medium">Bill &amp; Share In</div>
+                  <div className="text-[24px] font-extrabold mt-0.5">3 Languages</div>
+                  <div className="text-[12.5px] text-white/80 mt-1">English, Tamil &amp; Hindi</div>
                 </div>
               </div>
             </div>
@@ -154,26 +165,26 @@ export default function AboutUsPage() {
               <Sparkles className="w-4 h-4" /> Our Mission
             </span>
             <h2 className="text-[24px] font-extrabold text-[#371024]">
-              Empowering Every Indian Business to Go Digital
+              Making Daily Billing &amp; Stock Control Effortless
             </h2>
             <p className="text-[15px] text-[#551F3A]/85 leading-relaxed">
-              We believe small business owners should spend time growing their business, not
-              struggling with spreadsheets or complex accounting tools. Vyapar puts GST billing,
-              inventory control, and payment tracking into everyone&apos;s hands.
+              Store owners should spend time serving customers and growing margins, not fixing
+              spreadsheet errors. Atriowings Billing Software brings POS checkout, barcode
+              inventory, supplier inwarding, and GST compliance into one clear workflow.
             </p>
           </div>
 
           <div className="rounded-3xl bg-[#551F3A] text-white p-8 space-y-3">
             <span className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-widest text-[#E9B1C8]">
-              <ShieldCheck className="w-4 h-4" /> Our Vision
+              <ShieldCheck className="w-4 h-4" /> Our Architecture
             </span>
             <h2 className="text-[24px] font-extrabold">
-              The Operating System for Small Businesses in Bharat
+              Built for Single Counters &amp; Multi-Branch Chains
             </h2>
             <p className="text-[15px] text-[#E9B1C8]/90 leading-relaxed">
-              From a single-shop retailer to a multi-branch distributor, our vision is to make
-              compliant billing, real-time inventory, and digital payments effortless across 9+
-              Indian languages.
+              From a single retail counter to a multi-branch textile showroom or supermarket, our
+              central PostgreSQL platform keeps Web, Windows Desktop, and Android Mobile counters
+              synchronized with strict role-based permissions.
             </p>
           </div>
         </div>
@@ -184,24 +195,29 @@ export default function AboutUsPage() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-[700px] mx-auto mb-12 space-y-2">
             <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024]">
-              Why 1.5 Cr+ Businesses Trust Vyapar
+              Why Stores Choose Atriowings Billing Software
             </h2>
             <p className="text-[15px] text-[#551F3A]/85">
-              Built with deep understanding of Indian retail, wholesale, and service workflows.
+              Engineered around real retail, supermarket, textile, and wholesale counter workflows.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {VALUES.map((v) => (
-              <div
-                key={v.title}
-                className="bg-white border border-[#E9B1C8] rounded-2xl p-6 shadow-xs hover:border-[#904C6B] transition-colors"
-              >
-                <img src={v.icon} alt={v.title} className="w-12 h-12 object-contain mb-4" />
-                <h3 className="text-[17px] font-bold text-[#371024] mb-2">{v.title}</h3>
-                <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{v.desc}</p>
-              </div>
-            ))}
+            {VALUES.map((v) => {
+              const Icon = v.icon;
+              return (
+                <div
+                  key={v.title}
+                  className="bg-white border border-[#E9B1C8] rounded-2xl p-6 shadow-xs hover:border-[#904C6B] transition-colors"
+                >
+                  <div className="w-12 h-12 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-4">
+                    <Icon className="w-6 h-6" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-[17px] font-bold text-[#371024] mb-2">{v.title}</h3>
+                  <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{v.desc}</p>
+                </div>
+              );
+            })}
           </div>
 
           <div className="mt-12 text-center">
