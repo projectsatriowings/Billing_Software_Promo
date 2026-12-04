@@ -4,12 +4,23 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, Loader2, X } from "lucide-react";
 
+export interface DownloadModalEnquiryContext {
+  selectedPlan?: string;
+  billingPeriod?: string;
+  selectedAddons?: string[];
+}
+
 interface DownloadModalProps {
   initialPhone?: string;
+  enquiryContext?: DownloadModalEnquiryContext;
   onClose: () => void;
 }
 
-export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps) {
+export function DownloadModal({
+  initialPhone = "",
+  enquiryContext,
+  onClose,
+}: DownloadModalProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState(initialPhone);
   const [email, setEmail] = useState("");
@@ -65,6 +76,9 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
           email: email.trim(),
           businessType,
           platform,
+          selectedPlan: enquiryContext?.selectedPlan,
+          billingPeriod: enquiryContext?.billingPeriod,
+          selectedAddons: enquiryContext?.selectedAddons,
           sourcePage: typeof window !== "undefined" ? window.location.pathname : "/",
           website,
           formLoadedAt,
@@ -113,9 +127,34 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
             <h2 className="text-[22px] font-bold text-[#371024] mb-1.5 pr-6">
               Request a Live Demo of Atriowings Billing Software
             </h2>
-            <p className="text-[13.5px] text-[#723351] mb-5">
+            <p className="text-[13.5px] text-[#723351] mb-4">
               Share your details and our team will email or call you back with a live walkthrough.
             </p>
+
+            {(enquiryContext?.selectedPlan ||
+              (enquiryContext?.selectedAddons && enquiryContext.selectedAddons.length > 0)) && (
+              <div className="mb-4 rounded-xl bg-[#FDF8FA] border border-[#E9B1C8] p-3.5 text-[12.5px] text-[#371024] space-y-1.5">
+                {enquiryContext.selectedPlan && (
+                  <div>
+                    <span className="font-semibold text-[#723351]">Plan:</span>{" "}
+                    <strong>{enquiryContext.selectedPlan}</strong>
+                    {enquiryContext.billingPeriod ? ` (${enquiryContext.billingPeriod})` : ""}
+                  </div>
+                )}
+                {enquiryContext.selectedAddons && enquiryContext.selectedAddons.length > 0 && (
+                  <div>
+                    <div className="font-semibold text-[#723351] mb-1">
+                      Selected Add-ons ({enquiryContext.selectedAddons.length}):
+                    </div>
+                    <ul className="list-disc list-inside space-y-0.5 text-[#551F3A]">
+                      {enquiryContext.selectedAddons.map((addon) => (
+                        <li key={addon}>{addon}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            )}
 
             <form onSubmit={handleSubmit} className="space-y-3">
               <div className="hidden" aria-hidden="true">

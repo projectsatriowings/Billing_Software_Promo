@@ -321,7 +321,12 @@ export function PricingClient() {
                       <div className="mt-7 pt-4 space-y-2.5">
                         <button
                           type="button"
-                          onClick={() => openDownload()}
+                          onClick={() =>
+                            openDownload({
+                              selectedPlan: plan.name,
+                              billingPeriod: billingPeriod === "monthly" ? "Monthly" : "Yearly",
+                            })
+                          }
                           className={`w-full py-3.5 rounded-xl font-semibold text-[14.5px] transition-colors cursor-pointer ${
                             isFeatured
                               ? "bg-[#904C6B] hover:bg-[#723351] text-white shadow-[0_6px_18px_rgba(114,51,81,0.25)]"
@@ -477,190 +482,227 @@ export function PricingClient() {
                 </div>
               </div>
 
-              {selectedPlan === "premium" && (
-                <div className="max-w-[920px] mx-auto mb-8 bg-white border border-emerald-200 rounded-2xl p-5 flex items-start gap-3 shadow-xs">
-                  <span className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-emerald-50 text-emerald-700 shrink-0 mt-0.5">
-                    <Check className="w-4.5 h-4.5" aria-hidden="true" />
-                  </span>
-                  <div className="text-[13.5px] text-[#371024]">
-                    <strong>All 12 features are already included in Premium</strong> (along with
-                    unlimited product uploads). No separate paid add-ons are needed.
+              {/* Add-ons Display: Clean Summary for Premium, Compact Table + Summary Bar for Standard/Pro */}
+              {selectedPlan === "premium" ? (
+                <div className="max-w-[820px] mx-auto bg-white border border-[#E9B1C8] rounded-3xl p-8 text-center space-y-4 shadow-xs">
+                  <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">
+                    <Check className="w-6 h-6" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-[21px] font-extrabold text-[#371024]">
+                    All 12 Add-on Features Are Included in Premium
+                  </h3>
+                  <p className="text-[14.5px] text-[#551F3A]/85 max-w-[620px] mx-auto leading-relaxed">
+                    Premium ({formatRupees(activePlan.monthlyPrice)}/mo or{" "}
+                    {formatRupees(activePlan.yearlyPrice)}/yr) includes POS Camera Scanner, Customer
+                    Screen, Wholesale Billing, Photo to Excel (OCR), Stock Insights, Expense
+                    Management, Customer Loyalty, and Unlimited Product Uploads—no separate paid
+                    add-ons needed.
+                  </p>
+                  <div className="pt-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openDownload({
+                          selectedPlan: activePlan.name,
+                          billingPeriod: billingPeriod === "monthly" ? "Monthly" : "Yearly",
+                        })
+                      }
+                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[14.5px] transition-colors cursor-pointer"
+                    >
+                      <span>Start 7-Day Free Trial</span>
+                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="max-w-[1040px] mx-auto space-y-6">
+                  {/* Compact Add-on Pricing Table */}
+                  <div className="overflow-x-auto rounded-2xl border border-[#E9B1C8] bg-white shadow-xs">
+                    <table className="w-full min-w-[720px] text-left border-collapse">
+                      <thead>
+                        <tr className="bg-[#371024] text-white text-[13px] font-bold uppercase tracking-wider">
+                          <th className="py-3.5 px-5 w-[42%]">Add-on Feature</th>
+                          <th className="py-3.5 px-4 w-[24%]">Usage / Allowance</th>
+                          <th className="py-3.5 px-4 text-right w-[18%]">
+                            {billingPeriod === "monthly" ? "Monthly Price" : "Yearly Price"}
+                          </th>
+                          <th className="py-3.5 px-5 text-right w-[16%]">Select</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#E9B1C8]/60 text-[13.5px]">
+                        {ADDON_CATALOGUE.map((addon) => {
+                          const isIncluded = addon.includedInPlans.includes(selectedPlan);
+                          const isSelected = !isIncluded && selectedAddonIds.includes(addon.id);
+                          const activeAddonPrice =
+                            billingPeriod === "monthly" ? addon.monthlyPrice : addon.yearlyPrice;
+                          const periodLabel = billingPeriod === "monthly" ? "/mo" : "/yr";
+
+                          return (
+                            <tr
+                              key={addon.id}
+                              onClick={() => !isIncluded && toggleAddon(addon)}
+                              className={`transition-colors ${
+                                isIncluded
+                                  ? "bg-[#FDF8FA]/50"
+                                  : isSelected
+                                  ? "bg-[#F9EEF3]/80 cursor-pointer"
+                                  : "hover:bg-[#FDF8FA] cursor-pointer"
+                              }`}
+                            >
+                              <td className="py-3.5 px-5">
+                                <div className="flex items-start gap-3">
+                                  <span
+                                    className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 mt-0.5 ${
+                                      isSelected
+                                        ? "bg-[#904C6B] text-white"
+                                        : "bg-[#E9B1C8]/30 text-[#904C6B]"
+                                    }`}
+                                  >
+                                    <AddonIcon iconKey={addon.iconKey} />
+                                  </span>
+                                  <div>
+                                    <div className="font-bold text-[#371024]">{addon.name}</div>
+                                    <div className="text-[12px] text-[#551F3A]/80 leading-snug mt-0.5">
+                                      {addon.description}
+                                    </div>
+                                  </div>
+                                </div>
+                              </td>
+
+                              <td className="py-3.5 px-4 text-[12.5px] text-[#551F3A]">
+                                <div>{addon.usageCondition}</div>
+                                {addon.extraUsagePolicy && (
+                                  <div className="text-[11px] text-[#723351] mt-0.5">
+                                    {addon.extraUsagePolicy}
+                                  </div>
+                                )}
+                              </td>
+
+                              <td className="py-3.5 px-4 text-right tabular-nums">
+                                <div className="font-extrabold text-[#371024] text-[15px]">
+                                  {formatRupees(activeAddonPrice)}
+                                  <span className="text-[11.5px] font-medium text-[#723351]">
+                                    {periodLabel}
+                                  </span>
+                                </div>
+                                <div className="text-[11px] text-[#723351]/85">
+                                  {billingPeriod === "monthly"
+                                    ? `${formatRupees(addon.yearlyPrice)}/yr`
+                                    : `${formatRupees(addon.monthlyPrice)}/mo`}
+                                </div>
+                              </td>
+
+                              <td className="py-3.5 px-5 text-right">
+                                {isIncluded ? (
+                                  <span className="inline-flex items-center gap-1 text-[12px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full whitespace-nowrap">
+                                    <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                                    <span>Included</span>
+                                  </span>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={(e) => {
+                                      e.stopPropagation();
+                                      toggleAddon(addon);
+                                    }}
+                                    aria-pressed={isSelected}
+                                    className={`px-3.5 py-1.5 rounded-lg text-[12.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                                      isSelected
+                                        ? "bg-[#904C6B] text-white"
+                                        : "border border-[#CC8BA6] text-[#371024] bg-white hover:border-[#904C6B]"
+                                    }`}
+                                  >
+                                    {isSelected ? "Added ✓" : "+ Add"}
+                                  </button>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  </div>
+
+                  {/* Clean Horizontal Estimate Bar */}
+                  <div className="bg-white border-2 border-[#904C6B] rounded-2xl p-5 sm:p-6 shadow-xs space-y-4">
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                      <div className="flex flex-wrap items-center gap-6 sm:gap-10">
+                        <div>
+                          <div className="text-[11.5px] font-bold uppercase tracking-wider text-[#723351]">
+                            Base Plan ({activePlan.name})
+                          </div>
+                          <div className="text-[22px] font-extrabold text-[#371024] tabular-nums">
+                            {formatRupees(basePlanPrice)}
+                            <span className="text-[13px] font-medium text-[#723351]">
+                              {billingPeriod === "monthly" ? "/mo" : "/yr"}
+                            </span>
+                          </div>
+                        </div>
+
+                        <div className="h-10 w-px bg-[#E9B1C8] hidden sm:block" aria-hidden="true" />
+
+                        <div>
+                          <div className="text-[11.5px] font-bold uppercase tracking-wider text-[#723351]">
+                            Estimated Add-ons ({selectedAddons.length} selected)
+                          </div>
+                          <div className="text-[22px] font-extrabold text-[#904C6B] tabular-nums">
+                            {formatRupees(addonsEstimatedTotal)}
+                            <span className="text-[13px] font-medium text-[#723351]">
+                              {billingPeriod === "monthly" ? "/mo" : "/yr"}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          openDownload({
+                            selectedPlan: activePlan.name,
+                            billingPeriod: billingPeriod === "monthly" ? "Monthly" : "Yearly",
+                            selectedAddons: selectedAddons.map(
+                              (addon) =>
+                                `${addon.name} (${formatRupees(
+                                  billingPeriod === "monthly"
+                                    ? addon.monthlyPrice
+                                    : addon.yearlyPrice
+                                )}${billingPeriod === "monthly" ? "/mo" : "/yr"} - ${
+                                  addon.usageCondition
+                                })`
+                            ),
+                          })
+                        }
+                        className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[14.5px] shadow-[0_6px_18px_rgba(114,51,81,0.25)] transition-colors cursor-pointer shrink-0"
+                      >
+                        <span>Enquire About Add-ons</span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    </div>
+
+                    {selectedAddons.length > 0 && (
+                      <div className="pt-3 border-t border-[#E9B1C8]/60 flex flex-wrap gap-2">
+                        {selectedAddons.map((addon) => (
+                          <span
+                            key={addon.id}
+                            className="inline-flex items-center gap-1.5 text-[12px] font-semibold bg-[#F9EEF3] text-[#371024] border border-[#E9B1C8] px-3 py-1 rounded-full"
+                          >
+                            <span>{addon.name}</span>
+                            <span className="text-[#904C6B]">
+                              (
+                              {formatRupees(
+                                billingPeriod === "monthly" ? addon.monthlyPrice : addon.yearlyPrice
+                              )}
+                              )
+                            </span>
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <p className="text-[12px] text-[#723351]">{PRICING_TAX_NOTE}</p>
                   </div>
                 </div>
               )}
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {ADDON_CATALOGUE.map((addon) => {
-                  const isIncluded = addon.includedInPlans.includes(selectedPlan);
-                  const isSelected = !isIncluded && selectedAddonIds.includes(addon.id);
-                  const activeAddonPrice =
-                    billingPeriod === "monthly" ? addon.monthlyPrice : addon.yearlyPrice;
-                  const periodLabel = billingPeriod === "monthly" ? "/month" : "/year";
-
-                  return (
-                    <div
-                      key={addon.id}
-                      className={`bg-white border rounded-2xl p-5 flex flex-col justify-between gap-4 shadow-xs transition-colors ${
-                        isSelected
-                          ? "border-2 border-[#904C6B] bg-[#FDF8FA]/40"
-                          : "border-[#E9B1C8] hover:border-[#904C6B]"
-                      }`}
-                    >
-                      <div className="space-y-3">
-                        <div className="flex items-start justify-between gap-3">
-                          <span className="w-10 h-10 rounded-xl bg-[#E9B1C8]/35 text-[#904C6B] flex items-center justify-center shrink-0">
-                            <AddonIcon iconKey={addon.iconKey} />
-                          </span>
-                          <span
-                            className={`text-[11px] font-bold uppercase tracking-wide px-2.5 py-0.5 rounded-full border ${
-                              isIncluded
-                                ? "bg-emerald-50 text-emerald-800 border-emerald-200"
-                                : "bg-[#F9EEF3] text-[#723351] border-[#E9B1C8]"
-                            }`}
-                          >
-                            {isIncluded
-                              ? `Included in ${activePlan.name}`
-                              : "Available Add-on"}
-                          </span>
-                        </div>
-
-                        <div>
-                          <h3 className="text-[16px] font-bold text-[#371024]">{addon.name}</h3>
-                          <p className="text-[13px] text-[#551F3A]/85 mt-1 leading-relaxed">
-                            {addon.description}
-                          </p>
-                        </div>
-
-                        {/* Pricing & Eligible Plans */}
-                        <div className="rounded-xl bg-[#FDF8FA] border border-[#E9B1C8]/70 p-3 space-y-1.5">
-                          <div className="flex items-baseline justify-between gap-2">
-                            <span className="text-[18px] font-extrabold text-[#371024] tabular-nums">
-                              {formatRupees(activeAddonPrice)}
-                              <span className="text-[12px] font-medium text-[#723351]">
-                                {periodLabel}
-                              </span>
-                            </span>
-                            <span className="text-[11.5px] text-[#723351] tabular-nums">
-                              {billingPeriod === "monthly"
-                                ? `${formatRupees(addon.yearlyPrice)}/year`
-                                : `${formatRupees(addon.monthlyPrice)}/month`}
-                            </span>
-                          </div>
-                          <div className="text-[11.5px] text-[#551F3A]">
-                            <strong>Usage:</strong> {addon.usageCondition}
-                          </div>
-                          {addon.extraUsagePolicy && (
-                            <div className="text-[11px] text-[#723351]">{addon.extraUsagePolicy}</div>
-                          )}
-                          <div className="text-[11px] text-[#723351]">
-                            Eligible:{" "}
-                            {addon.eligiblePlans
-                              .map((p) => (p === "standard" ? "Standard" : "Pro"))
-                              .join(" & ")}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="pt-2 flex items-center justify-between gap-2">
-                        {isIncluded ? (
-                          <span className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-emerald-800">
-                            <Check className="w-4 h-4" aria-hidden="true" />
-                            <span>Included in {activePlan.name}</span>
-                          </span>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => toggleAddon(addon)}
-                            className={`w-full py-2.5 px-4 rounded-xl text-[13px] font-semibold transition-colors cursor-pointer ${
-                              isSelected
-                                ? "bg-[#904C6B] hover:bg-[#723351] text-white"
-                                : "border border-[#CC8BA6] text-[#371024] hover:border-[#904C6B] hover:bg-[#F9EEF3]"
-                            }`}
-                          >
-                            {isSelected ? "Selected ✓ (Remove)" : "Select Add-on"}
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Separate Estimated Add-on Total + Enquiry CTA */}
-              <div className="max-w-[920px] mx-auto mt-8 bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-7 shadow-xs space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E9B1C8]/60">
-                  <div>
-                    <div className="text-[12px] font-bold uppercase tracking-wider text-[#904C6B]">
-                      Estimate Summary ({activePlan.name} ·{" "}
-                      {billingPeriod === "monthly" ? "Monthly" : "Yearly"})
-                    </div>
-                    <h3 className="text-[19px] font-extrabold text-[#371024] mt-0.5">
-                      Subscription &amp; Add-on Estimate
-                    </h3>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => openDownload()}
-                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[14.5px] shadow-[0_6px_18px_rgba(114,51,81,0.25)] transition-colors cursor-pointer shrink-0"
-                  >
-                    <span>Enquire About Add-ons</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </button>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="rounded-2xl bg-[#FDF8FA] border border-[#E9B1C8] p-4">
-                    <div className="text-[12.5px] font-semibold text-[#723351]">
-                      Base Subscription ({activePlan.name})
-                    </div>
-                    <div className="text-[24px] font-extrabold text-[#371024] tabular-nums mt-0.5">
-                      {formatRupees(basePlanPrice)}
-                      <span className="text-[13px] font-medium text-[#723351]">
-                        {billingPeriod === "monthly" ? "/month" : "/year"}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="rounded-2xl bg-[#FDF8FA] border border-[#E9B1C8] p-4">
-                    <div className="text-[12.5px] font-semibold text-[#723351]">
-                      Estimated Add-ons Total ({selectedAddons.length} selected)
-                    </div>
-                    <div className="text-[24px] font-extrabold text-[#904C6B] tabular-nums mt-0.5">
-                      {formatRupees(addonsEstimatedTotal)}
-                      <span className="text-[13px] font-medium text-[#723351]">
-                        {billingPeriod === "monthly" ? "/month" : "/year"}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-
-                {selectedAddons.length > 0 && (
-                  <div className="space-y-2 pt-1">
-                    <div className="text-[12.5px] font-bold text-[#371024]">Selected Add-ons:</div>
-                    <ul className="space-y-1.5 text-[13px] text-[#551F3A]">
-                      {selectedAddons.map((addon) => (
-                        <li
-                          key={addon.id}
-                          className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#FDF8FA] px-3.5 py-2 border border-[#E9B1C8]/60"
-                        >
-                          <span>
-                            <strong>{addon.name}</strong> &middot;{" "}
-                            <span className="text-[#723351]">{addon.usageCondition}</span>
-                          </span>
-                          <span className="font-bold text-[#371024] tabular-nums">
-                            {formatRupees(
-                              billingPeriod === "monthly" ? addon.monthlyPrice : addon.yearlyPrice
-                            )}
-                            {billingPeriod === "monthly" ? "/mo" : "/yr"}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                <p className="text-[12px] text-[#723351]">{PRICING_TAX_NOTE}</p>
-              </div>
             </div>
           </section>
 
