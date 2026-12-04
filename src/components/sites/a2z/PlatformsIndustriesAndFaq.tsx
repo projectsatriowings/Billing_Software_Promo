@@ -249,11 +249,11 @@ export function A2ZFooter() {
         <div className="flex flex-wrap items-center justify-between gap-6 pb-7 mb-7 border-b border-[#723351]">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2.5 shrink-0">
-              <span className="rounded-xl bg-white px-3.5 py-1.5 flex items-center justify-center shrink-0">
+              <span className="rounded-xl bg-white px-4 py-2 flex items-center justify-center shrink-0">
                 <img
                   src="/images/a2z/atriowings-logo.png"
                   alt="Atriowings Billing Software"
-                  className="h-12 sm:h-14 w-auto object-contain"
+                  className="h-10 sm:h-12 w-auto object-contain"
                 />
               </span>
             </div>

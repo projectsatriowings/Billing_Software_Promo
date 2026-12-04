@@ -100,7 +100,7 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#E9B1C8] shadow-[0_2px_10px_rgba(55,16,36,0.06)] print:hidden">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 h-[76px] sm:h-[84px] flex items-center justify-between gap-4">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] sm:h-[78px] flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link
           href="/"
@@ -111,7 +111,7 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
           <img
             src="/images/a2z/atriowings-logo.png"
             alt="Atriowings Billing Software"
-            className="h-14 sm:h-16 w-auto object-contain"
+            className="h-11 sm:h-12 w-auto object-contain"
           />
         </Link>
 
