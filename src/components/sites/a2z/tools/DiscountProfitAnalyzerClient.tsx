@@ -59,7 +59,6 @@ function formatCalculationDate(date: Date): string {
 
 export function DiscountProfitAnalyzerClient() {
   const [form, setForm] = useState<DiscountProfitFormValues>(INITIAL_FORM);
-  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const clientDateLabel = useSyncExternalStore(
@@ -362,6 +361,62 @@ export function DiscountProfitAnalyzerClient() {
                       )}
                     </div>
                   </div>
+
+                  {/* Optional Product Name & Quantity */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-5 mt-5 border-t border-[#E9B1C8]/50">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="productName"
+                        className="block text-[14px] font-semibold text-[#371024]"
+                      >
+                        Product Name{" "}
+                        <span className="text-[12.5px] font-normal text-[#723351]">(Optional)</span>
+                      </label>
+                      <input
+                        id="productName"
+                        name="productName"
+                        type="text"
+                        value={form.productName}
+                        onChange={(e) => updateField("productName", e.target.value)}
+                        placeholder="e.g., Cotton Shirt"
+                        className="w-full px-4 py-2.5 rounded-xl border border-[#CC8BA6] text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="quantity"
+                        className="block text-[14px] font-semibold text-[#371024]"
+                      >
+                        Quantity{" "}
+                        <span className="text-[12.5px] font-normal text-[#723351]">
+                          (Optional, defaults to 1)
+                        </span>
+                      </label>
+                      <input
+                        id="quantity"
+                        name="quantity"
+                        type="number"
+                        inputMode="numeric"
+                        min="1"
+                        step="1"
+                        value={form.quantity}
+                        onChange={(e) => updateField("quantity", e.target.value)}
+                        placeholder="1"
+                        aria-invalid={Boolean(errors.quantity)}
+                        className={`w-full px-4 py-2.5 rounded-xl border text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none focus:ring-2 ${
+                          errors.quantity
+                            ? "border-red-500 focus:border-red-600 focus:ring-red-500/20"
+                            : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
+                        }`}
+                      />
+                      {errors.quantity && (
+                        <p role="alert" className="text-[12.5px] text-red-700 font-medium">
+                          {errors.quantity}
+                        </p>
+                      )}
+                    </div>
+                  </div>
                 </div>
 
                 {/* Live Instant Results */}
@@ -495,111 +550,13 @@ export function DiscountProfitAnalyzerClient() {
                   </div>
                 )}
 
-                {/* Collapsible Advanced Settings & Full Breakdown */}
-                <div className="bg-white border border-[#E9B1C8] rounded-3xl shadow-[0_10px_28px_-8px_rgba(55,16,36,0.06)] overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setAdvancedOpen((prev) => !prev)}
-                    aria-expanded={advancedOpen}
-                    className="w-full px-6 sm:px-8 py-5 flex items-center justify-between gap-4 text-left hover:bg-[#FDF8FA] transition-colors cursor-pointer"
-                  >
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-[18px] font-bold text-[#371024]">
-                          Advanced Settings &amp; Full Comparison
-                        </span>
-                        <span className="text-[12px] font-semibold text-[#723351] bg-[#F9EEF3] border border-[#E9B1C8] px-2.5 py-0.5 rounded-full">
-                          Optional
-                        </span>
-                      </div>
-                      <p className="text-[13px] text-[#723351] mt-0.5">
-                        Add product name, quantity, compare discount slabs, or download a PDF report.
-                      </p>
-                    </div>
-                    <span
-                      className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                        advancedOpen
-                          ? "bg-[#904C6B] text-white rotate-180"
-                          : "bg-[#E9B1C8]/30 text-[#904C6B]"
-                      }`}
-                    >
-                      <ChevronDown className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                  </button>
-
-                  {advancedOpen && (
-                    <div className="px-6 sm:px-8 pb-8 pt-6 border-t border-[#E9B1C8]/70 space-y-6 bg-[#FDF8FA]/40">
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 bg-white border border-[#E9B1C8] rounded-2xl p-5">
-                        <div className="space-y-1.5">
-                          <label
-                            htmlFor="productName"
-                            className="block text-[14px] font-semibold text-[#371024]"
-                          >
-                            Product Name{" "}
-                            <span className="text-[12.5px] font-normal text-[#723351]">
-                              (Optional)
-                            </span>
-                          </label>
-                          <input
-                            id="productName"
-                            name="productName"
-                            type="text"
-                            value={form.productName}
-                            onChange={(e) => updateField("productName", e.target.value)}
-                            placeholder="e.g., Cotton Shirt"
-                            className="w-full px-4 py-2.5 rounded-xl border border-[#CC8BA6] text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
-                          />
-                        </div>
-
-                        <div className="space-y-1.5">
-                          <label
-                            htmlFor="quantity"
-                            className="block text-[14px] font-semibold text-[#371024]"
-                          >
-                            Quantity{" "}
-                            <span className="text-[12.5px] font-normal text-[#723351]">
-                              (Optional, defaults to 1)
-                            </span>
-                          </label>
-                          <input
-                            id="quantity"
-                            name="quantity"
-                            type="number"
-                            inputMode="numeric"
-                            min="1"
-                            step="1"
-                            value={form.quantity}
-                            onChange={(e) => updateField("quantity", e.target.value)}
-                            placeholder="1"
-                            aria-invalid={Boolean(errors.quantity)}
-                            className={`w-full px-4 py-2.5 rounded-xl border text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none focus:ring-2 ${
-                              errors.quantity
-                                ? "border-red-500 focus:border-red-600 focus:ring-red-500/20"
-                                : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
-                            }`}
-                          />
-                          {errors.quantity && (
-                            <p role="alert" className="text-[12.5px] text-red-700 font-medium">
-                              {errors.quantity}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      {result ? (
-                        <DiscountProfitResults
-                          result={result}
-                          calculationDate={clientDateLabel || formatCalculationDate(new Date())}
-                        />
-                      ) : (
-                        <p className="text-[13.5px] text-[#723351] bg-white border border-[#E9B1C8] rounded-2xl p-5">
-                          Enter Purchase Cost, Selling Price, and Discount above to view the full
-                          maximum-discount analysis, slab comparison table, and PDF export.
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
+                {/* Full Comparison Table, Max Discount & PDF Export */}
+                {result && (
+                  <DiscountProfitResults
+                    result={result}
+                    calculationDate={clientDateLabel || formatCalculationDate(new Date())}
+                  />
+                )}
               </div>
             </div>
           </section>
