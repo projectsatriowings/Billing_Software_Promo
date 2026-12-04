@@ -14,11 +14,7 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
   const [email, setEmail] = useState("");
   const [businessType, setBusinessType] = useState<"Retail" | "Supermarket" | "Textile">("Retail");
   const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(["Windows Desktop"]);
-  const [customPlatform, setCustomPlatform] = useState("");
-  const platformSummary = [
-    ...selectedPlatforms,
-    ...(customPlatform.trim() ? [customPlatform.trim()] : []),
-  ].join(", ");
+  const platformSummary = selectedPlatforms.join(", ");
   const [error, setError] = useState("");
   const [sending, setSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -46,7 +42,7 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
     }
 
     if (!platformSummary) {
-      setError("Please select or enter at least one preferred platform.");
+      setError("Please select at least one preferred platform.");
       return;
     }
     const platform = platformSummary;
@@ -208,13 +204,6 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
                     );
                   })}
                 </div>
-                <input
-                  type="text"
-                  value={customPlatform}
-                  onChange={(e) => setCustomPlatform(e.target.value)}
-                  placeholder="Other platform / device (optional, e.g. Mac, Android Tablet)"
-                  className="mt-2 w-full px-3.5 py-2 rounded-xl border border-[#CC8BA6] text-[13px] outline-none text-[#371024] placeholder:text-[#AE6987] focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
-                />
               </div>
 
               {error && (
