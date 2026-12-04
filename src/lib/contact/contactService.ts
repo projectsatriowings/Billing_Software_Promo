@@ -13,6 +13,9 @@ export interface ContactPayload {
   businessType?: string;
   city?: string;
   message?: string;
+  selectedPlan?: string;
+  billingPeriod?: string;
+  selectedAddons?: string[];
   sourcePage?: string;
   website?: string; // Honeypot field (should remain empty for humans)
   formLoadedAt?: number; // Epoch ms when the form mounted
@@ -289,6 +292,14 @@ export async function processContactSubmission(
   const businessType = cleanField(body.businessType, 80);
   const city = cleanField(body.city, 120);
   const message = cleanMultilineField(body.message, 2000);
+  const selectedPlan = cleanField(body.selectedPlan, 80);
+  const billingPeriod = cleanField(body.billingPeriod, 40);
+  const selectedAddons = Array.isArray(body.selectedAddons)
+    ? body.selectedAddons
+        .map((item) => cleanField(item, 140))
+        .filter(Boolean)
+        .slice(0, 20)
+    : [];
   const sourcePage = normalizeSourcePage(body.sourcePage);
 
   if (phoneDigits.length < 10 && !email) {
@@ -372,9 +383,14 @@ export async function processContactSubmission(
       : "Demo Request";
 
   const subjectTarget = name || (phoneDigits ? `+91 ${phoneDigits}` : email);
+  const hasAddons = selectedAddons.length > 0;
   const subject =
     type === "demo"
-      ? "New Atriowings Billing Software — Demo Request"
+      ? hasAddons
+        ? `New Atriowings Billing Software — Plan & Add-ons Enquiry (${selectedPlan || "Custom"})`
+        : selectedPlan
+        ? `New Atriowings Billing Software — ${selectedPlan} Demo / Trial Request`
+        : "New Atriowings Billing Software — Demo Request"
       : `Atriowings Billing Software — ${subjectPrefix} (${subjectTarget})`;
 
   const submittedAt = new Date(now).toISOString();
@@ -385,6 +401,11 @@ export async function processContactSubmission(
     ...(email ? [{ label: "Email Address", value: email }] : []),
     ...(businessType ? [{ label: "Business Category", value: businessType }] : []),
     ...(platform ? [{ label: "Preferred Platform", value: platform }] : []),
+    ...(selectedPlan ? [{ label: "Selected Plan", value: selectedPlan }] : []),
+    ...(billingPeriod ? [{ label: "Billing Period", value: billingPeriod }] : []),
+    ...(selectedAddons.length > 0
+      ? [{ label: "Selected Add-ons", value: selectedAddons.join("\n") }]
+      : []),
     ...(city ? [{ label: "City / Location", value: city }] : []),
     ...(message ? [{ label: "Additional Message", value: message }] : []),
     { label: "Source Page", value: sourcePage },

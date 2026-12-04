@@ -322,6 +322,19 @@ export function SmartReorderClient() {
                       </div>
                     </div>
                     <div className="flex flex-wrap items-center gap-2">
+                      {result && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            document
+                              .querySelector("[data-tool-results]")
+                              ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                          }
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white text-[12.5px] font-semibold transition-colors cursor-pointer"
+                        >
+                          <span>View Result &darr;</span>
+                        </button>
+                      )}
                       <button
                         type="button"
                         onClick={handleLoadSample}
@@ -393,7 +406,8 @@ export function SmartReorderClient() {
                 {/* Live Instant Reorder Summary */}
                 {result && (
                   <div
-                    className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5"
+                    data-tool-results
+                    className="scroll-mt-24 bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5"
                     aria-live="polite"
                   >
                     {(() => {
@@ -856,12 +870,6 @@ export function SmartReorderClient() {
                       className="hover:text-white underline underline-offset-4"
                     >
                       Barcode &amp; Product Label Studio
-                    </Link>
-                    <Link
-                      href="/tools/daily-cash-upi-reconciliation"
-                      className="hover:text-white underline underline-offset-4"
-                    >
-                      Daily Cash &amp; UPI Reconciliation
                     </Link>
                   </div>
                 </div>
