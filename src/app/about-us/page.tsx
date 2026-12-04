@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   ShieldCheck,
   Sparkles,
-  Layers,
   Receipt,
   FileSpreadsheet,
   ArrowRight,
@@ -38,8 +37,8 @@ const VALUES = [
 export default function AboutUsPage() {
   return (
     <PageShell>
-      {/* Breadcrumb + Hero */}
-      <section className="w-full bg-gradient-to-b from-[#E9B1C8]/30 via-[#E9B1C8]/10 to-white pt-6 pb-14 md:pb-20">
+      {/* Breadcrumb + Editorial Hero */}
+      <section className="w-full bg-gradient-to-b from-[#F9EEF3]/75 via-white to-white pt-8 pb-14 md:pb-20">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-[13px] text-[#723351] mb-8 flex items-center gap-2">
             <Link href="/" className="hover:underline font-medium">
@@ -49,139 +48,131 @@ export default function AboutUsPage() {
             <span className="font-semibold text-[#371024]">About Us</span>
           </div>
 
-          <div className="text-center max-w-[780px] mx-auto space-y-4 mb-12">
-            <h1 className="text-[34px] sm:text-[46px] font-extrabold text-[#371024] leading-[1.15] tracking-[-0.02em]">
-              Built for <span className="text-[#904C6B]">Retailers.</span>
-              <br />
-              Built for <span className="text-[#904C6B]">Growing Stores.</span>
-            </h1>
-            <p className="text-[15.5px] sm:text-[17px] text-[#551F3A]/85 leading-relaxed">
-              Atriowings Billing Software helps retail shops, supermarkets, textile showrooms, and
-              wholesalers manage GST &amp; non-GST billing, inventory, size/colour variants, and
-              shift reconciliation in one unified platform.
-            </p>
-          </div>
-
-          {/* Bento Grid using genuine Atriowings Billing Software screenshots & verified specs */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
-            {/* Col 1: Core Architecture Card */}
-            <div className="md:col-span-3 flex flex-col justify-end">
-              <div className="rounded-3xl bg-gradient-to-br from-[#904C6B] to-[#551F3A] text-white p-7 shadow-[0_12px_30px_rgba(55,16,36,0.18)] flex flex-col justify-between min-h-[260px]">
-                <div className="w-11 h-11 rounded-xl bg-white/15 flex items-center justify-center">
-                  <Layers className="w-6 h-6 text-[#E9B1C8]" />
-                </div>
-                <div className="space-y-1.5 mt-8">
-                  <div className="text-[13px] font-medium text-[#E9B1C8]">Print Formats</div>
-                  <div className="text-[34px] font-extrabold leading-none">4 Formats</div>
-                  <div className="text-[14px] text-white/90">58mm, 80mm, A4 &amp; A5 Bills</div>
-                </div>
-              </div>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end pb-12 border-b border-[#E9B1C8]/80">
+            <div className="lg:col-span-7 space-y-4">
+              <h1 className="text-[34px] sm:text-[46px] font-extrabold text-[#371024] leading-[1.12] tracking-[-0.025em]">
+                Built for <span className="text-[#904C6B]">Retailers.</span>
+                <br />
+                Built for <span className="text-[#904C6B]">Growing Stores.</span>
+              </h1>
+              <p className="text-[15.5px] sm:text-[17px] text-[#551F3A]/85 leading-[1.7] max-w-[650px]">
+                Atriowings Billing Software helps retail shops, supermarkets, textile showrooms, and
+                wholesalers manage GST &amp; non-GST billing, inventory, size/colour variants, and
+                shift reconciliation in one unified platform.
+              </p>
             </div>
 
-            {/* Col 2: POS Terminal + Security */}
-            <div className="md:col-span-3 flex flex-col gap-5">
-              <div className="relative rounded-3xl overflow-hidden border border-[#CC8BA6] bg-[#371024] min-h-[230px] flex-1">
-                <img
-                  src="/images/a2z/real/pos-terminal.jpeg"
-                  alt="Atriowings Billing Software POS Terminal"
-                  className="w-full h-full object-cover object-top opacity-85"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#371024]/90 via-[#371024]/25 to-[#371024]/45 p-5 flex flex-col justify-between">
-                  <span className="inline-block self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-white text-[12px] font-semibold">
-                    Counter POS
-                  </span>
-                  <p className="text-white text-[13.5px] font-medium">
-                    Fast barcode checkout &amp; split Cash/UPI/Card payments
-                  </p>
+            {/* Typography-Led Specifications Strip (No Stat Cards) */}
+            <div className="lg:col-span-5 grid grid-cols-3 divide-x divide-[#E9B1C8] border-t lg:border-t-0 pt-6 lg:pt-0">
+              <div className="pr-4">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#904C6B]">
+                  Print Formats
+                </div>
+                <div className="text-[24px] sm:text-[28px] font-extrabold text-[#371024] mt-1">
+                  4 Formats
+                </div>
+                <div className="text-[12px] text-[#551F3A]/80 mt-0.5">
+                  58mm, 80mm, A4 &amp; A5 Bills
                 </div>
               </div>
-
-              <div className="rounded-3xl bg-[#723351] text-white p-6 flex items-center justify-between gap-4 shadow-md">
-                <div>
-                  <div className="text-[18px] font-bold leading-snug">Paise-Exact.</div>
-                  <div className="text-[18px] font-bold leading-snug text-[#E9B1C8]">Auditable.</div>
+              <div className="px-4">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#904C6B]">
+                  Access Control
                 </div>
-                <ShieldCheck className="w-10 h-10 text-[#E9B1C8] shrink-0" />
-              </div>
-            </div>
-
-            {/* Col 3: Tax Engine + Mobile Scanner */}
-            <div className="md:col-span-3 flex flex-col gap-5">
-              <div className="rounded-3xl bg-[#E9B1C8]/45 border border-[#CC8BA6] p-6 text-[#371024] shadow-xs">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-[30px] font-extrabold text-[#371024]">5 Roles</span>
-                  <ShieldCheck className="w-7 h-7 text-[#723351]" />
+                <div className="text-[24px] sm:text-[28px] font-extrabold text-[#371024] mt-1">
+                  5 Roles
                 </div>
-                <div className="text-[14px] font-semibold text-[#551F3A]">
+                <div className="text-[12px] text-[#551F3A]/80 mt-0.5">
                   Owner to Counter Access Control
                 </div>
               </div>
+              <div className="pl-4">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#904C6B]">
+                  Bill &amp; Share In
+                </div>
+                <div className="text-[24px] sm:text-[28px] font-extrabold text-[#371024] mt-1">
+                  3 Languages
+                </div>
+                <div className="text-[12px] text-[#551F3A]/80 mt-0.5">
+                  English, Tamil &amp; Hindi
+                </div>
+              </div>
+            </div>
+          </div>
 
-              <div className="rounded-3xl bg-white border border-[#E9B1C8] p-4 flex-1 flex flex-col items-center justify-center shadow-xs overflow-hidden">
+          {/* Product Visuals Gallery Strip */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-10 items-center">
+            <div className="lg:col-span-6 space-y-2.5">
+              <div className="rounded-xl overflow-hidden border border-[#CC8BA6]/75 shadow-[0_20px_50px_-14px_rgba(55,16,36,0.2)]">
                 <img
-                  src="/images/a2z/real/mobile-scanner.jpeg"
-                  alt="Atriowings Billing Software Mobile App and Scanner"
-                  className="h-[180px] w-auto object-contain rounded-xl"
+                  src="/images/a2z/real/pos-terminal.jpeg"
+                  alt="Atriowings Billing Software POS Terminal"
+                  className="w-full h-auto block object-cover object-top"
                 />
+              </div>
+              <div className="flex items-center justify-between text-[13px] pt-1">
+                <span className="font-bold text-[#371024]">Counter POS</span>
+                <span className="text-[#551F3A]/80">
+                  Fast barcode checkout &amp; split Cash/UPI/Card payments
+                </span>
               </div>
             </div>
 
-            {/* Col 4: GST Overview + Multi-Language */}
-            <div className="md:col-span-3 flex flex-col gap-5">
-              <div className="relative rounded-3xl overflow-hidden border border-[#CC8BA6] bg-[#371024] min-h-[190px]">
+            <div className="lg:col-span-4 space-y-2.5">
+              <div className="rounded-xl overflow-hidden border border-[#CC8BA6]/75 shadow-[0_18px_40px_-14px_rgba(55,16,36,0.16)]">
                 <img
                   src="/images/a2z/real/gst-overview.jpeg"
                   alt="Atriowings Billing Software GST Compliance Overview"
-                  className="w-full h-full object-cover object-top opacity-85"
+                  className="w-full h-auto block object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#371024]/90 via-[#371024]/25 to-[#371024]/45 p-5 flex flex-col justify-between">
-                  <span className="inline-block self-start px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-white text-[12px] font-semibold">
-                    GST Compliance
-                  </span>
-                  <p className="text-white text-[13px] font-medium">
-                    GSTR-1, GSTR-2B ITC &amp; GSTR-3B
-                  </p>
-                </div>
               </div>
+              <div className="flex items-center justify-between text-[13px] pt-1">
+                <span className="font-bold text-[#371024]">GST Compliance</span>
+                <span className="text-[#551F3A]/80">GSTR-1, GSTR-2B ITC &amp; GSTR-3B</span>
+              </div>
+            </div>
 
-              <div className="rounded-3xl bg-[#371024] text-white p-6 flex-1 flex flex-col justify-between shadow-lg">
-                <Sparkles className="w-7 h-7 text-[#E9B1C8]" />
-                <div className="mt-4">
-                  <div className="text-[14px] text-[#E9B1C8] font-medium">Bill &amp; Share In</div>
-                  <div className="text-[24px] font-extrabold mt-0.5">3 Languages</div>
-                  <div className="text-[12.5px] text-white/80 mt-1">English, Tamil &amp; Hindi</div>
-                </div>
+            <div className="lg:col-span-2 space-y-2.5 flex flex-col items-center">
+              <div className="rounded-xl overflow-hidden border border-[#E9B1C8] bg-[#FDF8FA] p-2">
+                <img
+                  src="/images/a2z/real/mobile-scanner.jpeg"
+                  alt="Atriowings Billing Software Mobile App and Scanner"
+                  className="h-[200px] w-auto object-contain rounded-lg"
+                />
+              </div>
+              <div className="text-center text-[12.5px] font-bold text-[#723351]">
+                Paise-Exact. Auditable.
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Mission & Vision */}
-      <section className="w-full bg-white py-14 md:py-20">
-        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-3xl bg-[#E9B1C8]/20 border border-[#CC8BA6] p-8 space-y-3">
-            <span className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-widest text-[#723351]">
+      {/* Mission & Architecture — Dark Editorial Band */}
+      <section className="w-full bg-[#371024] text-white py-16 md:py-20 border-y border-[#723351]">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-0 md:divide-x md:divide-[#723351]">
+          <div className="md:pr-10 space-y-3">
+            <span className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-widest text-[#E9B1C8]">
               <Sparkles className="w-4 h-4" /> Our Mission
             </span>
-            <h2 className="text-[24px] font-extrabold text-[#371024]">
+            <h2 className="text-[24px] sm:text-[26px] font-extrabold text-white leading-snug">
               Making Daily Billing &amp; Stock Control Effortless
             </h2>
-            <p className="text-[15px] text-[#551F3A]/85 leading-relaxed">
+            <p className="text-[15px] text-[#E9B1C8]/90 leading-[1.7]">
               Store owners should spend time serving customers and growing margins, not fixing
               spreadsheet errors. Atriowings Billing Software brings POS checkout, barcode
               inventory, supplier inwarding, and GST compliance into one clear workflow.
             </p>
           </div>
 
-          <div className="rounded-3xl bg-[#551F3A] text-white p-8 space-y-3">
+          <div className="md:pl-10 space-y-3">
             <span className="inline-flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-widest text-[#E9B1C8]">
               <ShieldCheck className="w-4 h-4" /> Our Architecture
             </span>
-            <h2 className="text-[24px] font-extrabold">
+            <h2 className="text-[24px] sm:text-[26px] font-extrabold text-white leading-snug">
               Built for Single Counters &amp; Multi-Branch Chains
             </h2>
-            <p className="text-[15px] text-[#E9B1C8]/90 leading-relaxed">
+            <p className="text-[15px] text-[#E9B1C8]/90 leading-[1.7]">
               From a single retail counter to a multi-branch textile showroom or supermarket, our
               central PostgreSQL platform keeps Web, Windows Desktop, and Android Mobile counters
               synchronized with strict role-based permissions.
@@ -190,40 +181,40 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Core Values */}
-      <section className="w-full bg-[#E9B1C8]/15 py-14 md:py-20 border-t border-[#E9B1C8]">
+      {/* Core Values — Editorial Directory Rows (No Cards) */}
+      <section className="w-full bg-white py-16 md:py-24">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="text-center max-w-[700px] mx-auto mb-12 space-y-2">
-            <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024]">
+          <div className="max-w-[700px] mb-10 space-y-2">
+            <h2 className="text-[28px] sm:text-[34px] font-extrabold text-[#371024] leading-tight">
               Why Stores Choose Atriowings Billing Software
             </h2>
-            <p className="text-[15px] text-[#551F3A]/85">
+            <p className="text-[15.5px] text-[#551F3A]/85">
               Engineered around real retail, supermarket, textile, and wholesale counter workflows.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 border-t border-[#E9B1C8]/80">
             {VALUES.map((v) => {
               const Icon = v.icon;
               return (
                 <div
                   key={v.title}
-                  className="bg-white border border-[#E9B1C8] rounded-2xl p-6 shadow-xs hover:border-[#904C6B] transition-colors"
+                  className="flex items-start gap-4 py-7 border-b border-[#E9B1C8]/80"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center mb-4">
-                    <Icon className="w-6 h-6" aria-hidden="true" />
+                  <Icon className="w-5.5 h-5.5 text-[#904C6B] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div className="space-y-1.5">
+                    <h3 className="text-[17.5px] font-bold text-[#371024]">{v.title}</h3>
+                    <p className="text-[14px] text-[#551F3A]/85 leading-[1.65]">{v.desc}</p>
                   </div>
-                  <h3 className="text-[17px] font-bold text-[#371024] mb-2">{v.title}</h3>
-                  <p className="text-[13.5px] text-[#551F3A]/80 leading-relaxed">{v.desc}</p>
                 </div>
               );
             })}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-12">
             <Link
               href="/pricing"
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.25)] transition-colors"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.24)] transition-colors"
             >
               <span>Explore Plans &amp; Pricing</span>
               <ArrowRight className="w-4 h-4" />
