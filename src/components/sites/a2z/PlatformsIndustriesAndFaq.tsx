@@ -249,23 +249,12 @@ export function A2ZFooter() {
         <div className="flex flex-wrap items-center justify-between gap-6 pb-7 mb-7 border-b border-[#723351]">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2.5 shrink-0">
-              <span className="w-9 h-9 rounded-xl bg-[#904C6B] text-white flex items-center justify-center shrink-0">
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                </svg>
-              </span>
-              <span className="text-[19px] font-extrabold tracking-tight text-white">
-                Atriowings Billing Software
+              <span className="rounded-xl bg-white px-3.5 py-1.5 flex items-center justify-center shrink-0">
+                <img
+                  src="/images/a2z/atriowings-logo.png"
+                  alt="Atriowings Billing Software"
+                  className="h-12 sm:h-14 w-auto object-contain"
+                />
               </span>
             </div>
             <p className="text-[13.5px] text-[#E9B1C8]/90 max-w-[340px] leading-snug">

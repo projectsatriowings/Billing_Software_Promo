@@ -13,6 +13,10 @@ export const metadata: Metadata = {
   title: "Atriowings Billing Software — GST Billing, POS, Inventory & Wholesale Software",
   description:
     "Atriowings Billing Software helps retail stores, supermarkets, textile shops, and wholesalers manage GST & non-GST billing, inventory, variants, receivables, and GSTR reports on Web, Windows Desktop, and Android.",
+  icons: {
+    icon: "/images/a2z/atriowings-logo.png",
+    apple: "/images/a2z/atriowings-logo.png",
+  },
   openGraph: {
     title: "Atriowings Billing Software — GST Billing, POS, Inventory & Wholesale Software",
     description:

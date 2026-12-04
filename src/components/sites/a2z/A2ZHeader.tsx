@@ -91,32 +91,19 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
 
   return (
     <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#E9B1C8] shadow-[0_2px_10px_rgba(55,16,36,0.06)] print:hidden">
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 h-[70px] flex items-center justify-between gap-4">
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10 h-[76px] sm:h-[84px] flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <Link
           href="/"
           onClick={(e) => handleNavClick(e, "/")}
-          className="flex items-center gap-2.5 shrink-0"
+          className="flex items-center shrink-0"
           aria-label="Atriowings Billing Software Home"
         >
-          <span className="w-9 h-9 rounded-xl bg-[#904C6B] text-white flex items-center justify-center shadow-xs shrink-0">
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-            </svg>
-          </span>
-          <span className="text-[18px] font-extrabold tracking-tight text-[#371024]">
-            Atriowings <span className="text-[#904C6B]">Billing Software</span>
-          </span>
+          <img
+            src="/images/a2z/atriowings-logo.png"
+            alt="Atriowings Billing Software"
+            className="h-14 sm:h-16 w-auto object-contain"
+          />
         </Link>
 
         {/* Desktop Nav */}
