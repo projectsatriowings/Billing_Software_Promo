@@ -355,7 +355,7 @@ export function buildSummaryCopyText(result: DiscountProfitResult, dateLabel: st
 
   const lines = [
     "ATRIOWINGS TOOLS — DISCOUNT & PROFIT IMPACT SUMMARY",
-    `Generated via A2Z Billing (Atriowings) on ${dateLabel}`,
+    `Generated via Atriowings Billing Software on ${dateLabel}`,
     "------------------------------------------------------------",
     `Product Name: ${result.productName}`,
     `Purchase Cost (per unit): ${formatINR(result.purchaseCost)}`,

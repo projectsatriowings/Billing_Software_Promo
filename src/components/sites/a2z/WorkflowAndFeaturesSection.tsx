@@ -66,7 +66,7 @@ export function WorkflowAndFeaturesSection() {
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-[740px] mx-auto mb-8 space-y-3">
             <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
-              Everything Included in A2Z Billing
+              Everything Included in Atriowings Billing Software
             </h2>
             <p className="text-[15px] sm:text-[16px] text-[#551F3A]/85">
               Filter by module area to explore the verified capabilities built into the platform.

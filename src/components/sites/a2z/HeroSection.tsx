@@ -30,7 +30,7 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
 
               <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-[1.65] max-w-[540px] mx-auto lg:mx-0">
                 Manage GST and non-GST invoicing, barcode POS, size and colour variants, customer
-                receivables, UPI/card payments, and GSTR reports with A2Z Billing.
+                receivables, UPI/card payments, and GSTR reports with Atriowings Billing Software.
               </p>
 
               {/* CTA Button */}
@@ -49,7 +49,7 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
             <div className="lg:col-span-7 flex justify-center lg:justify-end">
               <img
                 src="/sites/vyapar/images/hero-billing-transparent.png"
-                alt="A2Z Billing POS and Inventory Software Overview"
+                alt="Atriowings Billing Software POS and Inventory Software Overview"
                 className="w-full max-w-[480px] sm:max-w-[580px] md:max-w-[640px] lg:max-w-full lg:scale-105 xl:scale-110 lg:origin-right xl:translate-x-6 h-auto object-contain"
               />
             </div>

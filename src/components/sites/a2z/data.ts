@@ -16,6 +16,7 @@ export interface SolutionNavLink {
   label: string;
   slug: string;
   icon: string;
+  href?: string;
 }
 
 export interface SolutionMenuGroup {
@@ -25,14 +26,44 @@ export interface SolutionMenuGroup {
 
 export const SOLUTION_MENU_GROUPS: SolutionMenuGroup[] = [
   {
-    title: "Business Management Solutions",
+    title: "Atriowings Tools",
     items: [
-      { label: "GSTR & Accounting", slug: "accounting", icon: "calculator" },
-      { label: "Inventory & Variants", slug: "inventory", icon: "layers" },
-      { label: "GST & Non-GST Invoicing", slug: "invoicing", icon: "receipt" },
-      { label: "Returns & Credit Notes", slug: "returns-credit-notes", icon: "refresh" },
-      { label: "POS & Barcode Billing", slug: "pos", icon: "barcode" },
-      { label: "OCR Supplier Bills", slug: "ocr", icon: "file-text" },
+      {
+        label: "Amount to Words Converter",
+        slug: "amount-to-words-converter",
+        href: "/tools/amount-to-words-converter",
+        icon: "file-text",
+      },
+      {
+        label: "Barcode & Label Generator",
+        slug: "barcode-label-studio",
+        href: "/tools/barcode-label-studio",
+        icon: "barcode",
+      },
+      {
+        label: "Daily Cash & UPI Reconciliation",
+        slug: "daily-cash-upi-reconciliation",
+        href: "/tools/daily-cash-upi-reconciliation",
+        icon: "wallet",
+      },
+      {
+        label: "Discount & Profit Impact",
+        slug: "discount-profit-impact-analyzer",
+        href: "/tools/discount-profit-impact-analyzer",
+        icon: "trending",
+      },
+      {
+        label: "MRP & Discount Calculator",
+        slug: "mrp-discount-calculator",
+        href: "/tools/mrp-discount-calculator",
+        icon: "percent",
+      },
+      {
+        label: "Smart Reorder Planner",
+        slug: "smart-reorder-planner",
+        href: "/tools/smart-reorder-planner",
+        icon: "layers",
+      },
     ],
   },
   {
@@ -91,7 +122,7 @@ export const OVERVIEW_TABS: OverviewTab[] = [
     ],
     previewHighlight: "Immutable invoices with linked Credit Notes for returns",
     image: "/images/a2z/real/tax-invoice-preview.jpeg",
-    imageAlt: "A2Z Billing GST Tax Invoice print and download preview",
+    imageAlt: "Atriowings Billing Software GST Tax Invoice print and download preview",
   },
   {
     id: "inventory",
@@ -113,7 +144,7 @@ export const OVERVIEW_TABS: OverviewTab[] = [
     ],
     previewHighlight: "Auto out-of-stock deactivation & reorder alerts",
     image: "/images/a2z/real/product-variants.jpeg",
-    imageAlt: "A2Z Billing Product Catalogue and Size-SKU Variants Matrix",
+    imageAlt: "Atriowings Billing Software Product Catalogue and Size-SKU Variants Matrix",
   },
   {
     id: "pos",
@@ -135,7 +166,7 @@ export const OVERVIEW_TABS: OverviewTab[] = [
     ],
     previewHighlight: "Live Customer-Facing Display sync per billing counter",
     image: "/images/a2z/real/pos-terminal.jpeg",
-    imageAlt: "A2Z Billing Counter POS Billing Terminal with Barcode Scanner and Payment Settlement",
+    imageAlt: "Atriowings Billing Software Counter POS Billing Terminal with Barcode Scanner and Payment Settlement",
   },
   {
     id: "reports",
@@ -156,8 +187,8 @@ export const OVERVIEW_TABS: OverviewTab[] = [
       { label: "Database", value: "PostgreSQL with CLI Backup/Restore" },
     ],
     previewHighlight: "Role-based dashboards for Owner, Manager & Cashier",
-    image: "/images/a2z/real/sales-dashboard.jpeg",
-    imageAlt: "A2Z Billing Retail Sales Overview dashboard with hourly chart and payment modes",
+    image: "/images/a2z/real/gst-overview.jpeg",
+    imageAlt: "Atriowings Billing Software GST Compliance and Return Summary dashboard",
   },
 ];
 
@@ -313,9 +344,9 @@ export const SCREENSHOT_SHOWCASE: ScreenshotItem[] = [
     badge: "Live Counter Checkout",
     title: "Billing Terminal & Split Payment Checkout",
     desc: "Scan barcodes via hardware scanner, camera, or Phone-as-Scanner bridge, apply quick item/bill discounts, handle exchanges or hold bills, and settle via Cash, UPI, Card, or Split tender.",
-    urlLabel: "app.a2zbilling.in/pos",
+    urlLabel: "billing.atriowings.in/pos",
     image: "/images/a2z/real/pos-terminal.jpeg",
-    imageAlt: "A2Z Billing live POS Billing Terminal with Barcode Scanner and Cash/UPI/Card settlement",
+    imageAlt: "Atriowings Billing Software live POS Billing Terminal with Barcode Scanner and Cash/UPI/Card settlement",
     highlights: [
       "Open Camera & Phone as Scanner built-in",
       "Return, Hold, Non-Inventory & Late Sale buttons",
@@ -328,9 +359,9 @@ export const SCREENSHOT_SHOWCASE: ScreenshotItem[] = [
     badge: "Apparel & Catalogue",
     title: "Product Catalogue & Size Variant Matrix",
     desc: "Manage every item with HSN/SAC codes, expandable Size/SKU/Barcode variant rows, cost and selling price tracking, bulk barcode label printing, and supplier invoice import.",
-    urlLabel: "app.a2zbilling.in/products",
+    urlLabel: "billing.atriowings.in/products",
     image: "/images/a2z/real/product-variants.jpeg",
-    imageAlt: "A2Z Billing Product Catalogue showing expandable Variants Matrix with Size, SKU, and Barcode",
+    imageAlt: "Atriowings Billing Software Product Catalogue showing expandable Variants Matrix with Size, SKU, and Barcode",
     highlights: [
       "Expandable per-item Size & SKU matrix",
       "Bulk Print Labels & Import from Supplier Invoice",
@@ -343,9 +374,9 @@ export const SCREENSHOT_SHOWCASE: ScreenshotItem[] = [
     badge: "Live Stock Control",
     title: "Inventory Hub & Stock Movement Ledger",
     desc: "Monitor real-time portfolio valuation, in-stock, low-stock, and out-of-stock alerts across branches, with dedicated tabs for stock movement, physical counts, damaged stock, and supplier returns.",
-    urlLabel: "app.a2zbilling.in/inventory",
+    urlLabel: "billing.atriowings.in/inventory",
     image: "/images/a2z/real/inventory-hub.jpeg",
-    imageAlt: "A2Z Billing Inventory Hub with live portfolio valuation and restock status",
+    imageAlt: "Atriowings Billing Software Inventory Hub with live portfolio valuation and restock status",
     highlights: [
       "Live valuation & multi-branch stock filter",
       "Replenishment alerts & physical stock counts",
@@ -358,9 +389,9 @@ export const SCREENSHOT_SHOWCASE: ScreenshotItem[] = [
     badge: "Invoicing & Formats",
     title: "GST Tax Invoice Print & PDF Download",
     desc: "Generate clean, compliant Tax Invoices with HSN/SAC breakup, CGST & SGST summary, amount in words, and one-click A4 print or PDF download.",
-    urlLabel: "app.a2zbilling.in/invoices/preview",
+    urlLabel: "billing.atriowings.in/invoices/preview",
     image: "/images/a2z/real/tax-invoice-preview.jpeg",
-    imageAlt: "A2Z Billing Tax Invoice preview modal with Print A4 Invoice and Download Invoice",
+    imageAlt: "Atriowings Billing Software Tax Invoice preview modal with Print A4 Invoice and Download Invoice",
     highlights: [
       "HSN code & CGST/SGST tax summary table",
       "Print A4 Invoice & Download PDF in one click",
@@ -373,13 +404,73 @@ export const SCREENSHOT_SHOWCASE: ScreenshotItem[] = [
     badge: "Owner Dashboard",
     title: "Today's Retail Sales Overview & Profit Tracking",
     desc: "Track daily revenue, bill count, average bill value, gross profit margin, hourly peak sales trends, payment mode split, and active billing counters in real time.",
-    urlLabel: "app.a2zbilling.in/dashboard",
+    urlLabel: "billing.atriowings.in/dashboard",
     image: "/images/a2z/real/sales-dashboard.jpeg",
-    imageAlt: "A2Z Billing Retail Sales Overview dashboard with hourly sales chart and payment donut",
+    imageAlt: "Atriowings Billing Software Retail Sales Overview dashboard with hourly sales chart and payment donut",
     highlights: [
       "Live hourly Bills, Sales & Profit trend chart",
       "Collection breakdown by Cash, UPI & Card",
       "Per-counter status & reconciliation alerts",
+    ],
+  },
+  {
+    id: "supermarket-catalogue",
+    label: "Supermarket Catalogue",
+    badge: "Grocery & FMCG",
+    title: "Supermarket Product Catalogue & Barcode Labels",
+    desc: "Organize Grocery, Snacks, Personal Care, and Beverages by branch with SKU codes, HSN/SAC, selling and purchase prices, GST rates, and instant thermal barcode labels.",
+    urlLabel: "billing.atriowings.in/supermarket-catalogue",
+    image: "/images/a2z/real/supermarket-catalogue.jpeg",
+    imageAlt: "Atriowings Billing Software Supermarket Product Catalogue with grocery categories, GST rates, and barcode labels",
+    highlights: [
+      "Category filters for Grocery, Snacks & Personal Care",
+      "Per-item HSN/SAC, GST rate & barcode label preview",
+      "Import Products & Convert Supplier Invoice to Excel",
+    ],
+  },
+  {
+    id: "supermarket-offers",
+    label: "Discounts & Offers",
+    badge: "Supermarket Promotions",
+    title: "BOGO, Active Offers & Branch Promotions",
+    desc: "Create and schedule Buy-2-Get-1-Free (BOGO) and percentage discount campaigns across branches and billing counters with live Active, Scheduled, and Expired tracking.",
+    urlLabel: "billing.atriowings.in/promotions",
+    image: "/images/a2z/real/supermarket-offers.jpeg",
+    imageAlt: "Atriowings Billing Software Discounts and Offers dashboard showing BOGO promotion rules",
+    highlights: [
+      "BOGO & item-level offer rules across branches",
+      "Active, Scheduled, Expired & Draft campaign views",
+      "One-click pause, duplicate, and report tracking",
+    ],
+  },
+  {
+    id: "gst-overview",
+    label: "GST Compliance",
+    badge: "GST Filing & ITC",
+    title: "GST Compliance & Return Summary",
+    desc: "Monitor Outward Taxable sales, Output GST, Purchase & Expense GST, Potential ITC, and GSTR-2B differences in one live compliance view before filing.",
+    urlLabel: "billing.atriowings.in/gst-overview",
+    image: "/images/a2z/real/gst-overview.jpeg",
+    imageAlt: "Atriowings Billing Software GST Compliance and Filing Overview showing Output GST and ITC",
+    highlights: [
+      "Estimated Net GST Payable calculation formula",
+      "Reviewed Eligible ITC & GSTR-2B mismatch checks",
+      "Guided 3-step Outward, Inward & Return workflow",
+    ],
+  },
+  {
+    id: "gstr-3b",
+    label: "GSTR-3B Filing",
+    badge: "Monthly Return",
+    title: "GSTR-3B Preparation & JSON / CSV Export",
+    desc: "Review Table 3.1 outward supplies and Table 4 eligible ITC with IGST, CGST, and SGST payable breakdowns, then lock and export JSON/CSV for filing.",
+    urlLabel: "billing.atriowings.in/gst-3b",
+    image: "/images/a2z/real/gstr-3b-filing.jpeg",
+    imageAlt: "Atriowings Billing Software GSTR-3B Filing summary with IGST, CGST, and SGST payable breakdown",
+    highlights: [
+      "IGST, CGST & SGST payable summary cards",
+      "Table 3.1 outward & reverse-charge breakdown",
+      "Mark Reviewed & Lock with JSON / CSV export",
     ],
   },
 ];
@@ -391,7 +482,7 @@ export const PLATFORMS = [
     desc: "Access your billing, inventory, and reports from any counter PC or back-office browser connected to your central server.",
     icon: "monitor-smartphone",
     image: "/images/a2z/real/sales-dashboard.jpeg",
-    imageAlt: "A2Z Billing Web Application Retail Sales Dashboard",
+    imageAlt: "Atriowings Billing Software Web Application Retail Sales Dashboard",
     isPortrait: false,
   },
   {
@@ -400,7 +491,7 @@ export const PLATFORMS = [
     desc: "Dedicated Windows desktop client with silent thermal receipt printing and direct local PDF reveal for WhatsApp bill sharing.",
     icon: "monitor",
     image: "/images/a2z/real/desktop-app.jpeg",
-    imageAlt: "A2Z Billing Windows Desktop application running the Billing Terminal",
+    imageAlt: "Atriowings Billing Software Windows Desktop application running the Billing Terminal",
     isPortrait: false,
   },
   {
@@ -409,7 +500,7 @@ export const PLATFORMS = [
     desc: "Run the Android Mobile App or pair your phone camera to your POS counter over LAN or tunnel for instant barcode scanning.",
     icon: "smartphone",
     image: "/images/a2z/real/mobile-scanner.jpeg",
-    imageAlt: "A2Z Billing Mobile App with Live Camera Barcode Scanner and Phone as Scanner bridge",
+    imageAlt: "Atriowings Billing Software Mobile App with Live Camera Barcode Scanner and Phone as Scanner bridge",
     isPortrait: true,
   },
 ];
@@ -437,20 +528,20 @@ export const BUSINESS_TYPES = [
 
 export const FAQS = [
   {
-    q: "What is A2Z Billing software?",
-    a: "A2Z Billing is a POS, inventory, and GST billing platform built for retail stores, supermarkets, and textile & apparel shops. It handles invoicing, stock tracking, customer receivables, supplier purchases, and GST reports in one system.",
+    q: "What is Atriowings Billing Software?",
+    a: "Atriowings Billing Software is a POS, inventory, and GST billing platform built for retail stores, supermarkets, and textile & apparel shops. It handles invoicing, stock tracking, customer receivables, supplier purchases, and GST reports in one system.",
   },
   {
-    q: "Does A2Z Billing support both GST and Non-GST billing?",
+    q: "Does Atriowings Billing Software support both GST and Non-GST billing?",
     a: "Yes. Store GST settings can be enabled or disabled per tenant. When GST is enabled, it calculates CGST/SGST for intra-state sales and IGST for inter-state sales using integer-exact paise math, supporting both tax-inclusive and tax-exclusive pricing.",
   },
   {
-    q: "Which platforms does A2Z Billing run on?",
-    a: "A2Z Billing runs in modern web browsers, on Windows Desktop with silent receipt printing, and as an Android Mobile App. An iOS app is not currently available.",
+    q: "Which platforms does Atriowings Billing Software run on?",
+    a: "Atriowings Billing Software runs in modern web browsers, on Windows Desktop with silent receipt printing, and as an Android Mobile App. An iOS app is not currently available.",
   },
   {
     q: "Does it work offline without an internet connection?",
-    a: "A2Z Billing uses a central PostgreSQL database, so counters, branches, and devices stay connected to live data. It requires network connectivity to the server (either hosted or on your local network) rather than an offline-only local database.",
+    a: "Atriowings Billing Software uses a central PostgreSQL database, so counters, branches, and devices stay connected to live data. It requires network connectivity to the server (either hosted or on your local network) rather than an offline-only local database.",
   },
   {
     q: "How are returns, exchanges, and variants handled?",
@@ -458,7 +549,7 @@ export const FAQS = [
   },
   {
     q: "What GST reports and print formats are included?",
-    a: "A2Z Billing includes GSTR-1 (with 9B notes), GSTR-2B ITC reconciliation, and GSTR-3B preparation (NIC/IRP e-invoice IRN and e-way bill APIs are not included). Print formats include 58mm/80mm thermal receipts, A4, A5, Wholesale A4, PDFs, and thermal barcode labels.",
+    a: "Atriowings Billing Software includes GSTR-1 (with 9B notes), GSTR-2B ITC reconciliation, and GSTR-3B preparation (NIC/IRP e-invoice IRN and e-way bill APIs are not included). Print formats include 58mm/80mm thermal receipts, A4, A5, Wholesale A4, PDFs, and thermal barcode labels.",
   },
   {
     q: "Can we share bills on WhatsApp and SMS?",
@@ -485,12 +576,12 @@ export const PROMO_BANNERS: PromoBannerItem[] = [
   {
     id: "banner-1",
     badge: "Limited Demo Offer",
-    title: "See A2Z Billing Live for Your Store",
+    title: "See Atriowings Billing Software Live for Your Store",
     subtitle: "Get a personalized walkthrough for your retail, supermarket, or textile counter.",
     ctaLabel: "Request Free Demo",
     targetHref: "/#overview",
     image: "/images/a2z/banners/promo-banner-1.jpg",
-    imageAlt: "A2Z Billing Smart GST Billing and POS Software promo banner",
+    imageAlt: "Atriowings Billing Software Smart GST Billing and POS Software promo banner",
   },
   {
     id: "banner-2",
@@ -500,7 +591,7 @@ export const PROMO_BANNERS: PromoBannerItem[] = [
     ctaLabel: "Book Walkthrough",
     targetHref: "/#screenshots",
     image: "/images/a2z/banners/promo-banner-2.jpg",
-    imageAlt: "A2Z Billing All-in-One Billing and Inventory promo banner",
+    imageAlt: "Atriowings Billing Software All-in-One Billing and Inventory promo banner",
   },
 ];
 

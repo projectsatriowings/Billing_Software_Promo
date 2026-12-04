@@ -83,7 +83,7 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
 
   async function handleCopy() {
     const lines = [
-      "A2Z Billing Demo Request",
+      "Atriowings Billing Software Demo Request",
       ...(name.trim() ? [`Name: ${name.trim()}`] : []),
       `Phone: +91 ${phone}`,
       ...(email.trim() ? [`Email: ${email.trim()}`] : []),
@@ -120,7 +120,7 @@ export function DownloadModal({ initialPhone = "", onClose }: DownloadModalProps
         {!submitted ? (
           <>
             <h2 className="text-[22px] font-bold text-[#371024] mb-1.5 pr-6">
-              Request A2Z Billing Demo &amp; Access
+              Request Atriowings Billing Software Demo &amp; Access
             </h2>
             <p className="text-[13.5px] text-[#723351] mb-5">
               Share your details and our team will email or call you back with a live walkthrough.

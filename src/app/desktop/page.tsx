@@ -95,7 +95,7 @@ export default function DesktopPage() {
               <div className="group w-full max-w-[580px] rounded-2xl overflow-hidden shadow-[0_16px_40px_-10px_rgba(55,16,36,0.2)] hover:-translate-y-1 transition-all duration-300 ease-out">
                   <img
                     src="/images/a2z/real/desktop-app.jpeg"
-                    alt="A2Z Billing Windows Desktop Application"
+                    alt="Atriowings Billing Software Windows Desktop Application"
                     className="w-full h-auto block transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                   />
                 </div>

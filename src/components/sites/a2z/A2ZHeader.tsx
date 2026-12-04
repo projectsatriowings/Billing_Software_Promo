@@ -97,7 +97,7 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
           href="/"
           onClick={(e) => handleNavClick(e, "/")}
           className="flex items-center gap-2.5 shrink-0"
-          aria-label="A2Z Billing Home"
+          aria-label="Atriowings Billing Software Home"
         >
           <span className="w-9 h-9 rounded-xl bg-[#904C6B] text-white flex items-center justify-center shadow-xs shrink-0">
             <svg
@@ -115,7 +115,7 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
             </svg>
           </span>
           <span className="text-[18px] font-extrabold tracking-tight text-[#371024]">
-            A2Z <span className="text-[#904C6B]">Billing</span>
+            Atriowings <span className="text-[#904C6B]">Billing Software</span>
           </span>
         </Link>
 
@@ -175,11 +175,12 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
                         }`}
                       >
                         {group.items.map((item) => {
-                          const activeItem = pathname === `/solutions/${item.slug}`;
+                          const itemHref = item.href ?? `/solutions/${item.slug}`;
+                          const activeItem = pathname === itemHref;
                           return (
                             <Link
                               key={item.slug}
-                              href={`/solutions/${item.slug}`}
+                              href={itemHref}
                               onClick={() => setSolutionsOpen(false)}
                               className={`group flex items-center gap-2.5 p-2 rounded-xl transition-colors ${
                                 activeItem ? "bg-[#F9EEF3]" : "hover:bg-[#F9EEF3]"
@@ -296,26 +297,29 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
                       {group.title}
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-1">
-                      {group.items.map((item) => (
-                        <Link
-                          key={item.slug}
-                          href={`/solutions/${item.slug}`}
-                          onClick={() => {
-                            setMobileMenuOpen(false);
-                            setMobileSolutionsOpen(false);
-                          }}
-                          className={`flex items-center gap-2.5 py-2 px-2 rounded-lg text-[13.5px] ${
-                            pathname === `/solutions/${item.slug}`
-                              ? "bg-[#F9EEF3] text-[#723351] font-semibold"
-                              : "hover:bg-[#F9EEF3] text-[#371024]"
-                          }`}
-                        >
-                          <span className="w-7 h-7 rounded-md bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center shrink-0">
-                            <ThemedIcon name={item.icon} className="w-3.5 h-3.5" />
-                          </span>
-                          <span>{item.label}</span>
-                        </Link>
-                      ))}
+                      {group.items.map((item) => {
+                        const itemHref = item.href ?? `/solutions/${item.slug}`;
+                        return (
+                          <Link
+                            key={item.slug}
+                            href={itemHref}
+                            onClick={() => {
+                              setMobileMenuOpen(false);
+                              setMobileSolutionsOpen(false);
+                            }}
+                            className={`flex items-center gap-2.5 py-2 px-2 rounded-lg text-[13.5px] ${
+                              pathname === itemHref
+                                ? "bg-[#F9EEF3] text-[#723351] font-semibold"
+                                : "hover:bg-[#F9EEF3] text-[#371024]"
+                            }`}
+                          >
+                            <span className="w-7 h-7 rounded-md bg-[#E9B1C8]/30 text-[#904C6B] flex items-center justify-center shrink-0">
+                              <ThemedIcon name={item.icon} className="w-3.5 h-3.5" />
+                            </span>
+                            <span>{item.label}</span>
+                          </Link>
+                        );
+                      })}
                     </div>
                   </div>
                 ))}

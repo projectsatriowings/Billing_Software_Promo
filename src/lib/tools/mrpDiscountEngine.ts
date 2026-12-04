@@ -417,7 +417,7 @@ export function buildMrpDiscountCopyText(
 ): string {
   const lines = [
     "ATRIOWINGS TOOLS — MRP & DISCOUNT CALCULATOR SUMMARY",
-    `Generated via A2Z Billing (Atriowings) on ${dateLabel}`,
+    `Generated via Atriowings Billing Software on ${dateLabel}`,
     "------------------------------------------------------------",
   ];
 

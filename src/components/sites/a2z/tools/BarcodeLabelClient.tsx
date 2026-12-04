@@ -1529,14 +1529,14 @@ export function BarcodeLabelClient() {
                 <div className="bg-[#371024] text-white rounded-3xl p-7 sm:p-10 shadow-[0_12px_30px_rgba(55,16,36,0.18)] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
                   <div className="space-y-3 max-w-[680px]">
                     <span className="inline-block text-[11.5px] font-bold uppercase tracking-widest text-[#371024] bg-[#E9B1C8] px-3 py-1 rounded-full">
-                      A2Z Billing by Atriowings
+                      Atriowings Billing Software
                     </span>
                     <h2 className="text-[24px] sm:text-[30px] font-extrabold leading-tight">
                       Print Barcodes &amp; Scan Directly at Your POS Counter
                     </h2>
                     <p className="text-[14.5px] sm:text-[15.5px] text-[#E9B1C8]/90 leading-relaxed">
                       Manage product catalogues, size &amp; colour variants, bulk thermal barcode
-                      label printing, and barcode scanner checkout from one place with A2Z Billing.
+                      label printing, and barcode scanner checkout from one place with Atriowings Billing Software.
                     </p>
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-[13px] text-[#E9B1C8]">
                       <Link

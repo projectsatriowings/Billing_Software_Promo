@@ -97,7 +97,7 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
           <div className="text-center max-w-[740px] mx-auto mb-12 space-y-3">
             <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#723351] bg-[#E9B1C8]/35 px-3.5 py-1 rounded-full">
-              Who Uses A2Z Billing
+              Who Uses Atriowings Billing Software
             </span>
             <h2 className="text-[26px] sm:text-[32px] font-extrabold text-[#371024] leading-tight">
               Tailored for Retail, Supermarket &amp; Textile Businesses
@@ -152,7 +152,7 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
             Frequently Asked Questions
           </h2>
           <p className="text-[15px] text-[#551F3A]/85">
-            Clear answers about A2Z Billing&rsquo;s features, supported platforms, GST reports, and
+            Clear answers about Atriowings Billing Software&rsquo;s features, supported platforms, GST reports, and
             deployment.
           </p>
         </div>
@@ -224,7 +224,7 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
               Ready to Streamline Your Store Billing?
             </h3>
             <p className="text-[13.5px] text-[#E9B1C8]/90">
-              Request a guided walkthrough of A2Z Billing for your retail, supermarket, or textile
+              Request a guided walkthrough of Atriowings Billing Software for your retail, supermarket, or textile
               counters.
             </p>
           </div>
@@ -265,7 +265,7 @@ export function A2ZFooter() {
                 </svg>
               </span>
               <span className="text-[19px] font-extrabold tracking-tight text-white">
-                A2Z Billing
+                Atriowings Billing Software
               </span>
             </div>
             <p className="text-[13.5px] text-[#E9B1C8]/90 max-w-[340px] leading-snug">
@@ -311,22 +311,32 @@ export function A2ZFooter() {
             <div className="space-y-2.5 text-[13px] text-[#E9B1C8]/85">
               <div className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-[#E9B1C8] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Atriowings · A2Z Billing Platform (Office address to be configured)</span>
+                <span>
+                  No. 1, Gurudev Complex, 57th St, Venkatraman Nagar, Korattur, Chennai, Tamil Nadu
+                  600 080.
+                </span>
               </div>
               <div className="flex items-start gap-2">
                 <Phone className="w-4 h-4 text-[#E9B1C8] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Support phone to be configured</span>
+                <a href="tel:+918825948859" className="hover:text-white transition-colors">
+                  +91 88259 48859
+                </a>
               </div>
               <div className="flex items-start gap-2">
                 <Mail className="w-4 h-4 text-[#E9B1C8] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Support email to be configured</span>
+                <a
+                  href="mailto:billing@atriowings.in"
+                  className="hover:text-white transition-colors"
+                >
+                  billing@atriowings.in
+                </a>
               </div>
             </div>
           </div>
         </div>
 
         <div className="pt-6 border-t border-[#723351] text-center text-[12.5px] text-[#CC8BA6]">
-          &copy; {new Date().getFullYear()} Atriowings &middot; A2Z Billing Software.
+          &copy; {new Date().getFullYear()} Atriowings Billing Software. All rights reserved.
         </div>
       </div>
     </footer>
