@@ -74,9 +74,6 @@ export function FeatureEcosystemVisual({
   }, []);
 
   const activeTitle = hoveredTitle ?? selectedFeatureTitle;
-  const activeFeature: FeatureItem | undefined = activeTitle
-    ? FEATURES.find((f) => f.title === activeTitle)
-    : undefined;
 
   const isFeatureInCategory = (feat: FeatureItem) =>
     activeCategory === "all" || feat.category === activeCategory;
@@ -93,12 +90,14 @@ export function FeatureEcosystemVisual({
       className={`relative w-full ${!isInView ? "eco-paused" : ""}`}
     >
       {/* DESKTOP (lg+): Interactive Orbital & Connected Ecosystem */}
-      <div className="hidden lg:block relative w-full h-[600px] xl:h-[640px] rounded-3xl bg-gradient-to-b from-[#FDF8FA] via-[#F9EEF3]/55 to-[#FDF8FA] border border-[#E9B1C8]/80 overflow-hidden">
+      <div className="hidden lg:block relative w-full h-[600px] xl:h-[640px] rounded-3xl bg-gradient-to-b from-[#FDF8FA] via-[#F9EEF3]/55 to-[#FDF8FA] border border-[#E9B1C8]/80">
+        {/* Clipped background SVG layer so active node popovers can expand cleanly above */}
+        <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none" aria-hidden="true">
         {/* Subtle SVG Orbit Rings & 15 Connector Paths */}
         <svg
           viewBox="0 0 1000 620"
           preserveAspectRatio="none"
-          className="absolute inset-0 w-full h-full pointer-events-none"
+          className="w-full h-full pointer-events-none"
           aria-hidden="true"
         >
           <defs>
@@ -172,33 +171,19 @@ export function FeatureEcosystemVisual({
             );
           })}
         </svg>
+        </div>
 
-        {/* Central Product Visual — Genuine POS Screenshot */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[410px] xl:w-[460px]">
+        {/* Central Product Visual — Transparent 3D Ecosystem Illustration */}
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[440px] xl:w-[500px] pointer-events-none">
           <div
-            className="absolute -inset-6 rounded-3xl bg-[#E9B1C8]/45 blur-2xl pointer-events-none animate-eco-glow"
+            className="absolute -inset-6 rounded-full bg-[#E9B1C8]/40 blur-3xl animate-eco-glow"
             aria-hidden="true"
           />
-          <div className="relative rounded-2xl bg-[#371024] p-2 border border-[#CC8BA6]/55 shadow-[0_28px_70px_-14px_rgba(55,16,36,0.42)]">
-            <div className="flex items-center justify-between px-2.5 pb-1.5 pt-0.5 text-white">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#E9B1C8]" />
-                <span className="text-[11px] font-bold tracking-wide text-[#F9EEF3]">
-                  Atriowings Billing Software
-                </span>
-              </div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#E9B1C8]">
-                Central POS Hub
-              </span>
-            </div>
-            <div className="rounded-xl overflow-hidden bg-white border border-[#723351]/60">
-              <img
-                src="/images/a2z/real/pos-terminal.jpeg"
-                alt="Atriowings Billing Software central POS billing terminal"
-                className="w-full h-auto block object-cover object-top"
-              />
-            </div>
-          </div>
+          <img
+            src="/images/a2z/billing-ecosystem-center.png"
+            alt="Atriowings Billing Software connected multi-industry billing ecosystem"
+            className="relative w-full h-auto block object-contain drop-shadow-[0_22px_40px_rgba(55,16,36,0.22)]"
+          />
         </div>
 
         {/* 15 Floating Connected Feature Nodes */}
@@ -218,17 +203,26 @@ export function FeatureEcosystemVisual({
               ? "-translate-x-1/4 -translate-y-1/2"
               : "-translate-x-3/4 -translate-y-1/2";
 
+          const verticalPopover =
+            slot.yPct >= 65 ? "bottom-full mb-2.5" : "top-full mt-2.5";
+          const horizontalPopover =
+            slot.xPct <= 25
+              ? "left-0"
+              : slot.xPct >= 75
+              ? "right-0"
+              : "left-1/2 -translate-x-1/2";
+
           return (
             <div
               key={feat.title}
               style={{ left: `${slot.xPct}%`, top: `${slot.yPct}%` }}
-              className={`absolute z-30 ${translateClass} transition-opacity duration-300 ${
-                inCat ? "opacity-100" : "opacity-30 hover:opacity-85 focus-within:opacity-95"
+              className={`absolute ${isActive ? "z-50" : "z-30"} ${translateClass} transition-opacity duration-300 ${
+                inCat ? "opacity-100" : "opacity-30 hover:opacity-95 focus-within:opacity-100"
               }`}
             >
               <div
                 style={slot.delayMs ? { animationDelay: `${slot.delayMs}ms` } : undefined}
-                className={slot.floatClass}
+                className={`relative ${isActive ? "" : slot.floatClass}`}
               >
                 {slot.variant === "orb" ? (
                   <button
@@ -244,7 +238,7 @@ export function FeatureEcosystemVisual({
                     aria-label={feat.title}
                     className={`group flex items-center gap-2 rounded-full pr-3 pl-1.5 py-1 border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#904C6B] ${
                       isActive
-                        ? "bg-[#371024] border-[#371024] text-white shadow-[0_10px_24px_rgba(55,16,36,0.28)] scale-105"
+                        ? "bg-[#371024] border-[#371024] text-white shadow-[0_12px_28px_rgba(55,16,36,0.3)]"
                         : "bg-white/95 border-[#CC8BA6]/80 text-[#371024] shadow-[0_6px_18px_rgba(55,16,36,0.08)] hover:border-[#904C6B]"
                     }`}
                   >
@@ -257,7 +251,11 @@ export function FeatureEcosystemVisual({
                     >
                       <ThemedIcon name={feat.icon} className="w-3.5 h-3.5" />
                     </span>
-                    <span className="text-[11.5px] font-semibold whitespace-nowrap max-w-[165px] truncate">
+                    <span
+                      className={`text-[11.5px] font-semibold whitespace-nowrap ${
+                        isActive ? "" : "max-w-[165px] truncate"
+                      }`}
+                    >
                       {feat.title}
                     </span>
                   </button>
@@ -275,7 +273,7 @@ export function FeatureEcosystemVisual({
                     aria-label={feat.title}
                     className={`group flex items-center gap-2 rounded-lg px-2.5 py-1.5 border backdrop-blur-xs transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#904C6B] ${
                       isActive
-                        ? "bg-[#723351] border-[#371024] text-white shadow-[0_10px_24px_rgba(55,16,36,0.28)] scale-105"
+                        ? "bg-[#723351] border-[#371024] text-white shadow-[0_12px_28px_rgba(55,16,36,0.3)]"
                         : "bg-white/92 border-[#E9B1C8] text-[#371024] shadow-[0_4px_14px_rgba(55,16,36,0.07)] hover:border-[#904C6B]"
                     }`}
                   >
@@ -291,7 +289,11 @@ export function FeatureEcosystemVisual({
                         isActive ? "text-[#E9B1C8]" : "text-[#904C6B]"
                       }`}
                     />
-                    <span className="text-[11.5px] font-semibold whitespace-nowrap max-w-[170px] truncate">
+                    <span
+                      className={`text-[11.5px] font-semibold whitespace-nowrap ${
+                        isActive ? "" : "max-w-[170px] truncate"
+                      }`}
+                    >
                       {feat.title}
                     </span>
                   </button>
@@ -309,7 +311,7 @@ export function FeatureEcosystemVisual({
                     aria-label={feat.title}
                     className={`group flex items-center gap-2 rounded-full px-3 py-1.5 border transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#904C6B] ${
                       isActive
-                        ? "bg-[#904C6B] border-[#723351] text-white shadow-[0_10px_24px_rgba(114,51,81,0.28)] scale-105"
+                        ? "bg-[#904C6B] border-[#723351] text-white shadow-[0_12px_28px_rgba(114,51,81,0.3)]"
                         : "bg-white/95 border-[#CC8BA6]/75 text-[#551F3A] shadow-[0_4px_14px_rgba(55,16,36,0.06)] hover:border-[#904C6B] hover:text-[#371024]"
                     }`}
                   >
@@ -319,10 +321,30 @@ export function FeatureEcosystemVisual({
                         isActive ? "text-white" : "text-[#904C6B]"
                       }`}
                     />
-                    <span className="text-[11.5px] font-semibold whitespace-nowrap max-w-[175px] truncate">
+                    <span
+                      className={`text-[11.5px] font-semibold whitespace-nowrap ${
+                        isActive ? "" : "max-w-[175px] truncate"
+                      }`}
+                    >
                       {feat.title}
                     </span>
                   </button>
+                )}
+
+                {/* Expanded Hover / Focus / Selected Content Popover */}
+                {isActive && (
+                  <div
+                    role="tooltip"
+                    className={`absolute ${verticalPopover} ${horizontalPopover} z-50 w-[280px] bg-white border border-[#CC8BA6] rounded-xl p-3.5 shadow-[0_18px_40px_-10px_rgba(55,16,36,0.32)] text-left pointer-events-none`}
+                  >
+                    <div className="flex items-center gap-2 mb-1">
+                      <ThemedIcon name={feat.icon} className="w-4 h-4 text-[#904C6B] shrink-0" />
+                      <div className="text-[13px] font-bold text-[#371024] leading-snug">
+                        {feat.title}
+                      </div>
+                    </div>
+                    <p className="text-[12px] text-[#551F3A]/90 leading-relaxed">{feat.desc}</p>
+                  </div>
                 )}
               </div>
             </div>
@@ -330,29 +352,14 @@ export function FeatureEcosystemVisual({
         })}
       </div>
 
-      {/* TABLET & MOBILE (< lg): Central POS + Connected Compact Module Nodes */}
+      {/* TABLET & MOBILE (< lg): Central Ecosystem + Connected Compact Module Nodes */}
       <div className="lg:hidden rounded-2xl bg-gradient-to-b from-[#FDF8FA] via-[#F9EEF3]/55 to-[#FDF8FA] border border-[#E9B1C8]/80 p-4 sm:p-6 space-y-6">
-        <div className="max-w-[520px] mx-auto relative">
-          <div className="relative rounded-2xl bg-[#371024] p-2 border border-[#CC8BA6]/55 shadow-[0_20px_50px_-14px_rgba(55,16,36,0.35)]">
-            <div className="flex items-center justify-between px-2.5 pb-1.5 pt-0.5 text-white">
-              <div className="flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#E9B1C8]" />
-                <span className="text-[11px] font-bold tracking-wide text-[#F9EEF3]">
-                  Atriowings Billing Software
-                </span>
-              </div>
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#E9B1C8]">
-                Central POS Hub
-              </span>
-            </div>
-            <div className="rounded-xl overflow-hidden bg-white">
-              <img
-                src="/images/a2z/real/pos-terminal.jpeg"
-                alt="Atriowings Billing Software central POS billing terminal"
-                className="w-full h-auto block object-cover object-top"
-              />
-            </div>
-          </div>
+        <div className="max-w-[540px] mx-auto relative">
+          <img
+            src="/images/a2z/billing-ecosystem-center.png"
+            alt="Atriowings Billing Software connected multi-industry billing ecosystem"
+            className="w-full h-auto block object-contain drop-shadow-[0_16px_32px_rgba(55,16,36,0.18)]"
+          />
         </div>
 
         {/* Connected Vertical/Grid Module Strip */}
@@ -379,40 +386,18 @@ export function FeatureEcosystemVisual({
                   name={feat.icon}
                   className={`w-4 h-4 shrink-0 ${isSelected ? "text-[#E9B1C8]" : "text-[#904C6B]"}`}
                 />
-                <span className="text-[12.5px] font-semibold leading-snug">{feat.title}</span>
+                <div className="min-w-0">
+                  <span className="block text-[12.5px] font-semibold leading-snug">{feat.title}</span>
+                  {isSelected && (
+                    <span className="block text-[11.5px] text-[#E9B1C8]/95 leading-relaxed mt-1">
+                      {feat.desc}
+                    </span>
+                  )}
+                </div>
               </button>
             );
           })}
         </div>
-      </div>
-
-      {/* Live Module Inspector Strip (updates on hover, focus, or click — zero invented data) */}
-      <div
-        aria-live="polite"
-        className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 py-3 rounded-xl bg-[#F9EEF3]/70 border border-[#E9B1C8]/80 text-[13px]"
-      >
-        {activeFeature ? (
-          <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-            <ThemedIcon name={activeFeature.icon} className="w-4 h-4 text-[#904C6B] shrink-0 mt-0.5 sm:mt-0" />
-            <p className="text-[#371024] leading-snug">
-              <strong className="font-bold">{activeFeature.title}:</strong>{" "}
-              <span className="text-[#551F3A]/90">{activeFeature.desc}</span>
-            </p>
-          </div>
-        ) : (
-          <p className="text-[#723351] font-medium">
-            Hover, focus, or select any connected module around the POS terminal to inspect how it links to the directory below.
-          </p>
-        )}
-        {selectedFeatureTitle && (
-          <button
-            type="button"
-            onClick={() => onSelectFeature(null)}
-            className="text-[12px] font-bold text-[#904C6B] hover:text-[#371024] underline underline-offset-2 shrink-0 self-start sm:self-center cursor-pointer"
-          >
-            Clear selection
-          </button>
-        )}
       </div>
     </div>
   );

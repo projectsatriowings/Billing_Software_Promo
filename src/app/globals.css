@@ -186,3 +186,177 @@
 .eco-paused * {
   animation-play-state: paused !important;
 }
+
+/* 4-Step Workflow Timeline Animations (5.3s seamless loop: 1.5s x 3 + 0.8s hold/reset) */
+@keyframes workflow-beam-flow {
+  0% {
+    stroke-dashoffset: 1000;
+    opacity: 0;
+  }
+  4% {
+    stroke-dashoffset: 1000;
+    opacity: 1;
+  }
+  28% {
+    stroke-dashoffset: 667;
+    opacity: 1;
+  }
+  56% {
+    stroke-dashoffset: 333;
+    opacity: 1;
+  }
+  85% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  93% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes workflow-lead-travel {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  4% {
+    left: 0%;
+    opacity: 1;
+  }
+  28% {
+    left: 33.3333%;
+    opacity: 1;
+  }
+  56% {
+    left: 66.6667%;
+    opacity: 1;
+  }
+  85% {
+    left: 100%;
+    opacity: 1;
+  }
+  93% {
+    left: 100%;
+    opacity: 0.9;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes workflow-vertical-flow {
+  0% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  4% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  85%,
+  93% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+@keyframes workflow-node-1 {
+  0%,
+  16%,
+  100% {
+    background-color: #371024;
+    box-shadow: 0 0 0 0 rgba(233, 177, 200, 0);
+  }
+  3%,
+  10% {
+    background-color: #904c6b;
+    box-shadow: 0 0 14px 4px rgba(233, 177, 200, 0.8);
+  }
+}
+
+@keyframes workflow-node-2 {
+  0%,
+  22%,
+  40%,
+  100% {
+    background-color: #371024;
+    box-shadow: 0 0 0 0 rgba(233, 177, 200, 0);
+  }
+  27%,
+  34% {
+    background-color: #904c6b;
+    box-shadow: 0 0 14px 4px rgba(233, 177, 200, 0.8);
+  }
+}
+
+@keyframes workflow-node-3 {
+  0%,
+  50%,
+  68%,
+  100% {
+    background-color: #371024;
+    box-shadow: 0 0 0 0 rgba(233, 177, 200, 0);
+  }
+  55%,
+  62% {
+    background-color: #904c6b;
+    box-shadow: 0 0 14px 4px rgba(233, 177, 200, 0.8);
+  }
+}
+
+@keyframes workflow-node-4 {
+  0%,
+  79%,
+  96%,
+  100% {
+    background-color: #371024;
+    box-shadow: 0 0 0 0 rgba(233, 177, 200, 0);
+  }
+  84%,
+  92% {
+    background-color: #904c6b;
+    box-shadow: 0 0 14px 4px rgba(233, 177, 200, 0.8);
+  }
+}
+
+.animate-workflow-beam {
+  animation: workflow-beam-flow 5.3s linear infinite;
+}
+
+.animate-workflow-lead {
+  transform: translate(-50%, -50%);
+  animation: workflow-lead-travel 5.3s linear infinite;
+  will-change: left, opacity;
+}
+
+.animate-workflow-vertical {
+  transform-origin: top center;
+  animation: workflow-vertical-flow 5.3s linear infinite;
+  will-change: transform, opacity;
+}
+
+.animate-workflow-node-1 {
+  animation: workflow-node-1 5.3s ease-in-out infinite;
+}
+
+.animate-workflow-node-2 {
+  animation: workflow-node-2 5.3s ease-in-out infinite;
+}
+
+.animate-workflow-node-3 {
+  animation: workflow-node-3 5.3s ease-in-out infinite;
+}
+
+.animate-workflow-node-4 {
+  animation: workflow-node-4 5.3s ease-in-out infinite;
+}
