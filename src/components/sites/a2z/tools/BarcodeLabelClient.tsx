@@ -57,9 +57,9 @@ const INITIAL_PRODUCT_INPUT: BarcodeProductInput = {
   productName: "Notebook",
   barcodeValue: "NOTEBOOK001",
   format: "CODE128",
-  sku: "NB-001",
+  sku: "",
   mrp: "80",
-  sellingPrice: "70",
+  sellingPrice: "",
   allowPriceAboveMrp: false,
   description: "",
   brandName: "",
@@ -105,6 +105,7 @@ export function BarcodeLabelClient() {
   const [actionError, setActionError] = useState<string | null>(null);
 
   // Optional CSV import state
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [csvOpen, setCsvOpen] = useState(false);
   const [csvInput, setCsvInput] = useState("");
   const [csvErrors, setCsvErrors] = useState<string[]>([]);
@@ -519,14 +520,9 @@ export function BarcodeLabelClient() {
 
                 {/* Left: Forms & Designer | Right: Live Preview & Actions */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  {/* Left Column (7 cols): Product Info, Barcode Settings, Label Designer */}
+                  {/* Left Column (7 cols): Simple 3-Field Primary Interface + Collapsible Advanced */}
                   <div className="lg:col-span-7 space-y-6">
-                    {/* Product Information + Barcode Settings Form */}
-                    <form
-                      onSubmit={handleGenerateSubmit}
-                      noValidate
-                      className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-7 shadow-[0_8px_24px_rgba(55,16,36,0.06)] space-y-6"
-                    >
+                    <div className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-7 shadow-[0_8px_24px_rgba(55,16,36,0.06)] space-y-5">
                       <div className="flex items-center justify-between gap-3 pb-4 border-b border-[#E9B1C8]/60">
                         <div className="flex items-center gap-3">
                           <span className="w-10 h-10 rounded-xl bg-[#E9B1C8]/35 text-[#904C6B] flex items-center justify-center shrink-0">
@@ -534,10 +530,10 @@ export function BarcodeLabelClient() {
                           </span>
                           <div>
                             <h2 className="text-[19px] font-bold text-[#371024]">
-                              Product Information &amp; Barcode Format
+                              Quick Barcode Label
                             </h2>
                             <p className="text-[12.5px] text-[#723351]">
-                              All barcode encoding runs locally in your browser.
+                              Default format: CODE 128. Preview updates automatically.
                             </p>
                           </div>
                         </div>
@@ -548,6 +544,136 @@ export function BarcodeLabelClient() {
                         )}
                       </div>
 
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div className="sm:col-span-2 space-y-1.5">
+                          <label
+                            htmlFor="lbl-productName"
+                            className="block text-[15px] font-semibold text-[#371024]"
+                          >
+                            Product Name <span className="text-[#904C6B]">*</span>
+                          </label>
+                          <input
+                            id="lbl-productName"
+                            type="text"
+                            value={productForm.productName}
+                            onChange={(e) => updateProductField("productName", e.target.value)}
+                            placeholder="e.g., Organic Rice"
+                            aria-invalid={Boolean(formErrors.productName)}
+                            className={`w-full px-4 py-3 rounded-xl border text-[15.5px] text-[#371024] outline-none focus:ring-2 ${
+                              formErrors.productName
+                                ? "border-red-500 focus:border-red-600 focus:ring-red-500/20"
+                                : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
+                            }`}
+                          />
+                          {formErrors.productName && (
+                            <p role="alert" className="text-[12px] text-red-700 font-medium">
+                              {formErrors.productName}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor="lbl-barcodeValue"
+                            className="block text-[15px] font-semibold text-[#371024]"
+                          >
+                            Product Code / Barcode Value <span className="text-[#904C6B]">*</span>
+                          </label>
+                          <input
+                            id="lbl-barcodeValue"
+                            type="text"
+                            value={productForm.barcodeValue}
+                            onChange={(e) => updateProductField("barcodeValue", e.target.value)}
+                            placeholder={
+                              productForm.format === "EAN13"
+                                ? "13 digits, e.g., 4006381333931"
+                                : productForm.format === "UPC"
+                                ? "12 digits, e.g., 036000291452"
+                                : "e.g., NOTEBOOK001"
+                            }
+                            aria-invalid={Boolean(
+                              formErrors.barcodeValue || !liveValidation.valid
+                            )}
+                            className={`w-full px-4 py-3 rounded-xl border font-mono text-[15px] text-[#371024] outline-none focus:ring-2 ${
+                              formErrors.barcodeValue ||
+                              (productForm.barcodeValue.trim() && liveValidation.errors.barcodeValue)
+                                ? "border-red-500 focus:border-red-600 focus:ring-red-500/20"
+                                : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
+                            }`}
+                          />
+                          {(formErrors.barcodeValue ||
+                            (productForm.barcodeValue.trim() &&
+                              liveValidation.errors.barcodeValue)) && (
+                            <p role="alert" className="text-[12px] text-red-700 font-medium">
+                              {formErrors.barcodeValue || liveValidation.errors.barcodeValue}
+                            </p>
+                          )}
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label htmlFor="lbl-mrp" className="block text-[15px] font-semibold text-[#371024]">
+                            MRP (₹) <span className="text-[12.5px] font-normal text-[#723351]">(Optional)</span>
+                          </label>
+                          <input
+                            id="lbl-mrp"
+                            type="number"
+                            inputMode="decimal"
+                            min="0"
+                            step="any"
+                            value={productForm.mrp}
+                            onChange={(e) => updateProductField("mrp", e.target.value)}
+                            placeholder="e.g., 120"
+                            className="w-full px-4 py-3 rounded-xl border border-[#CC8BA6] text-[15.5px] text-[#371024] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
+                          />
+                          {(formErrors.mrp || liveValidation.errors.mrp) && (
+                            <p role="alert" className="text-[12px] text-red-700 font-medium">
+                              {formErrors.mrp || liveValidation.errors.mrp}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Collapsible Advanced Label Settings & Bulk Print */}
+                    <div className="bg-white border border-[#E9B1C8] rounded-3xl shadow-[0_8px_24px_rgba(55,16,36,0.06)] overflow-hidden">
+                      <button
+                        type="button"
+                        onClick={() => setAdvancedOpen((prev) => !prev)}
+                        aria-expanded={advancedOpen}
+                        className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left hover:bg-[#FDF8FA] transition-colors cursor-pointer"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="text-[17px] font-bold text-[#371024]">
+                              Advanced Label Settings &amp; Bulk Print
+                            </span>
+                            <span className="text-[12px] font-semibold text-[#723351] bg-[#F9EEF3] border border-[#E9B1C8] px-2.5 py-0.5 rounded-full">
+                              Optional
+                            </span>
+                          </div>
+                          <p className="text-[12.5px] text-[#723351] mt-0.5">
+                            EAN-13, UPC-A, QR Code, SKU, selling price, batch/expiry, custom label size, and bulk CSV.
+                          </p>
+                        </div>
+                        <span
+                          className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                            advancedOpen
+                              ? "bg-[#904C6B] text-white rotate-180"
+                              : "bg-[#E9B1C8]/30 text-[#904C6B]"
+                          }`}
+                        >
+                          <ChevronDown className="w-4.5 h-4.5" aria-hidden="true" />
+                        </span>
+                      </button>
+
+                      {advancedOpen && (
+                        <div className="px-6 pb-6 pt-5 border-t border-[#E9B1C8]/70 space-y-6 bg-[#FDF8FA]/35">
+                    {/* Product Information + Barcode Settings Form */}
+                    <form
+                      onSubmit={handleGenerateSubmit}
+                      noValidate
+                      className="bg-white border border-[#E9B1C8] rounded-2xl p-5 sm:p-6 space-y-5"
+                    >
                       {/* Format Picker */}
                       <div className="space-y-2">
                         <span className="block text-[14px] font-semibold text-[#371024]">
@@ -595,75 +721,7 @@ export function BarcodeLabelClient() {
                         </p>
                       </div>
 
-                      {/* Required Fields */}
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div className="space-y-1.5">
-                          <label
-                            htmlFor="lbl-productName"
-                            className="block text-[14px] font-semibold text-[#371024]"
-                          >
-                            Product Name <span className="text-[#904C6B]">*</span>
-                          </label>
-                          <input
-                            id="lbl-productName"
-                            type="text"
-                            value={productForm.productName}
-                            onChange={(e) => updateProductField("productName", e.target.value)}
-                            placeholder="e.g., Organic Rice"
-                            aria-invalid={Boolean(formErrors.productName)}
-                            className={`w-full px-3.5 py-2.5 rounded-xl border text-[14px] text-[#371024] outline-none focus:ring-2 ${
-                              formErrors.productName
-                                ? "border-red-500 focus:border-red-600 focus:ring-red-500/20"
-                                : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
-                            }`}
-                          />
-                          {formErrors.productName && (
-                            <p role="alert" className="text-[12px] text-red-700 font-medium">
-                              {formErrors.productName}
-                            </p>
-                          )}
-                        </div>
-
-                        <div className="space-y-1.5">
-                          <label
-                            htmlFor="lbl-barcodeValue"
-                            className="block text-[14px] font-semibold text-[#371024]"
-                          >
-                            Product Code / Barcode Value <span className="text-[#904C6B]">*</span>
-                          </label>
-                          <input
-                            id="lbl-barcodeValue"
-                            type="text"
-                            value={productForm.barcodeValue}
-                            onChange={(e) => updateProductField("barcodeValue", e.target.value)}
-                            placeholder={
-                              productForm.format === "EAN13"
-                                ? "13 digits, e.g., 4006381333931"
-                                : productForm.format === "UPC"
-                                ? "12 digits, e.g., 036000291452"
-                                : "e.g., NOTEBOOK001"
-                            }
-                            aria-invalid={Boolean(
-                              formErrors.barcodeValue || !liveValidation.valid
-                            )}
-                            className={`w-full px-3.5 py-2.5 rounded-xl border font-mono text-[14px] text-[#371024] outline-none focus:ring-2 ${
-                              formErrors.barcodeValue ||
-                              (productForm.barcodeValue.trim() && liveValidation.errors.barcodeValue)
-                                ? "border-red-500 focus:border-red-600 focus:ring-red-500/20"
-                                : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
-                            }`}
-                          />
-                          {(formErrors.barcodeValue ||
-                            (productForm.barcodeValue.trim() &&
-                              liveValidation.errors.barcodeValue)) && (
-                            <p role="alert" className="text-[12px] text-red-700 font-medium">
-                              {formErrors.barcodeValue || liveValidation.errors.barcodeValue}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Optional Fields */}
+                      {/* Optional Detailed Fields */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-2 border-t border-[#E9B1C8]/50">
                         <div className="space-y-1.5">
                           <label htmlFor="lbl-sku" className="block text-[13px] font-semibold text-[#371024]">
@@ -677,28 +735,6 @@ export function BarcodeLabelClient() {
                             placeholder="e.g., RICE001"
                             className="w-full px-3 py-2 rounded-xl border border-[#CC8BA6] text-[13.5px] text-[#371024] outline-none focus:border-[#904C6B]"
                           />
-                        </div>
-
-                        <div className="space-y-1.5">
-                          <label htmlFor="lbl-mrp" className="block text-[13px] font-semibold text-[#371024]">
-                            MRP (₹) <span className="text-[11.5px] font-normal text-[#723351]">(Optional)</span>
-                          </label>
-                          <input
-                            id="lbl-mrp"
-                            type="number"
-                            inputMode="decimal"
-                            min="0"
-                            step="any"
-                            value={productForm.mrp}
-                            onChange={(e) => updateProductField("mrp", e.target.value)}
-                            placeholder="e.g., 120"
-                            className="w-full px-3 py-2 rounded-xl border border-[#CC8BA6] text-[13.5px] text-[#371024] outline-none focus:border-[#904C6B]"
-                          />
-                          {(formErrors.mrp || liveValidation.errors.mrp) && (
-                            <p role="alert" className="text-[11.5px] text-red-700 font-medium">
-                              {formErrors.mrp || liveValidation.errors.mrp}
-                            </p>
-                          )}
                         </div>
 
                         <div className="space-y-1.5">
@@ -1088,6 +1124,9 @@ export function BarcodeLabelClient() {
                       </div>
                     </div>
                   </div>
+                  )}
+                  </div>
+                  </div>
 
                   {/* Right Column (5 cols): Live Label Preview + Downloads & Print */}
                   <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
@@ -1196,7 +1235,8 @@ export function BarcodeLabelClient() {
                   </div>
                 </div>
 
-                {/* Multi-Product Label List + CSV Import */}
+                {/* Multi-Product Label List + CSV Import (shown when Advanced is open or items added) */}
+                {(advancedOpen || productList.length > 0) && (
                 <div className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_8px_24px_rgba(55,16,36,0.06)] space-y-6">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#E9B1C8]/60">
                     <div>
@@ -1403,6 +1443,7 @@ export function BarcodeLabelClient() {
                     </div>
                   )}
                 </div>
+                )}
               </div>
             </section>
 

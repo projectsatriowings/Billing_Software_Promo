@@ -1,14 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowRight, Calculator, ChevronDown, RotateCcw, Sparkles } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  Calculator,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  Copy,
+  RotateCcw,
+  Sparkles,
+  XCircle,
+} from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
 import {
+  buildSummaryCopyText,
   calculateDiscountProfit,
   DiscountProfitFormValues,
-  DiscountProfitResult,
+  formatINR,
+  formatPercentage,
   FormFieldErrors,
+  getStatusDetails,
   validateDiscountProfitForm,
 } from "@/lib/tools/discountProfitEngine";
 import { DiscountProfitResults } from "./DiscountProfitResults";
@@ -16,6 +30,8 @@ import {
   HOW_TO_USE_STEPS,
   TOOL_FAQS,
 } from "./discountProfitContent";
+
+const emptySubscribe = () => () => {};
 
 const INITIAL_FORM: DiscountProfitFormValues = {
   productName: "",
@@ -43,53 +59,75 @@ function formatCalculationDate(date: Date): string {
 
 export function DiscountProfitAnalyzerClient() {
   const [form, setForm] = useState<DiscountProfitFormValues>(INITIAL_FORM);
-  const [errors, setErrors] = useState<FormFieldErrors>({});
-  const [result, setResult] = useState<DiscountProfitResult | null>(null);
-  const [calculationDate, setCalculationDate] = useState<string>("");
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const clientDateLabel = useSyncExternalStore(
+    emptySubscribe,
+    () => formatCalculationDate(new Date()),
+    () => ""
+  );
+
+  const hasCoreInputs =
+    form.purchaseCost.trim() !== "" &&
+    form.originalSellingPrice.trim() !== "" &&
+    form.discountPercentage.trim() !== "";
+
+  const liveAnalysis = useMemo(() => {
+    const validation = validateDiscountProfitForm(form);
+    if (!hasCoreInputs) {
+      const partialErrors: FormFieldErrors = {};
+      if (form.purchaseCost.trim() !== "" && validation.errors.purchaseCost) {
+        partialErrors.purchaseCost = validation.errors.purchaseCost;
+      }
+      if (form.originalSellingPrice.trim() !== "" && validation.errors.originalSellingPrice) {
+        partialErrors.originalSellingPrice = validation.errors.originalSellingPrice;
+      }
+      if (form.discountPercentage.trim() !== "" && validation.errors.discountPercentage) {
+        partialErrors.discountPercentage = validation.errors.discountPercentage;
+      }
+      if (form.quantity.trim() !== "" && validation.errors.quantity) {
+        partialErrors.quantity = validation.errors.quantity;
+      }
+      return { errors: partialErrors, result: null };
+    }
+
+    if (!validation.valid || !validation.parsed) {
+      return { errors: validation.errors, result: null };
+    }
+
+    return {
+      errors: {} as FormFieldErrors,
+      result: calculateDiscountProfit(validation.parsed),
+    };
+  }, [form, hasCoreInputs]);
+
+  const errors = liveAnalysis.errors;
+  const result = liveAnalysis.result;
 
   function updateField<K extends keyof DiscountProfitFormValues>(field: K, value: string) {
     setForm((prev) => ({ ...prev, [field]: value }));
-    if (field !== "productName") {
-      const errorKey = field as keyof FormFieldErrors;
-      if (errors[errorKey]) {
-        setErrors((prev) => {
-          const next = { ...prev };
-          delete next[errorKey];
-          return next;
-        });
-      }
-    }
-  }
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const validation = validateDiscountProfitForm(form);
-    if (!validation.valid || !validation.parsed) {
-      setErrors(validation.errors);
-      return;
-    }
-
-    setErrors({});
-    const computed = calculateDiscountProfit(validation.parsed);
-    setResult(computed);
-    setCalculationDate(formatCalculationDate(new Date()));
   }
 
   function handleReset() {
     setForm(INITIAL_FORM);
-    setErrors({});
-    setResult(null);
-    setCalculationDate("");
+    setCopied(false);
   }
 
   function handleLoadSample() {
     setForm(SAMPLE_FORM);
-    setErrors({});
-    const validation = validateDiscountProfitForm(SAMPLE_FORM);
-    if (validation.valid && validation.parsed) {
-      setResult(calculateDiscountProfit(validation.parsed));
-      setCalculationDate(formatCalculationDate(new Date()));
+    setCopied(false);
+  }
+
+  async function handleCopy() {
+    if (!result) return;
+    const text = buildSummaryCopyText(result, clientDateLabel || formatCalculationDate(new Date()));
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Ignore clipboard failure silently
     }
   }
 
@@ -136,66 +174,50 @@ export function DiscountProfitAnalyzerClient() {
                   Discount &amp; Profit Impact Analyzer
                 </h1>
                 <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-relaxed">
-                  Understand how discounts affect your product selling price, profit and profit
-                  margin. Calculate your actual profit after discounts and identify the maximum
-                  discount you can offer without making a loss.
+                  Instantly see how much profit you will make after offering a discount.
                 </p>
               </div>
 
-              {/* Calculator Card */}
-              <div className="max-w-[920px] mx-auto bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_12px_32px_-8px_rgba(55,16,36,0.1)]">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-[#E9B1C8]/60">
-                  <div>
-                    <h2 className="text-[19px] font-bold text-[#371024]">
-                      Enter Product Pricing &amp; Discount Details
-                    </h2>
-                    <p className="text-[13px] text-[#723351]">
-                      All calculations happen instantly in your browser. Nothing is saved on a
-                      server.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleLoadSample}
-                    className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3.5 py-2 rounded-xl bg-[#F9EEF3] hover:bg-[#E9B1C8]/45 border border-[#E9B1C8] text-[#723351] text-[12.5px] font-semibold transition-colors cursor-pointer shrink-0"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-[#904C6B]" aria-hidden="true" />
-                    <span>Load Example (₹600 &rarr; ₹1,000)</span>
-                  </button>
-                </div>
-
-                <form onSubmit={handleSubmit} noValidate className="space-y-5">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    {/* 1. Product Name (Optional) */}
-                    <div className="md:col-span-2 space-y-1.5">
-                      <label
-                        htmlFor="productName"
-                        className="block text-[14px] font-semibold text-[#371024]"
-                      >
-                        Product Name{" "}
-                        <span className="text-[12.5px] font-normal text-[#723351]">(Optional)</span>
-                      </label>
-                      <input
-                        id="productName"
-                        name="productName"
-                        type="text"
-                        value={form.productName}
-                        onChange={(e) => updateField("productName", e.target.value)}
-                        placeholder="e.g., Cotton Shirt"
-                        className="w-full px-4 py-3 rounded-xl border border-[#CC8BA6] text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
-                      />
-                      <p className="text-[12px] text-[#723351]/90">
-                        Used to label your analysis summary and downloadable PDF report.
+              {/* Calculator Card (Primary 3 Inputs) */}
+              <div className="max-w-[920px] mx-auto space-y-6">
+                <div className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_12px_32px_-8px_rgba(55,16,36,0.1)]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-[#E9B1C8]/60">
+                    <div>
+                      <h2 className="text-[20px] font-bold text-[#371024]">
+                        Quick Profit Check
+                      </h2>
+                      <p className="text-[13px] text-[#723351]">
+                        Enter cost, selling price, and discount. Results update automatically.
                       </p>
                     </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleLoadSample}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F9EEF3] hover:bg-[#E9B1C8]/45 border border-[#E9B1C8] text-[#723351] text-[12.5px] font-semibold transition-colors cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-[#904C6B]" aria-hidden="true" />
+                        <span>Example</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleReset}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] text-[12.5px] font-semibold transition-colors cursor-pointer"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Reset</span>
+                      </button>
+                    </div>
+                  </div>
 
-                    {/* 2. Purchase Cost */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    {/* 1. Purchase Cost */}
                     <div className="space-y-1.5">
                       <label
                         htmlFor="purchaseCost"
-                        className="block text-[14px] font-semibold text-[#371024]"
+                        className="block text-[15px] font-semibold text-[#371024]"
                       >
-                        Purchase Cost <span className="text-[#904C6B]">*</span>
+                        Purchase Cost (₹) <span className="text-[#904C6B]">*</span>
                       </label>
                       <div
                         className={`flex items-center border rounded-xl overflow-hidden focus-within:ring-2 ${
@@ -204,7 +226,7 @@ export function DiscountProfitAnalyzerClient() {
                             : "border-[#CC8BA6] focus-within:border-[#904C6B] focus-within:ring-[#904C6B]/20"
                         }`}
                       >
-                        <span className="px-3.5 py-3 bg-[#E9B1C8]/20 text-[#551F3A] text-[14px] font-semibold border-r border-[#E9B1C8]">
+                        <span className="px-4 py-3 bg-[#E9B1C8]/20 text-[#551F3A] text-[16px] font-semibold border-r border-[#E9B1C8]">
                           ₹
                         </span>
                         <input
@@ -221,31 +243,27 @@ export function DiscountProfitAnalyzerClient() {
                           aria-describedby={
                             errors.purchaseCost ? "purchaseCost-error" : "purchaseCost-help"
                           }
-                          className="w-full px-3.5 py-3 text-[14.5px] outline-none text-[#371024] placeholder:text-[#AE6987]"
+                          className="w-full px-4 py-3 text-[16px] font-semibold outline-none text-[#371024] placeholder:text-[#AE6987]"
                         />
                       </div>
                       {errors.purchaseCost ? (
-                        <p
-                          id="purchaseCost-error"
-                          role="alert"
-                          className="text-[12.5px] text-red-700 font-medium"
-                        >
+                        <p id="purchaseCost-error" role="alert" className="text-[12.5px] text-red-700 font-medium">
                           {errors.purchaseCost}
                         </p>
                       ) : (
                         <p id="purchaseCost-help" className="text-[12px] text-[#723351]/90">
-                          Cost of purchasing or landing one unit of the product.
+                          Your cost price per unit.
                         </p>
                       )}
                     </div>
 
-                    {/* 3. Original Selling Price */}
+                    {/* 2. Selling Price */}
                     <div className="space-y-1.5">
                       <label
                         htmlFor="originalSellingPrice"
-                        className="block text-[14px] font-semibold text-[#371024]"
+                        className="block text-[15px] font-semibold text-[#371024]"
                       >
-                        Original Selling Price <span className="text-[#904C6B]">*</span>
+                        Selling Price (₹) <span className="text-[#904C6B]">*</span>
                       </label>
                       <div
                         className={`flex items-center border rounded-xl overflow-hidden focus-within:ring-2 ${
@@ -254,7 +272,7 @@ export function DiscountProfitAnalyzerClient() {
                             : "border-[#CC8BA6] focus-within:border-[#904C6B] focus-within:ring-[#904C6B]/20"
                         }`}
                       >
-                        <span className="px-3.5 py-3 bg-[#E9B1C8]/20 text-[#551F3A] text-[14px] font-semibold border-r border-[#E9B1C8]">
+                        <span className="px-4 py-3 bg-[#E9B1C8]/20 text-[#551F3A] text-[16px] font-semibold border-r border-[#E9B1C8]">
                           ₹
                         </span>
                         <input
@@ -273,7 +291,7 @@ export function DiscountProfitAnalyzerClient() {
                               ? "originalSellingPrice-error"
                               : "originalSellingPrice-help"
                           }
-                          className="w-full px-3.5 py-3 text-[14.5px] outline-none text-[#371024] placeholder:text-[#AE6987]"
+                          className="w-full px-4 py-3 text-[16px] font-semibold outline-none text-[#371024] placeholder:text-[#AE6987]"
                         />
                       </div>
                       {errors.originalSellingPrice ? (
@@ -286,18 +304,18 @@ export function DiscountProfitAnalyzerClient() {
                         </p>
                       ) : (
                         <p id="originalSellingPrice-help" className="text-[12px] text-[#723351]/90">
-                          Your regular selling price per unit before applying any discount.
+                          Regular price before discount.
                         </p>
                       )}
                     </div>
 
-                    {/* 4. Discount Percentage */}
+                    {/* 3. Discount Percentage */}
                     <div className="space-y-1.5">
                       <label
                         htmlFor="discountPercentage"
-                        className="block text-[14px] font-semibold text-[#371024]"
+                        className="block text-[15px] font-semibold text-[#371024]"
                       >
-                        Discount Percentage <span className="text-[#904C6B]">*</span>
+                        Discount (%) <span className="text-[#904C6B]">*</span>
                       </label>
                       <div
                         className={`flex items-center border rounded-xl overflow-hidden focus-within:ring-2 ${
@@ -323,9 +341,9 @@ export function DiscountProfitAnalyzerClient() {
                               ? "discountPercentage-error"
                               : "discountPercentage-help"
                           }
-                          className="w-full px-3.5 py-3 text-[14.5px] outline-none text-[#371024] placeholder:text-[#AE6987]"
+                          className="w-full px-4 py-3 text-[16px] font-semibold outline-none text-[#371024] placeholder:text-[#AE6987]"
                         />
-                        <span className="px-3.5 py-3 bg-[#E9B1C8]/20 text-[#551F3A] text-[14px] font-semibold border-l border-[#E9B1C8]">
+                        <span className="px-4 py-3 bg-[#E9B1C8]/20 text-[#551F3A] text-[16px] font-semibold border-l border-[#E9B1C8]">
                           %
                         </span>
                       </div>
@@ -339,85 +357,252 @@ export function DiscountProfitAnalyzerClient() {
                         </p>
                       ) : (
                         <p id="discountPercentage-help" className="text-[12px] text-[#723351]/90">
-                          Enter any discount percentage from 0% to 100%.
+                          Discount offered (0% to 100%).
                         </p>
                       )}
                     </div>
+                  </div>
+                </div>
 
-                    {/* 5. Quantity (Optional) */}
-                    <div className="space-y-1.5">
-                      <label
-                        htmlFor="quantity"
-                        className="block text-[14px] font-semibold text-[#371024]"
-                      >
-                        Quantity{" "}
-                        <span className="text-[12.5px] font-normal text-[#723351]">(Optional)</span>
-                      </label>
-                      <input
-                        id="quantity"
-                        name="quantity"
-                        type="number"
-                        inputMode="numeric"
-                        min="1"
-                        step="1"
-                        value={form.quantity}
-                        onChange={(e) => updateField("quantity", e.target.value)}
-                        placeholder="1"
-                        aria-invalid={Boolean(errors.quantity)}
-                        aria-describedby={errors.quantity ? "quantity-error" : "quantity-help"}
-                        className={`w-full px-4 py-3 rounded-xl border text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none focus:ring-2 ${
-                          errors.quantity
-                            ? "border-red-500 focus:border-red-600 focus:ring-red-500/20"
-                            : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
-                        }`}
-                      />
-                      {errors.quantity ? (
-                        <p
-                          id="quantity-error"
-                          role="alert"
-                          className="text-[12.5px] text-red-700 font-medium"
-                        >
-                          {errors.quantity}
-                        </p>
+                {/* Live Instant Results */}
+                {result && (
+                  <div
+                    className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5"
+                    aria-live="polite"
+                  >
+                    {(() => {
+                      const statusInfo = getStatusDetails(result);
+                      const isLoss = result.status === "loss";
+                      const isBreakEven = result.status === "break-even";
+                      return (
+                        <>
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9B1C8]/60">
+                            <div className="flex flex-wrap items-center gap-2.5">
+                              <h2 className="text-[20px] font-extrabold text-[#371024]">
+                                Profit Impact Summary
+                              </h2>
+                              <span
+                                className={`inline-flex items-center gap-1.5 text-[12px] font-bold px-3 py-1 rounded-full border ${
+                                  isLoss
+                                    ? "bg-red-50 text-red-800 border-red-200"
+                                    : isBreakEven
+                                    ? "bg-amber-50 text-amber-900 border-amber-200"
+                                    : "bg-emerald-50 text-emerald-800 border-emerald-200"
+                                }`}
+                              >
+                                {isLoss ? (
+                                  <XCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                                ) : isBreakEven ? (
+                                  <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
+                                ) : (
+                                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                                )}
+                                <span>{statusInfo.label}</span>
+                              </span>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={handleCopy}
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white text-[13px] font-semibold transition-colors cursor-pointer"
+                              >
+                                {copied ? (
+                                  <>
+                                    <Check className="w-4 h-4" aria-hidden="true" />
+                                    <span>Copied!</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-4 h-4" aria-hidden="true" />
+                                    <span>Copy Results</span>
+                                  </>
+                                )}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={handleReset}
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] text-[13px] font-semibold transition-colors cursor-pointer"
+                              >
+                                <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                                <span>Reset</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          {isLoss && (
+                            <div
+                              role="alert"
+                              className="rounded-2xl bg-red-50 border border-red-200 px-4 py-3 text-[13.5px] text-red-800 font-medium flex items-start gap-2.5"
+                            >
+                              <AlertTriangle className="w-4.5 h-4.5 shrink-0 mt-0.5" aria-hidden="true" />
+                              <span>
+                                Warning: At {formatPercentage(result.discountPercentage)} discount,
+                                your selling price ({formatINR(result.discountedSellingPrice)}) is
+                                below your purchase cost ({formatINR(result.purchaseCost)}). You
+                                lose {formatINR(Math.abs(result.profitAfterDiscount))} per unit.
+                              </span>
+                            </div>
+                          )}
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            {/* Highlighted Primary Result: Profit After Discount */}
+                            <div
+                              className={`rounded-2xl p-4 sm:col-span-2 lg:col-span-1 border ${
+                                isLoss
+                                  ? "bg-red-700 border-red-800 text-white"
+                                  : "bg-[#371024] border-[#904C6B] text-white"
+                              }`}
+                            >
+                              <div className="text-[12.5px] font-semibold text-[#E9B1C8]">
+                                Profit After Discount
+                              </div>
+                              <div className="text-[28px] font-extrabold tabular-nums mt-0.5">
+                                {formatINR(result.profitAfterDiscount)}
+                              </div>
+                              <div className="text-[12px] text-[#E9B1C8]/90 mt-0.5">
+                                Per unit ({formatPercentage(result.newProfitMargin)} margin)
+                              </div>
+                            </div>
+
+                            <div className="rounded-2xl border border-[#E9B1C8] bg-[#FDF8FA] p-4">
+                              <div className="text-[12.5px] font-semibold text-[#723351]">
+                                Discounted Selling Price
+                              </div>
+                              <div className="text-[22px] font-extrabold text-[#371024] tabular-nums mt-0.5">
+                                {formatINR(result.discountedSellingPrice)}
+                              </div>
+                              <div className="text-[12px] text-[#723351]/85">
+                                Discount: {formatINR(result.discountAmount)}
+                              </div>
+                            </div>
+
+                            <div className="rounded-2xl border border-[#E9B1C8] bg-[#FDF8FA] p-4">
+                              <div className="text-[12.5px] font-semibold text-[#723351]">
+                                Profit Before Discount
+                              </div>
+                              <div className="text-[22px] font-extrabold text-[#371024] tabular-nums mt-0.5">
+                                {formatINR(result.originalProfitPerUnit)}
+                              </div>
+                              <div className="text-[12px] text-[#723351]/85">
+                                Profit reduction: {formatINR(result.profitLostPerUnit)}
+                              </div>
+                            </div>
+                          </div>
+                        </>
+                      );
+                    })()}
+                  </div>
+                )}
+
+                {/* Collapsible Advanced Settings & Full Breakdown */}
+                <div className="bg-white border border-[#E9B1C8] rounded-3xl shadow-[0_10px_28px_-8px_rgba(55,16,36,0.06)] overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setAdvancedOpen((prev) => !prev)}
+                    aria-expanded={advancedOpen}
+                    className="w-full px-6 sm:px-8 py-5 flex items-center justify-between gap-4 text-left hover:bg-[#FDF8FA] transition-colors cursor-pointer"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[18px] font-bold text-[#371024]">
+                          Advanced Settings &amp; Full Comparison
+                        </span>
+                        <span className="text-[12px] font-semibold text-[#723351] bg-[#F9EEF3] border border-[#E9B1C8] px-2.5 py-0.5 rounded-full">
+                          Optional
+                        </span>
+                      </div>
+                      <p className="text-[13px] text-[#723351] mt-0.5">
+                        Add product name, quantity, compare discount slabs, or download a PDF report.
+                      </p>
+                    </div>
+                    <span
+                      className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                        advancedOpen
+                          ? "bg-[#904C6B] text-white rotate-180"
+                          : "bg-[#E9B1C8]/30 text-[#904C6B]"
+                      }`}
+                    >
+                      <ChevronDown className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                  </button>
+
+                  {advancedOpen && (
+                    <div className="px-6 sm:px-8 pb-8 pt-6 border-t border-[#E9B1C8]/70 space-y-6 bg-[#FDF8FA]/40">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 bg-white border border-[#E9B1C8] rounded-2xl p-5">
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor="productName"
+                            className="block text-[14px] font-semibold text-[#371024]"
+                          >
+                            Product Name{" "}
+                            <span className="text-[12.5px] font-normal text-[#723351]">
+                              (Optional)
+                            </span>
+                          </label>
+                          <input
+                            id="productName"
+                            name="productName"
+                            type="text"
+                            value={form.productName}
+                            onChange={(e) => updateField("productName", e.target.value)}
+                            placeholder="e.g., Cotton Shirt"
+                            className="w-full px-4 py-2.5 rounded-xl border border-[#CC8BA6] text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
+                          />
+                        </div>
+
+                        <div className="space-y-1.5">
+                          <label
+                            htmlFor="quantity"
+                            className="block text-[14px] font-semibold text-[#371024]"
+                          >
+                            Quantity{" "}
+                            <span className="text-[12.5px] font-normal text-[#723351]">
+                              (Optional, defaults to 1)
+                            </span>
+                          </label>
+                          <input
+                            id="quantity"
+                            name="quantity"
+                            type="number"
+                            inputMode="numeric"
+                            min="1"
+                            step="1"
+                            value={form.quantity}
+                            onChange={(e) => updateField("quantity", e.target.value)}
+                            placeholder="1"
+                            aria-invalid={Boolean(errors.quantity)}
+                            className={`w-full px-4 py-2.5 rounded-xl border text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none focus:ring-2 ${
+                              errors.quantity
+                                ? "border-red-500 focus:border-red-600 focus:ring-red-500/20"
+                                : "border-[#CC8BA6] focus:border-[#904C6B] focus:ring-[#904C6B]/20"
+                            }`}
+                          />
+                          {errors.quantity && (
+                            <p role="alert" className="text-[12.5px] text-red-700 font-medium">
+                              {errors.quantity}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+
+                      {result ? (
+                        <DiscountProfitResults
+                          result={result}
+                          calculationDate={clientDateLabel || formatCalculationDate(new Date())}
+                        />
                       ) : (
-                        <p id="quantity-help" className="text-[12px] text-[#723351]/90">
-                          Positive whole number of units sold (defaults to 1).
+                        <p className="text-[13.5px] text-[#723351] bg-white border border-[#E9B1C8] rounded-2xl p-5">
+                          Enter Purchase Cost, Selling Price, and Discount above to view the full
+                          maximum-discount analysis, slab comparison table, and PDF export.
                         </p>
                       )}
                     </div>
-                  </div>
-
-                  {/* Form Actions */}
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                    <button
-                      type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.28)] transition-colors cursor-pointer"
-                    >
-                      <Calculator className="w-4.5 h-4.5" aria-hidden="true" />
-                      <span>Calculate Profit Impact</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] font-semibold text-[15px] transition-colors cursor-pointer"
-                    >
-                      <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                      <span>Reset</span>
-                    </button>
-                  </div>
-                </form>
+                  )}
+                </div>
               </div>
             </div>
           </section>
-
-          {/* Results Dashboard & Discount Comparison Analyzer */}
-          {result && (
-            <section className="w-full bg-[#F9EEF3]/45 py-12 md:py-16 border-t border-[#E9B1C8] print:bg-white print:border-0 print:py-6">
-              <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-                <DiscountProfitResults result={result} calculationDate={calculationDate} />
-              </div>
-            </section>
-          )}
 
           {/* How to Use the Tool */}
           <section className="w-full bg-white py-14 md:py-18 border-t border-[#E9B1C8] print:hidden">
@@ -556,6 +741,9 @@ export function DiscountProfitAnalyzerClient() {
                     </Link>
                     <Link href="/solutions/inventory" className="hover:text-white underline underline-offset-4">
                       Inventory &amp; Variants
+                    </Link>
+                    <Link href="/tools/mrp-discount-calculator" className="hover:text-white underline underline-offset-4">
+                      MRP &amp; Discount Calculator
                     </Link>
                     <Link href="/solutions/accounting" className="hover:text-white underline underline-offset-4">
                       GSTR &amp; Profit Tracking

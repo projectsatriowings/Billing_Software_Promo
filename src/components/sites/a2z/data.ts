@@ -29,9 +29,9 @@ export const SOLUTION_MENU_GROUPS: SolutionMenuGroup[] = [
     title: "Atriowings Tools",
     items: [
       {
-        label: "Amount to Words Converter",
-        slug: "amount-to-words-converter",
-        href: "/tools/amount-to-words-converter",
+        label: "Free Invoice Generator",
+        slug: "free-invoice-generator",
+        href: "/tools/free-invoice-generator",
         icon: "file-text",
       },
       {
@@ -619,16 +619,16 @@ export const ATRIOWINGS_TOOLS_LINKS: FooterLink[] = [
     href: "/tools/smart-reorder-planner",
   },
   {
-    label: "Amount to Words Converter",
-    href: "/tools/amount-to-words-converter",
+    label: "Barcode & Product Label Studio",
+    href: "/tools/barcode-label-studio",
   },
   {
     label: "MRP & Discount Calculator",
     href: "/tools/mrp-discount-calculator",
   },
   {
-    label: "Barcode & Product Label Studio",
-    href: "/tools/barcode-label-studio",
+    label: "Free Invoice Generator",
+    href: "/tools/free-invoice-generator",
   },
 ];
 
@@ -643,17 +643,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Platforms", href: "/#platforms" },
       { label: "Plans & Pricing", href: "/pricing" },
       { label: "FAQ", href: "/#faq" },
-    ],
-  },
-  {
-    title: "Business Solutions",
-    links: [
-      { label: "POS & Barcode Billing", href: "/solutions/pos" },
-      { label: "GST & Non-GST Invoicing", href: "/solutions/invoicing" },
-      { label: "Inventory & Variants", href: "/solutions/inventory" },
-      { label: "Returns & Credit Notes", href: "/solutions/returns-credit-notes" },
-      { label: "OCR Supplier Invoices", href: "/solutions/ocr" },
-      { label: "GSTR & Accounting", href: "/solutions/accounting" },
     ],
   },
   {

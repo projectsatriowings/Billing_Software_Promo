@@ -19,12 +19,14 @@ export function PromoBannerModal({
 }: PromoBannerModalProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const isToolsRoute = pathname === "/tools" || (pathname?.startsWith("/tools/") ?? false);
   const [visibleIndex, setVisibleIndex] = useState<number | null>(null);
   const queuedIndexRef = useRef<number | null>(null);
   const downloadOpenRef = useRef(isDownloadModalOpen);
 
   useEffect(() => {
     downloadOpenRef.current = isDownloadModalOpen;
+    if (isToolsRoute) return;
     if (!isDownloadModalOpen && queuedIndexRef.current !== null) {
       const next = queuedIndexRef.current;
       queuedIndexRef.current = null;
@@ -33,9 +35,14 @@ export function PromoBannerModal({
       }, 250);
       return () => clearTimeout(flushTimer);
     }
-  }, [isDownloadModalOpen]);
+  }, [isDownloadModalOpen, isToolsRoute]);
 
   useEffect(() => {
+    if (isToolsRoute) {
+      queuedIndexRef.current = null;
+      return;
+    }
+
     const showOrQueue = (index: number) => {
       if (index >= PROMO_BANNERS.length) return;
       if (downloadOpenRef.current) {
@@ -57,10 +64,10 @@ export function PromoBannerModal({
       clearTimeout(firstTimer);
       clearTimeout(secondTimer);
     };
-  }, []);
+  }, [isToolsRoute]);
 
   useEffect(() => {
-    if (visibleIndex === null) return;
+    if (isToolsRoute || visibleIndex === null) return;
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
         setVisibleIndex(null);
@@ -68,9 +75,9 @@ export function PromoBannerModal({
     }
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [visibleIndex]);
+  }, [isToolsRoute, visibleIndex]);
 
-  if (visibleIndex === null) return null;
+  if (isToolsRoute || visibleIndex === null) return null;
 
   const banner = PROMO_BANNERS[visibleIndex];
   if (!banner) return null;

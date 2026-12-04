@@ -1,24 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
+  AlertTriangle,
   ArrowRight,
   Calculator,
+  Check,
+  CheckCircle2,
   ChevronDown,
+  Copy,
+  Info,
   Package,
   RotateCcw,
-  Settings2,
   Sparkles,
 } from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
 import {
+  buildSmartReorderCopyText,
   calculateSmartReorder,
-  ReorderFieldErrorKey,
+  formatDays,
+  formatUnits,
+  getStockStatusMeta,
   ReorderFormErrors,
   SalesInputMode,
   SmartReorderFormValues,
-  SmartReorderResult,
   validateSmartReorderForm,
 } from "@/lib/tools/smartReorderEngine";
 import {
@@ -26,6 +32,8 @@ import {
   REORDER_STEPS,
 } from "./smartReorderContent";
 import { SmartReorderResults } from "./SmartReorderResults";
+
+const emptySubscribe = () => () => {};
 
 const INITIAL_FORM: SmartReorderFormValues = {
   productName: "",
@@ -37,7 +45,7 @@ const INITIAL_FORM: SmartReorderFormValues = {
   totalUnitsSold: "",
   salesPeriodDays: "30",
   safetyStock: "",
-  desiredCoverageDays: "30",
+  desiredCoverageDays: "14",
   purchasePrice: "",
   minimumOrderQuantity: "",
   packSize: "",
@@ -46,14 +54,14 @@ const INITIAL_FORM: SmartReorderFormValues = {
 const SAMPLE_FORM: SmartReorderFormValues = {
   productName: "Cotton T-Shirt (Size M)",
   currentStock: "40",
-  minimumStockLevel: "25",
+  minimumStockLevel: "",
   leadTimeDays: "7",
   salesInputMode: "direct",
   averageDailySales: "5",
   totalUnitsSold: "",
   salesPeriodDays: "30",
-  safetyStock: "10",
-  desiredCoverageDays: "30",
+  safetyStock: "",
+  desiredCoverageDays: "14",
   purchasePrice: "100",
   minimumOrderQuantity: "",
   packSize: "",
@@ -154,64 +162,99 @@ function NumberInputField({
 
 export function SmartReorderClient() {
   const [form, setForm] = useState<SmartReorderFormValues>(INITIAL_FORM);
-  const [errors, setErrors] = useState<ReorderFormErrors>({});
-  const [result, setResult] = useState<SmartReorderResult | null>(null);
-  const [calculationDate, setCalculationDate] = useState<string>("");
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
+  const clientDateLabel = useSyncExternalStore(
+    emptySubscribe,
+    () => formatCalculationDate(new Date()),
+    () => ""
+  );
+
+  const hasCoreInputs =
+    form.currentStock.trim() !== "" &&
+    form.leadTimeDays.trim() !== "" &&
+    (form.salesInputMode === "direct"
+      ? form.averageDailySales.trim() !== ""
+      : form.totalUnitsSold.trim() !== "");
+
+  const livePlan = useMemo(() => {
+    const validation = validateSmartReorderForm(form);
+    if (!hasCoreInputs) {
+      const partialErrors: ReorderFormErrors = {};
+      if (form.currentStock.trim() !== "" && validation.errors.currentStock) {
+        partialErrors.currentStock = validation.errors.currentStock;
+      }
+      if (form.leadTimeDays.trim() !== "" && validation.errors.leadTimeDays) {
+        partialErrors.leadTimeDays = validation.errors.leadTimeDays;
+      }
+      if (form.averageDailySales.trim() !== "" && validation.errors.averageDailySales) {
+        partialErrors.averageDailySales = validation.errors.averageDailySales;
+      }
+      if (form.totalUnitsSold.trim() !== "" && validation.errors.totalUnitsSold) {
+        partialErrors.totalUnitsSold = validation.errors.totalUnitsSold;
+      }
+      if (form.safetyStock.trim() !== "" && validation.errors.safetyStock) {
+        partialErrors.safetyStock = validation.errors.safetyStock;
+      }
+      if (form.desiredCoverageDays.trim() !== "" && validation.errors.desiredCoverageDays) {
+        partialErrors.desiredCoverageDays = validation.errors.desiredCoverageDays;
+      }
+      if (form.purchasePrice.trim() !== "" && validation.errors.purchasePrice) {
+        partialErrors.purchasePrice = validation.errors.purchasePrice;
+      }
+      if (form.minimumOrderQuantity.trim() !== "" && validation.errors.minimumOrderQuantity) {
+        partialErrors.minimumOrderQuantity = validation.errors.minimumOrderQuantity;
+      }
+      if (form.packSize.trim() !== "" && validation.errors.packSize) {
+        partialErrors.packSize = validation.errors.packSize;
+      }
+      return { errors: partialErrors, result: null };
+    }
+
+    if (!validation.valid || !validation.parsed) {
+      return { errors: validation.errors, result: null };
+    }
+
+    return {
+      errors: {} as ReorderFormErrors,
+      result: calculateSmartReorder(validation.parsed),
+    };
+  }, [form, hasCoreInputs]);
+
+  const errors = livePlan.errors;
+  const result = livePlan.result;
 
   function updateField<K extends keyof SmartReorderFormValues>(
     field: K,
     value: SmartReorderFormValues[K]
   ) {
     setForm((prev) => ({ ...prev, [field]: value }));
-    if (field !== "productName" && field !== "salesInputMode") {
-      const errorKey = field as ReorderFieldErrorKey;
-      if (errors[errorKey]) {
-        setErrors((prev) => {
-          const next = { ...prev };
-          delete next[errorKey];
-          return next;
-        });
-      }
-    }
   }
 
   function handleModeChange(mode: SalesInputMode) {
     setForm((prev) => ({ ...prev, salesInputMode: mode }));
-    setErrors((prev) => {
-      const next = { ...prev };
-      delete next.averageDailySales;
-      delete next.totalUnitsSold;
-      return next;
-    });
-  }
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    const validation = validateSmartReorderForm(form);
-    if (!validation.valid || !validation.parsed) {
-      setErrors(validation.errors);
-      return;
-    }
-    setErrors({});
-    setResult(calculateSmartReorder(validation.parsed));
-    setCalculationDate(formatCalculationDate(new Date()));
   }
 
   function handleReset() {
     setForm(INITIAL_FORM);
-    setErrors({});
-    setResult(null);
-    setCalculationDate("");
+    setCopied(false);
   }
 
   function handleLoadSample() {
     setForm(SAMPLE_FORM);
-    setErrors({});
-    const validation = validateSmartReorderForm(SAMPLE_FORM);
-    if (validation.valid && validation.parsed) {
-      setResult(calculateSmartReorder(validation.parsed));
-      setCalculationDate(formatCalculationDate(new Date()));
+    setCopied(false);
+  }
+
+  async function handleCopy() {
+    if (!result) return;
+    const text = buildSmartReorderCopyText(result, clientDateLabel || formatCalculationDate(new Date()));
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2200);
+    } catch {
+      // Ignore clipboard failure silently
     }
   }
 
@@ -261,290 +304,408 @@ export function SmartReorderClient() {
                 </p>
               </div>
 
-              {/* Calculator Form */}
-              <form onSubmit={handleSubmit} noValidate className="max-w-[980px] mx-auto space-y-6">
-                {/* Top Helper Bar */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white border border-[#E9B1C8] rounded-2xl px-5 py-4 shadow-xs">
-                  <p className="text-[13px] text-[#723351]">
-                    All inventory and purchase calculations happen locally in your browser.
-                  </p>
-                  <button
-                    type="button"
-                    onClick={handleLoadSample}
-                    className="inline-flex items-center gap-1.5 self-start sm:self-auto px-3.5 py-2 rounded-xl bg-[#F9EEF3] hover:bg-[#E9B1C8]/45 border border-[#E9B1C8] text-[#723351] text-[12.5px] font-semibold transition-colors cursor-pointer shrink-0"
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-[#904C6B]" aria-hidden="true" />
-                    <span>Load Example Product</span>
-                  </button>
-                </div>
-
-                {/* Product Details */}
+              {/* Calculator Form (Primary 3 Inputs) */}
+              <div className="max-w-[980px] mx-auto space-y-6">
                 <div className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5">
-                  <div className="flex items-center gap-3 pb-4 border-b border-[#E9B1C8]/60">
-                    <span className="w-10 h-10 rounded-xl bg-[#E9B1C8]/35 text-[#904C6B] flex items-center justify-center shrink-0">
-                      <Package className="w-5 h-5" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h2 className="text-[19px] font-bold text-[#371024]">Product Details</h2>
-                      <p className="text-[13px] text-[#723351]">
-                        Enter current stock on hand, supplier delivery lead time, and sales pace.
-                      </p>
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9B1C8]/60">
+                    <div className="flex items-center gap-3">
+                      <span className="w-10 h-10 rounded-xl bg-[#E9B1C8]/35 text-[#904C6B] flex items-center justify-center shrink-0">
+                        <Package className="w-5 h-5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <h2 className="text-[20px] font-bold text-[#371024]">
+                          Quick Reorder Check
+                        </h2>
+                        <p className="text-[13px] text-[#723351]">
+                          Enter stock, daily sales, and delivery time. Results update automatically.
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleLoadSample}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#F9EEF3] hover:bg-[#E9B1C8]/45 border border-[#E9B1C8] text-[#723351] text-[12.5px] font-semibold transition-colors cursor-pointer"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-[#904C6B]" aria-hidden="true" />
+                        <span>Example</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={handleReset}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] text-[12.5px] font-semibold transition-colors cursor-pointer"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Reset</span>
+                      </button>
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div className="md:col-span-2 space-y-1.5">
-                      <label
-                        htmlFor="productName"
-                        className="block text-[14px] font-semibold text-[#371024]"
-                      >
-                        Product Name{" "}
-                        <span className="text-[12.5px] font-normal text-[#723351]">(Optional)</span>
-                      </label>
-                      <input
-                        id="productName"
-                        name="productName"
-                        type="text"
-                        value={form.productName}
-                        onChange={(e) => updateField("productName", e.target.value)}
-                        placeholder="e.g., Cotton T-Shirt (Size M)"
-                        className="w-full px-4 py-2.5 rounded-xl border border-[#CC8BA6] text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
-                      />
-                      <p className="text-[12px] text-[#723351]/90">
-                        Used to label your reorder summary and downloadable PDF report.
-                      </p>
-                    </div>
-
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <NumberInputField
                       id="currentStock"
-                      label="Current Available Stock"
+                      label="Current Stock"
                       value={form.currentStock}
                       onChange={(v) => updateField("currentStock", v)}
                       placeholder="e.g., 40"
                       suffix="units"
                       requiredMark
-                      helpText="Total sellable units currently available in your store or godown."
+                      helpText="Sellable units currently in your store."
                       error={errors.currentStock}
                     />
 
                     <NumberInputField
-                      id="minimumStockLevel"
-                      label="Minimum Stock Level"
-                      value={form.minimumStockLevel}
-                      onChange={(v) => updateField("minimumStockLevel", v)}
-                      placeholder="e.g., 25"
-                      suffix="units"
-                      optional
-                      helpText="Optional alert threshold already used in your store."
-                      error={errors.minimumStockLevel}
+                      id="averageDailySales"
+                      label="Average Daily Sales"
+                      value={form.averageDailySales}
+                      onChange={(v) => updateField("averageDailySales", v)}
+                      placeholder="e.g., 5"
+                      suffix="units/day"
+                      requiredMark
+                      helpText="Units sold per day (enter 0 if no sales)."
+                      error={errors.averageDailySales}
                     />
 
                     <NumberInputField
                       id="leadTimeDays"
-                      label="Supplier Lead Time"
+                      label="Supplier Delivery Time"
                       value={form.leadTimeDays}
                       onChange={(v) => updateField("leadTimeDays", v)}
                       placeholder="e.g., 7"
                       suffix="days"
                       requiredMark
-                      helpText="Number of days from placing an order until stock arrives."
+                      helpText="Days from placing order until stock arrives."
                       error={errors.leadTimeDays}
                     />
+                  </div>
 
-                    {/* Sales Velocity Mode Selector */}
-                    <div className="md:col-span-2 rounded-2xl bg-[#FDF8FA] border border-[#E9B1C8] p-4 sm:p-5 space-y-4">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                          <div className="text-[14px] font-bold text-[#371024]">
-                            Sales Velocity Input Mode
-                          </div>
-                          <p className="text-[12.5px] text-[#723351]">
-                            Enter average daily sales directly, or compute it from total units sold.
-                          </p>
-                        </div>
-                        <div className="inline-flex rounded-xl bg-white border border-[#CC8BA6] p-1 self-start sm:self-auto">
-                          <button
-                            type="button"
-                            onClick={() => handleModeChange("direct")}
-                            className={`px-3 py-1.5 rounded-lg text-[12.5px] font-semibold transition-colors cursor-pointer ${
-                              form.salesInputMode === "direct"
-                                ? "bg-[#904C6B] text-white"
-                                : "text-[#551F3A] hover:text-[#904C6B]"
-                            }`}
-                          >
-                            Average Daily Sales
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleModeChange("period")}
-                            className={`px-3 py-1.5 rounded-lg text-[12.5px] font-semibold transition-colors cursor-pointer ${
-                              form.salesInputMode === "period"
-                                ? "bg-[#904C6B] text-white"
-                                : "text-[#551F3A] hover:text-[#904C6B]"
-                            }`}
-                          >
-                            Total Units Sold / Period
-                          </button>
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        {form.salesInputMode === "direct" ? (
-                          <NumberInputField
-                            id="averageDailySales"
-                            label="Average Daily Sales"
-                            value={form.averageDailySales}
-                            onChange={(v) => updateField("averageDailySales", v)}
-                            placeholder="e.g., 5"
-                            suffix="units/day"
-                            requiredMark
-                            helpText="Average units sold per day (enter 0 if there are no recent sales)."
-                            error={errors.averageDailySales}
-                          />
-                        ) : (
-                          <NumberInputField
-                            id="totalUnitsSold"
-                            label="Total Units Sold"
-                            value={form.totalUnitsSold}
-                            onChange={(v) => updateField("totalUnitsSold", v)}
-                            placeholder="e.g., 150"
-                            suffix="units"
-                            requiredMark
-                            helpText="Total units sold over the calculation period shown alongside."
-                            error={errors.totalUnitsSold}
-                          />
-                        )}
-
-                        <NumberInputField
-                          id="salesPeriodDays"
-                          label="Average Daily Sales Calculation Period"
-                          value={form.salesPeriodDays}
-                          onChange={(v) => updateField("salesPeriodDays", v)}
-                          placeholder="30"
-                          suffix="days"
-                          optional
-                          helpText="Period used to compute daily sales when calculating from total units sold (default 30 days)."
-                          error={errors.salesPeriodDays}
-                        />
-                      </div>
-                    </div>
+                  {/* Transparent Default Assumptions */}
+                  <div className="rounded-2xl bg-[#F9EEF3]/75 border border-[#E9B1C8] px-4 py-2.5 flex items-start gap-2 text-[12.5px] text-[#551F3A]">
+                    <Info className="w-4 h-4 text-[#904C6B] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>
+                      Default assumptions: <strong>Safety Stock = {form.safetyStock.trim() || "0"} units</strong>{" "}
+                      &middot; <strong>Desired Stock Coverage = {form.desiredCoverageDays.trim() || "14"} days</strong>{" "}
+                      (adjustable in Advanced Settings below).
+                    </span>
                   </div>
                 </div>
 
-                {/* Reorder Settings */}
-                <div className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5">
-                  <div className="flex items-center gap-3 pb-4 border-b border-[#E9B1C8]/60">
-                    <span className="w-10 h-10 rounded-xl bg-[#E9B1C8]/35 text-[#904C6B] flex items-center justify-center shrink-0">
-                      <Settings2 className="w-5 h-5" aria-hidden="true" />
-                    </span>
+                {/* Live Instant Reorder Summary */}
+                {result && (
+                  <div
+                    className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5"
+                    aria-live="polite"
+                  >
+                    {(() => {
+                      const statusDetails = getStockStatusMeta(result.status);
+                      const isUrgent = result.status === "reorder-now";
+                      const isSoon = result.status === "reorder-soon";
+                      const isNoSales = result.status === "no-sales-data";
+                      return (
+                        <>
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9B1C8]/60">
+                            <div className="flex flex-wrap items-center gap-2.5">
+                              <h2 className="text-[20px] font-extrabold text-[#371024]">
+                                Reorder Recommendation
+                              </h2>
+                              <span
+                                className={`inline-flex items-center gap-1.5 text-[12px] font-bold px-3 py-1 rounded-full border ${
+                                  isUrgent
+                                    ? "bg-red-50 text-red-800 border-red-200"
+                                    : isSoon
+                                    ? "bg-amber-50 text-amber-900 border-amber-200"
+                                    : isNoSales
+                                    ? "bg-slate-100 text-slate-700 border-slate-300"
+                                    : "bg-emerald-50 text-emerald-800 border-emerald-200"
+                                }`}
+                              >
+                                {isUrgent || isSoon ? (
+                                  <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
+                                ) : isNoSales ? (
+                                  <Info className="w-3.5 h-3.5" aria-hidden="true" />
+                                ) : (
+                                  <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
+                                )}
+                                <span>{statusDetails.label}</span>
+                              </span>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={handleCopy}
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white text-[13px] font-semibold transition-colors cursor-pointer"
+                              >
+                                {copied ? (
+                                  <>
+                                    <Check className="w-4 h-4" aria-hidden="true" />
+                                    <span>Copied!</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Copy className="w-4 h-4" aria-hidden="true" />
+                                    <span>Copy Summary</span>
+                                  </>
+                                )}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={handleReset}
+                                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] text-[13px] font-semibold transition-colors cursor-pointer"
+                              >
+                                <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                                <span>Reset</span>
+                              </button>
+                            </div>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div className="rounded-2xl border border-[#904C6B] bg-[#371024] text-white p-4">
+                              <div className="text-[12.5px] font-semibold text-[#E9B1C8]">
+                                Recommended Order Quantity
+                              </div>
+                              <div className="text-[26px] font-extrabold tabular-nums mt-0.5">
+                                {isNoSales
+                                  ? "0 units"
+                                  : `${formatUnits(result.finalRecommendedQuantity)} units`}
+                              </div>
+                              <div className="text-[12px] text-[#E9B1C8]/90 mt-0.5">
+                                {isNoSales
+                                  ? "No reorder recommended without sales"
+                                  : `To cover ${result.desiredCoverageDays} days`}
+                              </div>
+                            </div>
+
+                            <div className="rounded-2xl border border-[#E9B1C8] bg-[#FDF8FA] p-4">
+                              <div className="text-[12.5px] font-semibold text-[#723351]">
+                                Days of Stock Remaining
+                              </div>
+                              <div className="text-[22px] font-extrabold text-[#371024] tabular-nums mt-0.5">
+                                {result.daysOfStockRemaining === null
+                                  ? "No Sales Data"
+                                  : `${formatDays(result.daysOfStockRemaining)} days`}
+                              </div>
+                              <div className="text-[12px] text-[#723351]/85">
+                                At {formatUnits(result.averageDailySales)} units/day
+                              </div>
+                            </div>
+
+                            <div className="rounded-2xl border border-[#E9B1C8] bg-[#FDF8FA] p-4">
+                              <div className="text-[12.5px] font-semibold text-[#723351]">
+                                Reorder Point
+                              </div>
+                              <div className="text-[22px] font-extrabold text-[#371024] tabular-nums mt-0.5">
+                                {formatUnits(result.reorderPoint)} units
+                              </div>
+                              <div className="text-[12px] text-[#723351]/85">
+                                Lead time ({result.leadTimeDays}d) + safety ({result.safetyStock})
+                              </div>
+                            </div>
+                          </div>
+
+                          <p className="text-[13px] text-[#551F3A]/90">{statusDetails.summary}</p>
+                        </>
+                      );
+                    })()}
+                  </div>
+                )}
+
+                {/* Collapsible Advanced Settings (Collapsed Initially) */}
+                <div className="bg-white border border-[#E9B1C8] rounded-3xl shadow-[0_10px_28px_-8px_rgba(55,16,36,0.06)] overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setAdvancedOpen((prev) => !prev)}
+                    aria-expanded={advancedOpen}
+                    className="w-full px-6 sm:px-8 py-5 flex items-center justify-between gap-4 text-left hover:bg-[#FDF8FA] transition-colors cursor-pointer"
+                  >
                     <div>
-                      <h2 className="text-[19px] font-bold text-[#371024]">Reorder Settings</h2>
-                      <p className="text-[13px] text-[#723351]">
-                        Configure safety stock buffer, coverage days, purchase price, and supplier
-                        order rules.
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-[18px] font-bold text-[#371024]">
+                          Advanced Reorder Settings &amp; Cost Estimate
+                        </span>
+                        <span className="text-[12px] font-semibold text-[#723351] bg-[#F9EEF3] border border-[#E9B1C8] px-2.5 py-0.5 rounded-full">
+                          Optional
+                        </span>
+                      </div>
+                      <p className="text-[13px] text-[#723351] mt-0.5">
+                        Configure safety stock, coverage days, purchase price, MOQ, pack size, or
+                        download PDF.
                       </p>
                     </div>
-                  </div>
+                    <span
+                      className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                        advancedOpen
+                          ? "bg-[#904C6B] text-white rotate-180"
+                          : "bg-[#E9B1C8]/30 text-[#904C6B]"
+                      }`}
+                    >
+                      <ChevronDown className="w-5 h-5" aria-hidden="true" />
+                    </span>
+                  </button>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <NumberInputField
-                      id="safetyStock"
-                      label="Safety Stock"
-                      value={form.safetyStock}
-                      onChange={(v) => updateField("safetyStock", v)}
-                      placeholder="e.g., 10"
-                      suffix="units"
-                      optional
-                      helpText="Extra emergency units kept to absorb unexpected demand or supplier delays (defaults to 0)."
-                      error={errors.safetyStock}
-                    />
+                  {advancedOpen && (
+                    <div className="px-6 sm:px-8 pb-8 pt-6 border-t border-[#E9B1C8]/70 space-y-6 bg-[#FDF8FA]/40">
+                      <div className="bg-white border border-[#E9B1C8] rounded-2xl p-5 sm:p-6 space-y-5">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                          <div className="md:col-span-2 space-y-1.5">
+                            <label
+                              htmlFor="productName"
+                              className="block text-[14px] font-semibold text-[#371024]"
+                            >
+                              Product Name{" "}
+                              <span className="text-[12.5px] font-normal text-[#723351]">
+                                (Optional)
+                              </span>
+                            </label>
+                            <input
+                              id="productName"
+                              name="productName"
+                              type="text"
+                              value={form.productName}
+                              onChange={(e) => updateField("productName", e.target.value)}
+                              placeholder="e.g., Cotton T-Shirt (Size M)"
+                              className="w-full px-4 py-2.5 rounded-xl border border-[#CC8BA6] text-[14.5px] text-[#371024] placeholder:text-[#AE6987] outline-none focus:border-[#904C6B] focus:ring-2 focus:ring-[#904C6B]/20"
+                            />
+                          </div>
 
-                    <NumberInputField
-                      id="desiredCoverageDays"
-                      label="Desired Stock Coverage After Reorder"
-                      value={form.desiredCoverageDays}
-                      onChange={(v) => updateField("desiredCoverageDays", v)}
-                      placeholder="30"
-                      suffix="days"
-                      requiredMark
-                      helpText="How many days of sales you want the reordered stock to cover."
-                      error={errors.desiredCoverageDays}
-                    />
+                          <NumberInputField
+                            id="safetyStock"
+                            label="Safety Stock"
+                            value={form.safetyStock}
+                            onChange={(v) => updateField("safetyStock", v)}
+                            placeholder="0"
+                            suffix="units"
+                            optional
+                            helpText="Extra buffer units kept for unexpected demand (default 0)."
+                            error={errors.safetyStock}
+                          />
 
-                    <NumberInputField
-                      id="purchasePrice"
-                      label="Purchase Price Per Unit"
-                      value={form.purchasePrice}
-                      onChange={(v) => updateField("purchasePrice", v)}
-                      placeholder="e.g., 100"
-                      prefix="₹"
-                      optional
-                      helpText="Cost per unit from your supplier. Leave blank if unknown."
-                      error={errors.purchasePrice}
-                    />
+                          <NumberInputField
+                            id="desiredCoverageDays"
+                            label="Desired Stock Coverage"
+                            value={form.desiredCoverageDays}
+                            onChange={(v) => updateField("desiredCoverageDays", v)}
+                            placeholder="14"
+                            suffix="days"
+                            optional
+                            helpText="Days of sales you want the reordered stock to cover (default 14)."
+                            error={errors.desiredCoverageDays}
+                          />
 
-                    <NumberInputField
-                      id="minimumOrderQuantity"
-                      label="Minimum Order Quantity (MOQ)"
-                      value={form.minimumOrderQuantity}
-                      onChange={(v) => updateField("minimumOrderQuantity", v)}
-                      placeholder="e.g., 150"
-                      suffix="units"
-                      step="1"
-                      min="1"
-                      optional
-                      helpText="Smallest order quantity accepted by your supplier when reordering."
-                      error={errors.minimumOrderQuantity}
-                    />
+                          <NumberInputField
+                            id="purchasePrice"
+                            label="Purchase Price Per Unit"
+                            value={form.purchasePrice}
+                            onChange={(v) => updateField("purchasePrice", v)}
+                            placeholder="e.g., 100"
+                            prefix="₹"
+                            optional
+                            helpText="Used to estimate total purchase order cost."
+                            error={errors.purchasePrice}
+                          />
 
-                    <div className="md:col-span-2">
-                      <NumberInputField
-                        id="packSize"
-                        label="Pack Size / Order Multiple"
-                        value={form.packSize}
-                        onChange={(v) => updateField("packSize", v)}
-                        placeholder="e.g., 12"
-                        suffix="units/pack"
-                        step="1"
-                        min="1"
-                        optional
-                        helpText="If your supplier sells only in fixed cartons or bundles (e.g., 12 units/box), orders round up to the next multiple."
-                        error={errors.packSize}
-                      />
+                          <NumberInputField
+                            id="minimumOrderQuantity"
+                            label="Minimum Order Quantity (MOQ)"
+                            value={form.minimumOrderQuantity}
+                            onChange={(v) => updateField("minimumOrderQuantity", v)}
+                            placeholder="e.g., 50"
+                            suffix="units"
+                            step="1"
+                            min="1"
+                            optional
+                            helpText="Smallest order quantity accepted by your supplier."
+                            error={errors.minimumOrderQuantity}
+                          />
+
+                          <NumberInputField
+                            id="packSize"
+                            label="Pack Size / Order Multiple"
+                            value={form.packSize}
+                            onChange={(v) => updateField("packSize", v)}
+                            placeholder="e.g., 12"
+                            suffix="units/pack"
+                            step="1"
+                            min="1"
+                            optional
+                            helpText="Rounds order quantity up to fixed carton/bundle multiples."
+                            error={errors.packSize}
+                          />
+
+                          <div className="space-y-1.5">
+                            <span className="block text-[14px] font-semibold text-[#371024]">
+                              Sales Input Mode
+                            </span>
+                            <div className="inline-flex rounded-xl bg-[#FDF8FA] border border-[#CC8BA6] p-1">
+                              <button
+                                type="button"
+                                onClick={() => handleModeChange("direct")}
+                                className={`px-3 py-1.5 rounded-lg text-[12.5px] font-semibold transition-colors cursor-pointer ${
+                                  form.salesInputMode === "direct"
+                                    ? "bg-[#904C6B] text-white"
+                                    : "text-[#551F3A]"
+                                }`}
+                              >
+                                Daily Average
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleModeChange("period")}
+                                className={`px-3 py-1.5 rounded-lg text-[12.5px] font-semibold transition-colors cursor-pointer ${
+                                  form.salesInputMode === "period"
+                                    ? "bg-[#904C6B] text-white"
+                                    : "text-[#551F3A]"
+                                }`}
+                              >
+                                Total / Period
+                              </button>
+                            </div>
+                          </div>
+
+                          {form.salesInputMode === "period" && (
+                            <>
+                              <NumberInputField
+                                id="totalUnitsSold"
+                                label="Total Units Sold"
+                                value={form.totalUnitsSold}
+                                onChange={(v) => updateField("totalUnitsSold", v)}
+                                placeholder="e.g., 150"
+                                suffix="units"
+                                helpText="Total units sold during the period."
+                                error={errors.totalUnitsSold}
+                              />
+                              <NumberInputField
+                                id="salesPeriodDays"
+                                label="Period Length"
+                                value={form.salesPeriodDays}
+                                onChange={(v) => updateField("salesPeriodDays", v)}
+                                placeholder="30"
+                                suffix="days"
+                                helpText="Number of days in the sales period."
+                                error={errors.salesPeriodDays}
+                              />
+                            </>
+                          )}
+                        </div>
+                      </div>
+
+                      {result ? (
+                        <SmartReorderResults
+                          result={result}
+                          calculationDate={clientDateLabel || formatCalculationDate(new Date())}
+                        />
+                      ) : (
+                        <p className="text-[13.5px] text-[#723351] bg-white border border-[#E9B1C8] rounded-2xl p-5">
+                          Enter Current Stock, Average Daily Sales, and Supplier Delivery Time above
+                          to view the full reorder breakdown, cost estimate, and PDF export.
+                        </p>
+                      )}
                     </div>
-                  </div>
-
-                  {/* Form Buttons */}
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-                    <button
-                      type="submit"
-                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[15px] shadow-[0_6px_18px_rgba(114,51,81,0.28)] transition-colors cursor-pointer"
-                    >
-                      <Calculator className="w-4.5 h-4.5" aria-hidden="true" />
-                      <span>Calculate / Update Recommendation</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] font-semibold text-[15px] transition-colors cursor-pointer"
-                    >
-                      <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                      <span>Reset</span>
-                    </button>
-                  </div>
+                  )}
                 </div>
-              </form>
+              </div>
             </div>
           </section>
-
-          {/* Results Dashboard */}
-          {result && (
-            <section className="w-full bg-[#F9EEF3]/45 py-12 md:py-16 border-t border-[#E9B1C8] print:bg-white print:border-0 print:py-6">
-              <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-                <SmartReorderResults result={result} calculationDate={calculationDate} />
-              </div>
-            </section>
-          )}
 
           {/* How to Use This Tool */}
           <section className="w-full bg-white py-14 md:py-18 border-t border-[#E9B1C8] print:hidden">
@@ -689,6 +850,12 @@ export function SmartReorderClient() {
                       className="hover:text-white underline underline-offset-4"
                     >
                       Discount &amp; Profit Analyzer
+                    </Link>
+                    <Link
+                      href="/tools/barcode-label-studio"
+                      className="hover:text-white underline underline-offset-4"
+                    >
+                      Barcode &amp; Product Label Studio
                     </Link>
                     <Link
                       href="/tools/daily-cash-upi-reconciliation"
