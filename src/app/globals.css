@@ -449,3 +449,125 @@
 .faq-node-halo {
   animation: faq-halo-pulse 2.2s ease-in-out infinite;
 }
+
+/* ==========================================================================
+   Atriowings Visual & Motion Design System (Glassmorphism, Restrained Neon,
+   Image Mask Reveals & Scroll Choreography)
+   ========================================================================== */
+
+.glass-light {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(249, 238, 243, 0.72) 100%);
+  border: 1px solid rgba(233, 177, 200, 0.72);
+  box-shadow:
+    0 18px 44px -18px rgba(55, 16, 36, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.glass-dark {
+  background: linear-gradient(145deg, rgba(85, 31, 58, 0.72) 0%, rgba(55, 16, 36, 0.84) 100%);
+  border: 1px solid rgba(233, 177, 200, 0.24);
+  box-shadow:
+    0 24px 56px -20px rgba(24, 5, 15, 0.55),
+    inset 0 1px 0 rgba(233, 177, 200, 0.22);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+@media (max-width: 767px) {
+  .glass-light {
+    background: rgba(255, 255, 255, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+  .glass-dark {
+    background: rgba(55, 16, 36, 0.92);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Restrained Brand-Derived Neon Accents */
+.neon-edge-rose {
+  box-shadow:
+    0 0 0 1px rgba(233, 177, 200, 0.52),
+    0 10px 28px -10px rgba(144, 76, 107, 0.34),
+    0 0 18px -6px rgba(233, 177, 200, 0.38);
+}
+
+.neon-edge-dark {
+  box-shadow:
+    0 0 0 1px rgba(233, 177, 200, 0.32),
+    0 14px 36px -14px rgba(144, 76, 107, 0.48),
+    0 0 22px -6px rgba(204, 139, 166, 0.32);
+}
+
+.neon-cta-hover {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease, background-color 200ms ease;
+}
+
+.neon-cta-hover:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 10px 26px -6px rgba(144, 76, 107, 0.45),
+    0 0 16px -2px rgba(233, 177, 200, 0.55);
+}
+
+@keyframes glass-sweep-beam {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.45;
+  }
+  65% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.glass-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(233, 177, 200, 0.24), transparent);
+  pointer-events: none;
+  animation: glass-sweep-beam 7.5s ease-in-out infinite;
+}
+
+@keyframes neon-path-pulse {
+  from {
+    stroke-dashoffset: 320;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-neon-path {
+  animation: neon-path-pulse 3.6s linear infinite;
+}
+
+@keyframes neon-node-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.06);
+  }
+}
+
+.animate-neon-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: neon-node-breathe 3.2s ease-in-out infinite;
+}
