@@ -72,7 +72,6 @@ export const SOLUTION_MENU_GROUPS: SolutionMenuGroup[] = [
       { label: "Grocery & Supermarkets", slug: "supermarket", icon: "cart" },
       { label: "Retail Stores", slug: "retail", icon: "store" },
       { label: "Textile & Apparel", slug: "clothing", icon: "shirt" },
-      { label: "Wholesale & Distributors", slug: "wholesale", icon: "truck" },
     ],
   },
 ];
@@ -81,7 +80,7 @@ export const TRUST_STRIP_ITEMS = [
   { label: "GST & Non-GST Billing", icon: "receipt" },
   { label: "Staff Permissions & Control", icon: "shield" },
   { label: "Thermal, A4 & A5 Printing", icon: "printer" },
-  { label: "Grocery, Retail, Textile & Wholesale", icon: "store" },
+  { label: "Retail, Supermarket & Textile Ready", icon: "store" },
 ];
 
 export const KEY_HIGHLIGHTS = [
@@ -540,18 +539,12 @@ export const BUSINESS_TYPES = [
     desc: "Track size, colour, material, and pattern variants, inward size-ratio packs, print thermal hangtags, and handle instant size exchanges.",
     icon: "shirt",
   },
-  {
-    title: "Wholesale & Distributors",
-    slug: "wholesale",
-    desc: "Generate B2B GST invoices, manage party credit limits and pending dues, apply bulk pricing, and print Wholesale A4 bills.",
-    icon: "truck",
-  },
 ];
 
 export const FAQS = [
   {
     q: "What is Atriowings Billing Software?",
-    a: "Atriowings Billing Software is an all-in-one POS, inventory, and GST billing system built for grocery & supermarkets, retail stores, textile & apparel shops, and wholesale distributors.",
+    a: "Atriowings Billing Software is an all-in-one POS, inventory, and GST billing system built for grocery & supermarkets, retail stores, and textile & apparel shops.",
   },
   {
     q: "Does Atriowings Billing Software support both GST and Non-GST billing?",
@@ -599,7 +592,7 @@ export const PROMO_BANNERS: PromoBannerItem[] = [
     id: "banner-1",
     badge: "Limited Demo Offer",
     title: "See Atriowings Billing Software Live for Your Store",
-    subtitle: "Get a personalized walkthrough for your grocery, retail, textile, or wholesale counter.",
+    subtitle: "Get a personalized walkthrough for your grocery, retail, or textile counter.",
     ctaLabel: "Request Free Demo",
     targetHref: "/#overview",
     image: "/images/a2z/banners/promo-banner-1.jpg",
@@ -673,7 +666,6 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Grocery & Supermarkets", href: "/solutions/supermarket" },
       { label: "Retail Stores", href: "/solutions/retail" },
       { label: "Textile & Apparel", href: "/solutions/clothing" },
-      { label: "Wholesale & Distributors", href: "/solutions/wholesale" },
       { label: "Contact Our Team", href: "/company/contact-us" },
       { label: "Partner With Us", href: "/partner" },
     ],

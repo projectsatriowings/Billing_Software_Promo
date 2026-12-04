@@ -266,35 +266,6 @@ export const SOLUTION_PAGES: Record<string, SolutionPageData> = {
       "Scan tags at the POS counter and process exchanges in one click",
     ],
   },
-  wholesale: {
-    slug: "wholesale",
-    category: "Industry Solutions",
-    title: "Wholesale & Distribution Billing Software",
-    subtitle: "Bulk B2B GST invoicing, party credit limits, pending dues tracking & Wholesale A4 prints.",
-    description:
-      "Built for wholesalers, traders, and distributors. Generate B2B GST invoices with party GSTIN, manage credit limits and multi-invoice payment allocations, apply bulk rate tiers, and print clean Wholesale A4 bills.",
-    heroImage: "/images/a2z/hero-billing-transparent.png",
-    transparentHero: true,
-    highlights: [
-      {
-        title: "B2B GST & Wholesale A4 Prints",
-        desc: "Print detailed Wholesale A4 tax invoices with party GSTIN, HSN summaries, and amount in words.",
-      },
-      {
-        title: "Party Credit & Payment Allocation",
-        desc: "Set customer credit limits, record part-payments across multiple bills, and track pending receivables.",
-      },
-      {
-        title: "Bulk Pricing & Godown Stock",
-        desc: "Apply wholesale rate tiers and transfer bulk stock cleanly between godowns and sales branches.",
-      },
-    ],
-    steps: [
-      "Add B2B party profiles with GSTIN and credit limits",
-      "Create bulk wholesale GST invoices and print or share PDFs",
-      "Track pending party dues, collections, and GSTR-1 B2B filings",
-    ],
-  },
 };
 
 export function getSolutionPage(slug: string): SolutionPageData {

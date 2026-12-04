@@ -101,12 +101,12 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
               Who Uses Atriowings Billing Software
             </span>
             <h2 className="text-[28px] sm:text-[36px] font-extrabold text-[#371024] leading-[1.15] tracking-[-0.02em]">
-              Tailored for Grocery, Retail, Textile &amp; Wholesale
+              Tailored for Grocery, Retail &amp; Textile Businesses
             </h2>
             <p className="text-[15.5px] sm:text-[16.5px] text-[#551F3A]/85 leading-[1.7]">
               Flexible role-based screens let single-counter shops keep billing simple while
-              supermarkets, textile showrooms, and wholesalers unlock full variant, offer, and B2B
-              credit workflows.
+              supermarkets and textile showrooms unlock full variant, offer, and multi-branch
+              workflows.
             </p>
           </div>
 
@@ -237,7 +237,7 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
             </h3>
             <p className="text-[14.5px] sm:text-[15.5px] text-[#E9B1C8]/90 leading-relaxed">
               Request a guided walkthrough of Atriowings Billing Software for your grocery, retail,
-              textile, or wholesale counters.
+              or textile counters.
             </p>
           </div>
           <button

@@ -106,3 +106,83 @@
 .animate-vyh-marquee:hover {
   animation-play-state: paused;
 }
+
+@keyframes eco-float-a {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes eco-float-b {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+@keyframes eco-pulse-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes eco-orbit-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes eco-signal-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-eco-float-a {
+  animation: eco-float-a 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-eco-float-b {
+  animation: eco-float-b 7.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-eco-glow {
+  animation: eco-pulse-glow 5s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.animate-eco-orbit {
+  animation: eco-orbit-slow 52s linear infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.animate-eco-signal {
+  animation: eco-signal-flow 1.8s linear infinite;
+}
+
+.eco-paused,
+.eco-paused * {
+  animation-play-state: paused !important;
+}

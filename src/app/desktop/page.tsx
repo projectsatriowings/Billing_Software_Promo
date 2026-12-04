@@ -100,8 +100,8 @@ export default function DesktopPage() {
                   Built for High-Speed Counter &amp; Back-Office Billing
                 </h2>
                 <p className="text-[15.5px] text-[#551F3A]/85">
-                  Everything grocery stores, retail shops, textile showrooms, and wholesalers need
-                  on a Windows counter PC.
+                  Everything grocery stores, retail shops, and textile showrooms need on a Windows
+                  counter PC.
                 </p>
               </div>
 

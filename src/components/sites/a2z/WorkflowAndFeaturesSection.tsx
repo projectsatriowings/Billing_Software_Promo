@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { FEATURES, WORKFLOW_STEPS, type FeatureCategory } from "./data";
-import { ThemedIcon } from "./ThemedIcon";
+import { WORKFLOW_STEPS, type FeatureCategory } from "./data";
+import { FeatureEcosystemVisual } from "./FeatureEcosystemVisual";
+import { FeatureDirectory } from "./FeatureDirectory";
 
 const CATEGORY_FILTERS: { id: FeatureCategory; label: string }[] = [
   { id: "all", label: "All Features" },
@@ -13,9 +14,12 @@ const CATEGORY_FILTERS: { id: FeatureCategory; label: string }[] = [
 
 export function WorkflowAndFeaturesSection() {
   const [category, setCategory] = useState<FeatureCategory>("all");
+  const [selectedFeatureTitle, setSelectedFeatureTitle] = useState<string | null>(null);
 
-  const visibleFeatures =
-    category === "all" ? FEATURES : FEATURES.filter((f) => f.category === category);
+  const handleCategoryChange = (nextCategory: FeatureCategory) => {
+    setCategory(nextCategory);
+    setSelectedFeatureTitle(null);
+  };
 
   return (
     <>
@@ -40,7 +44,6 @@ export function WorkflowAndFeaturesSection() {
 
           {/* Desktop & Tablet Connected Horizontal Timeline */}
           <div className="relative hidden sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
-            {/* Horizontal connecting line on desktop */}
             <div
               className="hidden lg:block absolute top-5 left-5 right-5 h-px bg-[#CC8BA6]/80"
               aria-hidden="true"
@@ -83,11 +86,14 @@ export function WorkflowAndFeaturesSection() {
         </div>
       </section>
 
-      {/* Complete Feature Suite — Editorial Directory Rows (No Cards) */}
+      {/* Complete Feature Suite — Animated Product Ecosystem + Editorial Feature Directory */}
       <section id="features" className="w-full bg-white py-16 md:py-24">
         <div className="max-w-[1200px] mx-auto px-4 sm:px-6 lg:px-10">
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#E9B1C8]/80">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8">
             <div className="max-w-[680px] space-y-3">
+              <span className="inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]">
+                Connected Billing Ecosystem
+              </span>
               <h2 className="text-[28px] sm:text-[36px] font-extrabold text-[#371024] leading-[1.15] tracking-[-0.02em]">
                 Everything Included in Atriowings Billing Software
               </h2>
@@ -96,47 +102,49 @@ export function WorkflowAndFeaturesSection() {
               </p>
             </div>
 
-            {/* Category Filter Tabs */}
-            <div className="flex flex-wrap gap-2">
+            {/* Category Filter Controls */}
+            <div
+              role="group"
+              aria-label="Filter features by category"
+              className="flex flex-wrap gap-2"
+            >
               {CATEGORY_FILTERS.map((f) => {
                 const active = category === f.id;
                 return (
                   <button
                     key={f.id}
                     type="button"
-                    onClick={() => setCategory(f.id)}
-                    className={`px-4 py-2 rounded-lg text-[13.5px] font-semibold transition-colors cursor-pointer ${
+                    aria-pressed={active}
+                    onClick={() => handleCategoryChange(f.id)}
+                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-[13.5px] font-semibold border transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#904C6B] ${
                       active
-                        ? "bg-[#371024] text-white"
-                        : "bg-[#F9EEF3]/70 text-[#551F3A] hover:bg-[#E9B1C8]/35 hover:text-[#371024]"
+                        ? "bg-[#371024] border-[#371024] text-white"
+                        : "bg-[#F9EEF3]/70 border-[#E9B1C8] text-[#551F3A] hover:border-[#904C6B] hover:text-[#371024]"
                     }`}
                   >
-                    {f.label}
+                    {active && (
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#E9B1C8]" aria-hidden="true" />
+                    )}
+                    <span>{f.label}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Two-Column Editorial Directory Rows */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12">
-            {visibleFeatures.map((feat) => (
-              <div
-                key={feat.title}
-                className="group flex items-start gap-4 py-6 border-b border-[#E9B1C8]/75 transition-colors"
-              >
-                <div className="pt-0.5 text-[#904C6B] shrink-0 transition-transform duration-200 group-hover:scale-110">
-                  <ThemedIcon name={feat.icon} className="w-5.5 h-5.5" />
-                </div>
-                <div className="space-y-1.5 min-w-0">
-                  <h3 className="text-[16.5px] font-bold text-[#371024] group-hover:text-[#723351] transition-colors">
-                    {feat.title}
-                  </h3>
-                  <p className="text-[14px] text-[#551F3A]/80 leading-[1.65]">{feat.desc}</p>
-                </div>
-              </div>
-            ))}
-          </div>
+          {/* Central Animated POS Showcase + Floating Connected Ecosystem */}
+          <FeatureEcosystemVisual
+            activeCategory={category}
+            selectedFeatureTitle={selectedFeatureTitle}
+            onSelectFeature={setSelectedFeatureTitle}
+          />
+
+          {/* Complete 15-Feature Editorial Directory */}
+          <FeatureDirectory
+            activeCategory={category}
+            selectedFeatureTitle={selectedFeatureTitle}
+            onSelectFeature={setSelectedFeatureTitle}
+          />
         </div>
       </section>
     </>
