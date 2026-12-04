@@ -373,14 +373,30 @@ export function DailyReconciliationClient() {
                         Enter today&rsquo;s sales and collections. Totals calculate automatically.
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={handleReset}
-                      className="inline-flex items-center justify-center gap-1.5 self-start sm:self-auto px-4 py-2 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] text-[13.5px] font-semibold transition-colors cursor-pointer shrink-0"
-                    >
-                      <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                      <span>Reset</span>
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                      {simpleComparison.hasAnyInput &&
+                        Object.keys(simpleComparison.fieldErrors).length === 0 && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              document
+                                .querySelector("[data-tool-results]")
+                                ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                            }
+                            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white text-[13.5px] font-semibold transition-colors cursor-pointer shrink-0"
+                          >
+                            <span>View Result &darr;</span>
+                          </button>
+                        )}
+                      <button
+                        type="button"
+                        onClick={handleReset}
+                        className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] text-[13.5px] font-semibold transition-colors cursor-pointer shrink-0"
+                      >
+                        <RotateCcw className="w-4 h-4" aria-hidden="true" />
+                        <span>Reset</span>
+                      </button>
+                    </div>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

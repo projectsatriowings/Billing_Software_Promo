@@ -66,7 +66,8 @@ export function SimpleCashComparison({ data, onReset }: DailyPaymentSummaryProps
 
   return (
     <div
-      className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5"
+      data-tool-results
+      className="scroll-mt-24 bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5"
       aria-live="polite"
     >
       {/* Header + Actions */}

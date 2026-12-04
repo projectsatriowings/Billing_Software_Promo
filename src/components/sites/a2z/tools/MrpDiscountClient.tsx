@@ -348,14 +348,29 @@ export function MrpDiscountClient() {
                         Results update automatically as you type.
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={handleResetPrimary}
-                      className="inline-flex items-center gap-1.5 self-start sm:self-auto px-4 py-2 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] text-[13px] font-semibold transition-colors cursor-pointer"
-                    >
-                      <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Reset</span>
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+                      {primaryLive.result && (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            document
+                              .querySelector("[data-tool-results]")
+                              ?.scrollIntoView({ behavior: "smooth", block: "start" })
+                          }
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white text-[13px] font-semibold transition-colors cursor-pointer"
+                        >
+                          <span>View Result &darr;</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={handleResetPrimary}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl border border-[#CC8BA6] text-[#551F3A] hover:border-[#904C6B] hover:bg-[#F9EEF3] text-[13px] font-semibold transition-colors cursor-pointer"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Reset</span>
+                      </button>
+                    </div>
                   </div>
 
                   {/* Quick Examples */}
@@ -459,7 +474,8 @@ export function MrpDiscountClient() {
                 {/* Live Instant Result Card */}
                 {primaryLive.result && (
                   <div
-                    className="bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5"
+                    data-tool-results
+                    className="scroll-mt-24 bg-white border border-[#E9B1C8] rounded-3xl p-6 sm:p-8 shadow-[0_10px_28px_-8px_rgba(55,16,36,0.08)] space-y-5"
                     aria-live="polite"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#E9B1C8]/60">
