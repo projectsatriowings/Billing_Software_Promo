@@ -15,6 +15,25 @@ interface PlatformsIndustriesAndFaqProps {
 }
 
 export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
+  const [activeIndustryIdx, setActiveIndustryIdx] = useState(0);
+  const [industryPaused, setIndustryPaused] = useState(false);
+
+  useEffect(() => {
+    if (industryPaused || BUSINESS_TYPES.length <= 1) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveIndustryIdx((prev) => (prev + 1) % BUSINESS_TYPES.length);
+    }, 2000);
+
+    return () => window.clearInterval(timer);
+  }, [industryPaused]);
+
   return (
     <>
       {/* Platforms — Horizontal Editorial Comparison (No Cards) */}
@@ -120,36 +139,88 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
             </p>
           </ScrollReveal>
 
-          <div className="divide-y divide-[#CC8BA6]/55 border-y border-[#CC8BA6]/55">
+          <div
+            className="divide-y divide-[#CC8BA6]/55 border-y border-[#CC8BA6]/55"
+            onMouseEnter={() => setIndustryPaused(true)}
+            onMouseLeave={() => setIndustryPaused(false)}
+          >
             {BUSINESS_TYPES.map((biz, idx) => {
               const num = String(idx + 1).padStart(2, "0");
+              const isActive = idx === activeIndustryIdx;
               return (
                 <ScrollReveal key={biz.title} variant="left" delayMs={idx * 70}>
                   <Link
                     href={`/solutions/${biz.slug}`}
-                    className="interactive-row-glow group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center py-7 md:py-8 hover:bg-white/80 px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-xl"
+                    onMouseEnter={() => setActiveIndustryIdx(idx)}
+                    onFocus={() => {
+                      setIndustryPaused(true);
+                      setActiveIndustryIdx(idx);
+                    }}
+                    onBlur={() => setIndustryPaused(false)}
+                    className={`relative group grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center py-7 md:py-8 px-3 sm:px-5 -mx-3 sm:-mx-5 transition-all duration-500 ease-out motion-reduce:opacity-100 ${
+                      isActive
+                        ? "bg-gradient-to-r from-[#E9B1C8]/30 via-[#F9EEF3]/45 to-transparent opacity-100"
+                        : "opacity-35 hover:opacity-100"
+                    }`}
                   >
+                    {/* Restrained Neon Left Accent Bar (Active Row Only, No Box) */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute left-0 top-3 bottom-3 w-[3px] rounded-full bg-gradient-to-b from-[#E9B1C8] via-[#904C6B] to-[#E9B1C8] shadow-[0_0_12px_rgba(233,177,200,0.9)] transition-opacity duration-500 ${
+                        isActive ? "opacity-100" : "opacity-0"
+                      }`}
+                    />
                     <div className="md:col-span-5 flex items-center gap-4">
-                      <span className="text-[13px] font-bold text-[#904C6B] tabular-nums w-6 shrink-0">
+                      <span
+                        className={`text-[13px] font-bold tabular-nums w-6 shrink-0 transition-all duration-300 ${
+                          isActive
+                            ? "text-[#904C6B] drop-shadow-[0_0_8px_rgba(233,177,200,0.9)]"
+                            : "text-[#AE6987]"
+                        }`}
+                      >
                         {num}
                       </span>
                       <ThemedIcon
                         name={biz.icon}
-                        className="w-5.5 h-5.5 text-[#723351] shrink-0 transition-transform duration-200 group-hover:scale-110"
+                        className={`w-5.5 h-5.5 shrink-0 transition-all duration-300 ${
+                          isActive
+                            ? "text-[#904C6B] scale-110 drop-shadow-[0_0_10px_rgba(233,177,200,0.9)]"
+                            : "text-[#723351] group-hover:scale-110"
+                        }`}
                       />
-                      <h3 className="text-[20px] font-bold text-[#371024] group-hover:text-[#723351] transition-colors">
+                      <h3
+                        className={`text-[20px] font-bold transition-colors duration-300 ${
+                          isActive
+                            ? "text-[#723351]"
+                            : "text-[#371024] group-hover:text-[#723351]"
+                        }`}
+                      >
                         {biz.title}
                       </h3>
                     </div>
 
-                    <p className="md:col-span-5 text-[14.5px] text-[#551F3A]/85 leading-[1.65]">
+                    <p
+                      className={`md:col-span-5 text-[14.5px] leading-[1.65] transition-colors duration-300 ${
+                        isActive ? "text-[#371024]" : "text-[#551F3A]/85"
+                      }`}
+                    >
                       {biz.desc}
                     </p>
 
                     <div className="md:col-span-2 flex md:justify-end">
-                      <span className="inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-[#904C6B] group-hover:text-[#371024] transition-colors whitespace-nowrap">
+                      <span
+                        className={`inline-flex items-center gap-1.5 text-[13.5px] font-semibold transition-all duration-300 whitespace-nowrap ${
+                          isActive
+                            ? "text-[#904C6B] drop-shadow-[0_0_8px_rgba(233,177,200,0.85)]"
+                            : "text-[#904C6B] group-hover:text-[#371024]"
+                        }`}
+                      >
                         <span>Explore solution</span>
-                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                        <ArrowRight
+                          className={`w-4 h-4 transition-transform duration-300 ${
+                            isActive ? "translate-x-1" : "group-hover:translate-x-1"
+                          }`}
+                        />
                       </span>
                     </div>
                   </Link>

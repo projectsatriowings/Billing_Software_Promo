@@ -174,7 +174,7 @@ export function FeatureEcosystemVisual({
         </div>
 
         {/* Central Product Visual — Transparent 3D Ecosystem Illustration */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[440px] xl:w-[500px] pointer-events-none">
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-[520px] xl:w-[600px] pointer-events-none">
           <div
             className="absolute -inset-6 rounded-full bg-[#E9B1C8]/40 blur-3xl animate-eco-glow"
             aria-hidden="true"
@@ -182,7 +182,7 @@ export function FeatureEcosystemVisual({
           <img
             src="/images/a2z/billing-ecosystem-center.png"
             alt="Atriowings Billing Software connected multi-industry billing ecosystem"
-            className="relative w-full h-auto block object-contain drop-shadow-[0_22px_40px_rgba(55,16,36,0.22)] transition-transform duration-500 ease-out group-hover/ecosystem:scale-[1.08]"
+            className="relative w-full h-auto block object-contain scale-[1.06] drop-shadow-[0_22px_40px_rgba(55,16,36,0.22)] transition-transform duration-500 ease-out group-hover/ecosystem:scale-[1.12]"
           />
         </div>
 
@@ -353,12 +353,12 @@ export function FeatureEcosystemVisual({
       </div>
 
       {/* TABLET & MOBILE (< lg): Central Ecosystem + Connected Compact Module Nodes */}
-      <div className="group/ecosystem lg:hidden rounded-2xl bg-gradient-to-b from-[#FDF8FA] via-[#F9EEF3]/55 to-[#FDF8FA] border border-[#E9B1C8]/80 p-4 sm:p-6 space-y-6">
-        <div className="max-w-[540px] mx-auto relative">
+      <div className="group/ecosystem lg:hidden rounded-2xl bg-gradient-to-b from-[#FDF8FA] via-[#F9EEF3]/55 to-[#FDF8FA] border border-[#E9B1C8]/80 p-4 sm:p-6 space-y-6 overflow-hidden">
+        <div className="max-w-[640px] mx-auto relative">
           <img
             src="/images/a2z/billing-ecosystem-center.png"
             alt="Atriowings Billing Software connected multi-industry billing ecosystem"
-            className="w-full h-auto block object-contain drop-shadow-[0_16px_32px_rgba(55,16,36,0.18)] transition-transform duration-500 ease-out group-hover/ecosystem:scale-105"
+            className="w-full h-auto block object-contain scale-[1.05] drop-shadow-[0_16px_32px_rgba(55,16,36,0.18)] transition-transform duration-500 ease-out group-hover/ecosystem:scale-110"
           />
         </div>
 

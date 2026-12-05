@@ -2,19 +2,19 @@
 
 export function SupermarketShelfSvg() {
   return (
-    <div className="w-full rounded-2xl bg-[#FDF8FA] border border-[#E9B1C8] p-4 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-[#E9B1C8]/70">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-[#904C6B]">
+    <div className="w-full max-w-[820px] mx-auto rounded-2xl bg-[#FDF8FA] border border-[#E9B1C8] p-3 sm:p-4">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 mb-2.5 border-b border-[#E9B1C8]/70">
+        <span className="text-[10.5px] font-bold uppercase tracking-widest text-[#904C6B]">
           The Living Supermarket
         </span>
-        <span className="text-[12px] font-semibold text-[#551F3A]">
+        <span className="text-[11px] font-semibold text-[#551F3A]">
           Shelf &rarr; Scan &rarr; Checkout &rarr; Payment &rarr; Stock Update
         </span>
       </div>
 
       <svg
         viewBox="0 0 880 230"
-        className="w-full h-auto hidden sm:block"
+        className="w-full max-w-[740px] mx-auto h-auto hidden sm:block"
         role="img"
         aria-label="Supermarket shelf to checkout animation: organised shelf items scanned into checkout, payment confirmed, and shelf inventory updated"
       >
