@@ -235,15 +235,18 @@ export function validateSmartReorderForm(
     }
   }
 
-  // Desired Stock Coverage After Reorder (days, > 0, required)
+  // Desired Stock Coverage After Reorder (days, > 0, optional blank -> 14)
   const covRaw = values.desiredCoverageDays.trim();
-  const desiredCoverageDays = Number(covRaw);
-  if (!covRaw) {
-    errors.desiredCoverageDays = "Please enter desired stock coverage days.";
-  } else if (!Number.isFinite(desiredCoverageDays) || desiredCoverageDays <= 0) {
-    errors.desiredCoverageDays = "Desired stock coverage days must be greater than 0.";
-  } else if (desiredCoverageDays > 3650) {
-    errors.desiredCoverageDays = "Desired stock coverage must not exceed 3,650 days.";
+  let desiredCoverageDays = 14;
+  if (covRaw !== "") {
+    const parsedCov = Number(covRaw);
+    if (!Number.isFinite(parsedCov) || parsedCov <= 0) {
+      errors.desiredCoverageDays = "Days of stock to buy for must be greater than 0.";
+    } else if (parsedCov > 3650) {
+      errors.desiredCoverageDays = "Days of stock to buy for must not exceed 3,650 days.";
+    } else {
+      desiredCoverageDays = cleanNum(parsedCov);
+    }
   }
 
   // Purchase Price Per Unit (optional >= 0)
