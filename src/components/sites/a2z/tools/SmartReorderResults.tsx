@@ -102,58 +102,58 @@ export function SmartReorderResults({ result, calculationDate }: SmartReorderRes
 
   const primaryCards = [
     {
-      label: "Current Stock",
+      label: "Stock in Shop Now",
       value: `${formatUnits(result.currentStock)} units`,
       sub:
         result.minimumStockLevel !== null
           ? `Reference min level: ${formatUnits(result.minimumStockLevel)} units`
-          : "Available on hand",
+          : "Available to sell",
       tone: "text-[#371024]",
     },
     {
-      label: "Reorder Point",
+      label: "Order When Stock Reaches",
       value: `${formatUnits(result.reorderPoint)} units`,
-      sub: `Lead time (${formatUnits(result.leadTimeDemand)}) + Safety (${formatUnits(result.safetyStock)})`,
+      sub: `Delivery wait (${formatUnits(result.leadTimeDemand)}) + Backup (${formatUnits(result.safetyStock)})`,
       tone: "text-[#723351]",
     },
     {
-      label: "Days Remaining",
+      label: "Stock Will Last",
       value: formatDays(result.daysOfStockRemaining),
       sub:
         result.daysOfStockRemaining === null
-          ? "Cannot project without sales"
+          ? "Cannot estimate without sales"
           : `At ${formatUnits(result.averageDailySales)} units/day`,
       tone: result.status === "reorder-now" ? "text-red-700" : "text-[#371024]",
     },
     {
-      label: "Recommended Order Quantity",
+      label: "How Much to Order",
       value:
         result.status === "no-sales-data"
           ? "Not Recommended"
           : `${formatUnits(result.finalRecommendedQuantity)} units`,
       sub:
         result.status === "no-sales-data"
-          ? "No automatic order without sales data"
+          ? "No automatic order without sales"
           : result.finalRecommendedQuantity === 0
-          ? "No reorder needed right now"
+          ? "No order needed right now"
           : result.moqApplied || result.packRoundingApplied
           ? `Base ${formatUnits(result.baseRecommendedQuantity)} adjusted for supplier rules`
-          : `Covers ${formatIndianNumber(result.desiredCoverageDays)} days + safety`,
+          : `Covers ${formatIndianNumber(result.desiredCoverageDays)} days + backup`,
       tone:
         result.status === "reorder-now" || result.status === "reorder-soon"
           ? "text-[#904C6B]"
           : "text-[#371024]",
     },
     {
-      label: "Estimated Purchase Cost",
+      label: "Estimated Order Bill",
       value:
         result.estimatedPurchaseCost !== null
           ? formatINR(result.estimatedPurchaseCost)
           : "Not provided",
       sub:
         result.purchasePrice !== null
-          ? `At ${formatINR(result.purchasePrice)} per unit`
-          : "Enter purchase price to estimate cost",
+          ? `At ${formatINR(result.purchasePrice)} per piece`
+          : "Enter buying price above to see total bill",
       tone: "text-[#371024]",
     },
     {
@@ -161,9 +161,9 @@ export function SmartReorderResults({ result, calculationDate }: SmartReorderRes
       value: statusMeta.label,
       sub:
         result.daysUntilReorderPoint !== null && result.daysUntilReorderPoint > 0
-          ? `${formatDays(result.daysUntilReorderPoint)} until reorder point`
+          ? `${formatDays(result.daysUntilReorderPoint)} until you need to order`
           : result.status === "reorder-now"
-          ? "At or below reorder point"
+          ? "Time to place a new order"
           : "Review sales activity",
       tone: theme.textAccent,
     },
@@ -171,30 +171,30 @@ export function SmartReorderResults({ result, calculationDate }: SmartReorderRes
 
   const detailRows = [
     {
-      label: "Estimated Daily Sales",
+      label: "Daily Sales",
       value: `${formatUnits(result.averageDailySales)} units/day`,
     },
     {
-      label: "Supplier Lead Time",
+      label: "Supplier Delivery Time",
       value: `${formatIndianNumber(result.leadTimeDays)} days`,
     },
     {
-      label: "Demand During Lead Time",
+      label: "Sales While Waiting for Delivery",
       value: `${formatUnits(result.leadTimeDemand)} units`,
     },
     {
-      label: "Safety Stock Buffer",
+      label: "Extra Backup Stock",
       value: `${formatUnits(result.safetyStock)} units`,
     },
     {
-      label: "Target Stock Level",
+      label: "Total Stock Needed",
       value:
         result.status === "no-sales-data"
-          ? `${formatUnits(result.safetyStock)} units (safety only)`
-          : `${formatUnits(result.targetStock)} units (${formatIndianNumber(result.desiredCoverageDays)} days + safety)`,
+          ? `${formatUnits(result.safetyStock)} units (backup only)`
+          : `${formatUnits(result.targetStock)} units (${formatIndianNumber(result.desiredCoverageDays)} days + backup)`,
     },
     {
-      label: "Base Recommended Quantity",
+      label: "Recommended Order",
       value: `${formatUnits(result.baseRecommendedQuantity)} units`,
     },
     ...(result.minimumOrderQuantity !== null
@@ -214,7 +214,7 @@ export function SmartReorderResults({ result, calculationDate }: SmartReorderRes
         ]
       : []),
     {
-      label: "Projected Stock After Reorder",
+      label: "Stock After Order Arrives",
       value: `${formatUnits(result.projectedStockAfterReorder)} units`,
     },
   ];
