@@ -26,15 +26,15 @@ export function SupermarketPage({ onOpenDownload }: IndustryPageProps) {
             <span className="font-semibold text-[#371024]">Grocery &amp; Supermarket</span>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-6 space-y-5">
               <span className="animate-hero-up inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]" style={{ animationDelay: "0ms" }}>
                 The Living Supermarket
               </span>
-              <h1 className="animate-hero-up text-[32px] sm:text-[44px] font-extrabold text-[#371024] leading-[1.1] tracking-[-0.025em]" style={{ animationDelay: "80ms" }}>
+              <h1 className="animate-hero-up text-[32px] sm:text-[42px] font-extrabold text-[#371024] leading-[1.1] tracking-[-0.025em]" style={{ animationDelay: "80ms" }}>
                 Atriowings Billing Software for Grocery &amp; Supermarkets
               </h1>
-              <p className="animate-hero-up text-[15.5px] sm:text-[17px] text-[#551F3A]/85 leading-[1.7] max-w-[620px]" style={{ animationDelay: "160ms" }}>
+              <p className="animate-hero-up text-[15.5px] sm:text-[17px] text-[#551F3A]/85 leading-[1.7] max-w-[580px]" style={{ animationDelay: "160ms" }}>
                 Manage products, stock, barcode scanning, and high-speed counter checkout across
                 busy aisles and multi-lane supermarkets.
               </p>
@@ -56,12 +56,12 @@ export function SupermarketPage({ onOpenDownload }: IndustryPageProps) {
               </div>
             </div>
 
-            <div className="lg:col-span-5">
-              <ParallaxLayer speed={14}>
+            <div className="lg:col-span-6 flex justify-center lg:justify-end">
+              <ParallaxLayer speed={14} className="w-full flex justify-center lg:justify-end">
                 <img
-                  src="/images/a2z/real/supermarket-hero.png"
+                  src="/images/a2z/real/supermarket-hero.png?v=3"
                   alt="Atriowings Billing Software for Grocery and Supermarkets"
-                  className="animate-hero-mask w-full h-auto block object-contain drop-shadow-[0_18px_32px_rgba(55,16,36,0.18)]"
+                  className="animate-hero-mask w-full max-w-[560px] lg:max-w-full lg:scale-105 xl:scale-112 lg:origin-right h-auto block object-contain drop-shadow-[0_18px_32px_rgba(55,16,36,0.18)]"
                 />
               </ParallaxLayer>
             </div>

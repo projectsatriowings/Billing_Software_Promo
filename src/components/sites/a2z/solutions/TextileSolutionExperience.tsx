@@ -74,7 +74,7 @@ export function TextileSolutionExperience({
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-6 space-y-5">
+            <div className="lg:col-span-5 space-y-5">
               <span className="animate-hero-up inline-block text-[12px] font-bold uppercase tracking-widest text-[#904C6B]" style={{ animationDelay: "0ms" }}>
                 Industry Solutions &middot; Textile &amp; Garments
               </span>
@@ -105,12 +105,12 @@ export function TextileSolutionExperience({
               </div>
             </div>
 
-            <div className="lg:col-span-6 flex justify-center">
-              <ParallaxLayer speed={14} className="w-full max-w-[580px]">
+            <div className="lg:col-span-7 flex justify-center lg:justify-end">
+              <ParallaxLayer speed={14} className="w-full flex justify-center lg:justify-end">
                 <img
-                  src="/images/a2z/real/textile-hero.png"
+                  src="/images/a2z/real/textile-hero.png?v=3"
                   alt="Atriowings Billing Software for Textile Showrooms and Garment Stores"
-                  className="animate-hero-mask w-full h-auto block object-contain drop-shadow-[0_18px_32px_rgba(55,16,36,0.18)]"
+                  className="animate-hero-mask w-full max-w-[560px] lg:max-w-full lg:scale-105 xl:scale-[1.12] lg:origin-right h-auto block object-contain drop-shadow-[0_18px_32px_rgba(55,16,36,0.18)]"
                 />
               </ParallaxLayer>
             </div>

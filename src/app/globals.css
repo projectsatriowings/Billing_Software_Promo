@@ -551,13 +551,11 @@
 @keyframes hero-reveal-mask {
   from {
     opacity: 0;
-    clip-path: inset(8% 4% 8% 4% round 16px);
-    transform: scale(1.03);
+    transform: translate3d(0, 12px, 0) scale(0.975);
   }
   to {
     opacity: 1;
-    clip-path: inset(0% 0% 0% 0% round 16px);
-    transform: scale(1);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
