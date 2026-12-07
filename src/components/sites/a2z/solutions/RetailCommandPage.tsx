@@ -55,12 +55,13 @@ export function RetailCommandPage({ onOpenDownload }: IndustryPageProps) {
                   <span>Request a Demo</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-                <Link
-                  href="/pricing"
+                <a
+                  href="/api/download?edition=retail"
+                  download="Atriowings-Retail-Setup.exe"
                   className="px-6 py-3.5 rounded-xl border border-[#CC8BA6] text-[#551F3A] font-semibold text-[15px] hover:bg-[#F9EEF3] transition-colors"
                 >
-                  View Plans &amp; Pricing
-                </Link>
+                  Download Now
+                </a>
               </div>
             </div>
 
@@ -382,13 +383,22 @@ export function RetailCommandPage({ onOpenDownload }: IndustryPageProps) {
                   .
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={onOpenDownload}
-                className="neon-cta-hover px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white font-semibold text-[15px] cursor-pointer shrink-0"
-              >
-                Request a Demo
-              </button>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={onOpenDownload}
+                  className="neon-cta-hover px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white font-semibold text-[15px] cursor-pointer"
+                >
+                  Request a Demo
+                </button>
+                <a
+                  href="/api/download?edition=retail"
+                  download="Atriowings-Retail-Setup.exe"
+                  className="px-6 py-3.5 rounded-xl border border-[#E9B1C8]/50 hover:bg-[#551F3A] text-white font-semibold text-[15px] transition-colors"
+                >
+                  Download Now
+                </a>
+              </div>
             </GlassSurface>
           </ScrollReveal>
         </div>

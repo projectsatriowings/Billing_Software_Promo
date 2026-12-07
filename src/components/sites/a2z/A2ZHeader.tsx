@@ -260,24 +260,38 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
               </Link>
             );
           })}
-          <button
-            type="button"
-            onClick={() => onOpenDownload()}
-            className="neon-cta-hover inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#904C6B] text-white font-semibold hover:bg-[#723351] cursor-pointer whitespace-nowrap"
-          >
-            <span>Request a Demo</span>
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => onOpenDownload()}
+              className="neon-cta-hover inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#904C6B] text-white font-semibold hover:bg-[#723351] cursor-pointer whitespace-nowrap"
+            >
+              <span>Request a Demo</span>
+            </button>
+            <Link
+              href="/pricing"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#CC8BA6] text-[#551F3A] font-semibold hover:bg-[#F9EEF3] transition-colors whitespace-nowrap"
+            >
+              <span>Download Now</span>
+            </Link>
+          </div>
         </nav>
 
         {/* Mobile Actions */}
-        <div className="flex lg:hidden items-center gap-2.5">
+        <div className="flex lg:hidden items-center gap-2">
           <button
             type="button"
             onClick={() => onOpenDownload()}
-            className="px-3.5 py-1.5 rounded-lg bg-[#904C6B] hover:bg-[#723351] text-white text-[12.5px] font-semibold cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#904C6B] hover:bg-[#723351] text-white text-[12px] font-semibold cursor-pointer whitespace-nowrap"
           >
             Request a Demo
           </button>
+          <Link
+            href="/pricing"
+            className="hidden sm:inline-flex px-3 py-1.5 rounded-lg border border-[#CC8BA6] text-[#551F3A] text-[12px] font-semibold hover:bg-[#F9EEF3] whitespace-nowrap"
+          >
+            Download Now
+          </Link>
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -376,16 +390,25 @@ export function A2ZHeader({ onOpenDownload }: A2ZHeaderProps) {
                 {item.label}
               </Link>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenDownload();
-              }}
-              className="mt-2 py-2.5 px-4 rounded-lg bg-[#904C6B] hover:bg-[#723351] text-white text-center font-semibold cursor-pointer"
-            >
-              Request a Demo
-            </button>
+            <div className="mt-2 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenDownload();
+                }}
+                className="py-2.5 px-3 rounded-lg bg-[#904C6B] hover:bg-[#723351] text-white text-center text-[13.5px] font-semibold cursor-pointer"
+              >
+                Request a Demo
+              </button>
+              <Link
+                href="/pricing"
+                onClick={() => setMobileMenuOpen(false)}
+                className="py-2.5 px-3 rounded-lg border border-[#CC8BA6] hover:bg-[#F9EEF3] text-[#551F3A] text-center text-[13.5px] font-semibold"
+              >
+                Download Now
+              </Link>
+            </div>
           </div>
         </div>
       )}

@@ -107,13 +107,21 @@ export function PlatformsAndIndustriesSection({ onOpenDownload }: PlatformsIndus
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={onOpenDownload}
-                className="neon-cta-hover px-5 py-2.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white text-[14px] font-semibold whitespace-nowrap cursor-pointer shrink-0"
-              >
-                Request a Demo
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={onOpenDownload}
+                  className="neon-cta-hover px-5 py-2.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white text-[14px] font-semibold whitespace-nowrap cursor-pointer"
+                >
+                  Request a Demo
+                </button>
+                <Link
+                  href="/pricing"
+                  className="px-5 py-2.5 rounded-xl border border-[#CC8BA6] bg-white hover:bg-[#F9EEF3] text-[#551F3A] text-[14px] font-semibold whitespace-nowrap transition-colors"
+                >
+                  Download Now
+                </Link>
+              </div>
             </GlassSurface>
           </ScrollReveal>
         </div>
@@ -412,13 +420,21 @@ export function FaqSection({ onOpenDownload }: PlatformsIndustriesAndFaqProps) {
                   retail, or textile counters.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={onOpenDownload}
-                className="neon-cta-hover px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white text-[15px] font-semibold whitespace-nowrap cursor-pointer shrink-0"
-              >
-                Request a Demo
-              </button>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={onOpenDownload}
+                  className="neon-cta-hover px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#AE6987] text-white text-[15px] font-semibold whitespace-nowrap cursor-pointer"
+                >
+                  Request a Demo
+                </button>
+                <Link
+                  href="/pricing"
+                  className="px-6 py-3.5 rounded-xl border border-[#E9B1C8]/50 hover:bg-[#551F3A] text-white text-[15px] font-semibold whitespace-nowrap transition-colors"
+                >
+                  Download Now
+                </Link>
+              </div>
             </GlassSurface>
           </ScrollReveal>
         </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { TRUST_STRIP_ITEMS } from "./data";
 import { ThemedIcon } from "./ThemedIcon";
 import { GlassSurface } from "./motion/GlassSurface";
@@ -61,12 +62,12 @@ export function HeroSection({ onOpenDownload }: HeroSectionProps) {
                 >
                   Request a Demo
                 </button>
-                <a
-                  href="#screenshots"
+                <Link
+                  href="/pricing"
                   className="px-5 py-3.5 rounded-xl border border-[#CC8BA6] bg-white/85 hover:bg-[#F9EEF3] text-[#551F3A] font-semibold text-[15px] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
                 >
-                  Explore Live Screens
-                </a>
+                  Download Now
+                </Link>
               </div>
             </div>
 

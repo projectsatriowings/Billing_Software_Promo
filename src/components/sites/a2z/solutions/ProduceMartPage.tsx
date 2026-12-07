@@ -47,12 +47,13 @@ export function ProduceMartPage({ onOpenDownload }: IndustryPageProps) {
                   <span>Request a Demo</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-                <Link
-                  href="/pricing"
+                <a
+                  href="/api/download?edition=retail"
+                  download="Atriowings-Retail-Setup.exe"
                   className="px-6 py-3.5 rounded-xl border border-[#CC8BA6] text-[#551F3A] font-semibold text-[15px] hover:bg-[#F9EEF3]"
                 >
-                  Pricing
-                </Link>
+                  Download Now
+                </a>
               </div>
             </div>
           </div>

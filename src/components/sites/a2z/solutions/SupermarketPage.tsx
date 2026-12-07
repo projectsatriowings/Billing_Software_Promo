@@ -47,12 +47,13 @@ export function SupermarketPage({ onOpenDownload }: IndustryPageProps) {
                   <span>Request a Demo</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-                <Link
-                  href="/pricing"
+                <a
+                  href="/api/download?edition=supermarket"
+                  download="Atriowings-Retail-Setup.exe"
                   className="px-6 py-3.5 rounded-xl border border-[#CC8BA6] text-[#551F3A] font-semibold text-[15px] hover:bg-[#F9EEF3] transition-colors"
                 >
-                  View Plans &amp; Pricing
-                </Link>
+                  Download Now
+                </a>
               </div>
             </div>
 
@@ -184,13 +185,22 @@ export function SupermarketPage({ onOpenDownload }: IndustryPageProps) {
                   <Link href="/solutions/clothing" className="underline font-semibold text-[#723351]">Textile &amp; Apparel</Link>.
                 </p>
               </div>
-              <button
-                type="button"
-                onClick={onOpenDownload}
-                className="neon-cta-hover px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[14.5px] cursor-pointer shrink-0"
-              >
-                Request a Demo
-              </button>
+              <div className="flex flex-wrap items-center gap-3 shrink-0">
+                <button
+                  type="button"
+                  onClick={onOpenDownload}
+                  className="neon-cta-hover px-6 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[14.5px] cursor-pointer"
+                >
+                  Request a Demo
+                </button>
+                <a
+                  href="/api/download?edition=supermarket"
+                  download="Atriowings-Retail-Setup.exe"
+                  className="px-6 py-3.5 rounded-xl border border-[#CC8BA6] text-[#551F3A] font-semibold text-[14.5px] hover:bg-[#F9EEF3] transition-colors"
+                >
+                  Download Now
+                </a>
+              </div>
             </GlassSurface>
           </ScrollReveal>
         </div>

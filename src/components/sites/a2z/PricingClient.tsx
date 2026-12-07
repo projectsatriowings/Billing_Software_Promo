@@ -22,6 +22,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
+import { EditionDownloadModal } from "@/components/sites/a2z/EditionDownloadModal";
 import {
   ADDON_CATALOGUE,
   AddonItem,
@@ -142,6 +143,7 @@ export function PricingClient() {
   );
   const basePlanPrice =
     billingPeriod === "monthly" ? activePlan.monthlyPrice : activePlan.yearlyPrice;
+  const [editionModalPlan, setEditionModalPlan] = useState<string | null>(null);
 
   return (
     <PageShell>
@@ -321,12 +323,7 @@ export function PricingClient() {
                       <div className="mt-7 pt-4 space-y-2.5">
                         <button
                           type="button"
-                          onClick={() =>
-                            openDownload({
-                              selectedPlan: plan.name,
-                              billingPeriod: billingPeriod === "monthly" ? "Monthly" : "Yearly",
-                            })
-                          }
+                          onClick={() => setEditionModalPlan(plan.name)}
                           className={`w-full py-3.5 rounded-xl font-semibold text-[14.5px] transition-colors cursor-pointer ${
                             isFeatured
                               ? "bg-[#904C6B] hover:bg-[#723351] text-white shadow-[0_6px_18px_rgba(114,51,81,0.25)]"
@@ -501,12 +498,7 @@ export function PricingClient() {
                   <div className="pt-2">
                     <button
                       type="button"
-                      onClick={() =>
-                        openDownload({
-                          selectedPlan: activePlan.name,
-                          billingPeriod: billingPeriod === "monthly" ? "Monthly" : "Yearly",
-                        })
-                      }
+                      onClick={() => setEditionModalPlan(activePlan.name)}
                       className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#904C6B] hover:bg-[#723351] text-white font-semibold text-[14.5px] transition-colors cursor-pointer"
                     >
                       <span>Start 7-Day Free Trial</span>
@@ -723,14 +715,21 @@ export function PricingClient() {
                   </p>
                 </div>
 
-                <div className="shrink-0">
+                <div className="flex flex-wrap items-center gap-3 shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => setEditionModalPlan("7-Day Free Trial")}
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#E9B1C8] hover:bg-[#CC8BA6] text-[#371024] font-bold text-[15px] transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Start 7-Day Free Trial</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
                   <button
                     type="button"
                     onClick={() => openDownload()}
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-[#E9B1C8] hover:bg-[#CC8BA6] text-[#371024] font-bold text-[15px] transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-[#E9B1C8]/60 hover:bg-[#551F3A] text-white font-semibold text-[15px] transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <span>Start Your Free Trial</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                    <span>Request a Demo</span>
                   </button>
                 </div>
               </div>
@@ -796,6 +795,13 @@ export function PricingClient() {
               </div>
             </div>
           </section>
+          {editionModalPlan && (
+            <EditionDownloadModal
+              planLabel={editionModalPlan}
+              onClose={() => setEditionModalPlan(null)}
+              onRequestDemo={() => openDownload()}
+            />
+          )}
         </>
       )}
     </PageShell>

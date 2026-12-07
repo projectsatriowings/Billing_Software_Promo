@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { Monitor, Database, Printer, FileSpreadsheet, Shield } from "lucide-react";
 import { PageShell } from "@/components/sites/a2z/PageShell";
+import { EditionDownloadModal } from "@/components/sites/a2z/EditionDownloadModal";
 import { ImageMaskReveal } from "@/components/sites/a2z/motion/ImageMaskReveal";
 import { ParallaxLayer } from "@/components/sites/a2z/motion/ParallaxLayer";
 import { ScrollReveal } from "@/components/sites/a2z/motion/ScrollReveal";
@@ -31,6 +33,8 @@ const DESKTOP_HIGHLIGHTS = [
 ];
 
 export default function DesktopPage() {
+  const [editionModalOpen, setEditionModalOpen] = useState(false);
+
   return (
     <PageShell>
       {(openDownload) => (
@@ -68,12 +72,13 @@ export default function DesktopPage() {
                     >
                       Request a Demo
                     </button>
-                    <Link
-                      href="/#features"
-                      className="px-6 py-3.5 rounded-xl border border-[#CC8BA6] text-[#551F3A] font-semibold text-[15px] hover:bg-[#F9EEF3] transition-colors"
+                    <button
+                      type="button"
+                      onClick={() => setEditionModalOpen(true)}
+                      className="px-6 py-3.5 rounded-xl border border-[#CC8BA6] text-[#551F3A] font-semibold text-[15px] hover:bg-[#F9EEF3] transition-colors cursor-pointer"
                     >
-                      Explore Features
-                    </Link>
+                      Download Now
+                    </button>
                   </div>
 
                   <div className="flex flex-wrap gap-x-6 gap-y-2 pt-3 border-t border-[#E9B1C8]/80 text-[13px] font-semibold text-[#723351]">
@@ -134,6 +139,12 @@ export default function DesktopPage() {
               </div>
             </div>
           </section>
+          {editionModalOpen && (
+            <EditionDownloadModal
+              onClose={() => setEditionModalOpen(false)}
+              onRequestDemo={() => openDownload()}
+            />
+          )}
         </>
       )}
     </PageShell>
