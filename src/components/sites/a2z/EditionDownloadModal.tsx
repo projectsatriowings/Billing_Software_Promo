@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CheckCircle2, Download, Shirt, ShoppingCart, Store, X } from "lucide-react";
+import { CheckCircle2, Download, Shirt, ShoppingCart, Store, UtensilsCrossed, X } from "lucide-react";
 
 export interface EditionDownloadModalProps {
   onClose: () => void;
@@ -33,6 +33,14 @@ const EDITIONS = [
     fileLabel: "Atriowings-Textile-Setup.exe",
     href: "/api/download?edition=textile",
     icon: Shirt,
+  },
+  {
+    id: "restaurant",
+    title: "Restaurant & Cafe",
+    subtitle: "QR table ordering, live Kitchen Display (KDS), KOT, takeaway tokens & GST bills",
+    fileLabel: "Atriowings-Restaurant-Setup.exe",
+    href: "/api/download?edition=restaurant",
+    icon: UtensilsCrossed,
   },
 ] as const;
 

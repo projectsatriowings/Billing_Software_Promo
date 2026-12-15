@@ -64,6 +64,7 @@ export const SOLUTION_MENU_GROUPS: SolutionMenuGroup[] = [
       { label: "Grocery & Supermarkets", slug: "supermarket", icon: "cart" },
       { label: "Retail Stores", slug: "retail", icon: "store" },
       { label: "Textile & Apparel", slug: "clothing", icon: "shirt" },
+      { label: "Restaurant & Cafe", slug: "restaurant", icon: "utensils" },
     ],
   },
 ];
@@ -531,6 +532,12 @@ export const BUSINESS_TYPES = [
     desc: "Track size, colour, material, and pattern variants, inward size-ratio packs, print thermal hangtags, and handle instant size exchanges.",
     icon: "shirt",
   },
+  {
+    title: "Restaurant & Cafe",
+    slug: "restaurant",
+    desc: "Zero-app table QR ordering, live multi-station Kitchen Display (KDS) & KOT, token takeaway billing, and GST thermal receipts.",
+    icon: "utensils",
+  },
 ];
 
 export const FAQS = [
@@ -583,21 +590,21 @@ export const PROMO_BANNERS: PromoBannerItem[] = [
   {
     id: "banner-1",
     badge: "Limited Demo Offer",
-    title: "See Atriowings Billing Software Live for Your Store",
-    subtitle: "Get a personalized walkthrough for your grocery, retail, or textile counter.",
+    title: "Smart GST Billing & POS Software",
+    subtitle: "Built for Retail, Grocery, Pharmacy & Restaurants — book a live walkthrough.",
     ctaLabel: "Request Free Demo",
     targetHref: "/#overview",
-    image: "/images/a2z/banners/promo-banner-1.jpg",
+    image: "/images/a2z/banners/promo-banner-1.jpg?v=2",
     imageAlt: "Atriowings Billing Software Smart GST Billing and POS Software promo banner",
   },
   {
     id: "banner-2",
     badge: "All-in-One POS",
-    title: "Fast GST Invoicing, Stock & Multi-Store POS",
-    subtitle: "Book a guided walkthrough with barcode scanning, thermal print, and live sync.",
+    title: "All-in-One Billing & Inventory",
+    subtitle: "Fast GST Invoicing, Stock Control & Multi-Store POS across industries.",
     ctaLabel: "Book Walkthrough",
     targetHref: "/#screenshots",
-    image: "/images/a2z/banners/promo-banner-2.jpg",
+    image: "/images/a2z/banners/promo-banner-2.jpg?v=2",
     imageAlt: "Atriowings Billing Software All-in-One Billing and Inventory promo banner",
   },
 ];
@@ -654,6 +661,7 @@ export const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "Grocery & Supermarkets", href: "/solutions/supermarket" },
       { label: "Retail Stores", href: "/solutions/retail" },
       { label: "Textile & Apparel", href: "/solutions/clothing" },
+      { label: "Restaurant & Cafe", href: "/solutions/restaurant" },
       { label: "Contact Our Team", href: "/company/contact-us" },
     ],
   },

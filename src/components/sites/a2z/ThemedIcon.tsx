@@ -28,6 +28,7 @@ import {
   TrendingUp,
   Truck,
   Users,
+  UtensilsCrossed,
   Wallet,
   Wrench,
 } from "lucide-react";
@@ -62,6 +63,7 @@ const ICON_MAP = {
   trending: TrendingUp,
   truck: Truck,
   users: Users,
+  utensils: UtensilsCrossed,
   wallet: Wallet,
   wrench: Wrench,
 } as const;

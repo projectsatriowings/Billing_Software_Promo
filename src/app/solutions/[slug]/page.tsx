@@ -14,6 +14,7 @@ import { ProduceMartPage } from "@/components/sites/a2z/solutions/ProduceMartPag
 import { MiniMartPage } from "@/components/sites/a2z/solutions/MiniMartPage";
 import { RetailCommandPage } from "@/components/sites/a2z/solutions/RetailCommandPage";
 import { TextileSolutionExperience } from "@/components/sites/a2z/solutions/TextileSolutionExperience";
+import { RestaurantSolutionPage } from "@/components/sites/a2z/solutions/RestaurantSolutionPage";
 
 export default function SolutionDetailPage({
   params,
@@ -41,6 +42,8 @@ export default function SolutionDetailPage({
             <RetailCommandPage onOpenDownload={() => openDownload()} />
           ) : slug === "clothing" ? (
             <TextileSolutionExperience onOpenDownload={() => openDownload()} />
+          ) : slug === "restaurant" ? (
+            <RestaurantSolutionPage onOpenDownload={() => openDownload()} />
           ) : (
             <>
           <section className="w-full bg-gradient-to-b from-[#F9EEF3]/75 via-white to-white pt-8 pb-14 md:pb-20">

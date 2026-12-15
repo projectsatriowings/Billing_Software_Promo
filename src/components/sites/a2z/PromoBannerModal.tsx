@@ -7,7 +7,6 @@ import { PROMO_BANNERS } from "./data";
 
 const FIRST_POPUP_DELAY_MS = 10_000; // 10 seconds after opening
 const SECOND_POPUP_DELAY_MS = 60_000; // 1 minute after the first popup
-const PROMO_DISMISSED_KEY = "atriowings_promo_dismissed";
 
 interface PromoBannerModalProps {
   isDownloadModalOpen: boolean;
@@ -44,21 +43,8 @@ export function PromoBannerModal({
       return;
     }
 
-    try {
-      if (sessionStorage.getItem(PROMO_DISMISSED_KEY) === "1") {
-        return;
-      }
-    } catch {
-      // Ignore storage errors in restricted modes
-    }
-
     const showOrQueue = (index: number) => {
       if (index >= PROMO_BANNERS.length) return;
-      try {
-        if (sessionStorage.getItem(PROMO_DISMISSED_KEY) === "1") return;
-      } catch {
-        // Ignore
-      }
       if (downloadOpenRef.current) {
         queuedIndexRef.current = index;
       } else {
@@ -83,11 +69,6 @@ export function PromoBannerModal({
   function dismissPopup() {
     setVisibleIndex(null);
     queuedIndexRef.current = null;
-    try {
-      sessionStorage.setItem(PROMO_DISMISSED_KEY, "1");
-    } catch {
-      // Ignore storage errors in restricted modes
-    }
   }
 
   useEffect(() => {

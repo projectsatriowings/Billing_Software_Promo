@@ -42,6 +42,11 @@ const INDUSTRY_METADATA: Record<string, { title: string; description: string }> 
     description:
       "From Fabric to Finished Sale: size and colour variants, size-ratio inwarding, fabric inward in metres with shrinkage %, job work, customer tailoring measurements, and retail plus wholesale B2B billing.",
   },
+  restaurant: {
+    title: "Restaurant, Cafe & Cloud Kitchen Billing Software — Atriowings Billing Software",
+    description:
+      "Table QR ordering, live multi-station Kitchen Display System (KDS) & KOT, token-based takeaway billing, CGST/SGST thermal receipts, and UPI/Card settlement.",
+  },
 };
 
 export async function generateMetadata({
