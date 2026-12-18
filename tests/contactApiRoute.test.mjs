@@ -9,7 +9,7 @@ const TEST_SMTP_ENV = {
   SMTP_USER: "noreply@atriowings.test",
   SMTP_PASS: "mock-test-secret-only",
   SMTP_FROM: "noreply@atriowings.test",
-  CONTACT_TO_EMAIL: "billing@atriowings.test",
+  CONTACT_TO_EMAIL: "sales@atriowings.test",
 };
 
 function withMockedEnv(overrides, fn) {
@@ -111,7 +111,7 @@ test("POST /api/contact handles valid demo enquiry and sends business notificati
 
     assert.equal(transportConfigs.length, 2);
     assert.equal(sentMails.length, 2);
-    assert.equal(sentMails[0].to, "billing@atriowings.test");
+    assert.equal(sentMails[0].to, "sales@atriowings.test");
     assert.equal(sentMails[0].subject, "New Atriowings Billing Software — Demo Request");
     assert.match(sentMails[0].text, /Business Category: Retail/);
     assert.match(sentMails[0].text, /Preferred Platform: Windows Desktop/);

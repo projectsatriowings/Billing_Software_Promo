@@ -13,10 +13,10 @@ const {
   SMTP_HOST: "smtp.hostinger.com",
   SMTP_PORT: "465",
   SMTP_SECURE: "true",
-  SMTP_USER: "billing@atriowings.in",
+  SMTP_USER: "sales@atriowings.in",
   SMTP_PASS: "super-secret-pass",
   SMTP_FROM: "noreply@atriowings.in",
-  CONTACT_TO_EMAIL: "billing@atriowings.in",
+  CONTACT_TO_EMAIL: "sales@atriowings.in",
 };
 
 test("successful demo, partner, and contact submissions send escaped emails and customer ack", async () => {
@@ -48,7 +48,7 @@ test("successful demo, partner, and contact submissions send escaped emails and 
   assert.equal(sent.length, 2);
   assert.equal(sent[0].mail.subject, "New Atriowings Billing Software — Demo Request");
   assert.equal(sent[0].mail.from, '"Atriowings Billing Software" <noreply@atriowings.in>');
-  assert.equal(sent[0].mail.to, "billing@atriowings.in");
+  assert.equal(sent[0].mail.to, "sales@atriowings.in");
   assert.equal(sent[0].mail.replyTo, '"Sri Sakthi Textiles" <owner@sakthi.in>');
   assert.ok(sent[0].mail.html.includes("&lt;Sakthi&gt;"));
   assert.ok(sent[0].mail.text.includes("Customer Name:"));
@@ -57,7 +57,7 @@ test("successful demo, partner, and contact submissions send escaped emails and 
   // Customer acknowledgement uses configured business sender, not customer email
   assert.equal(sent[1].mail.to, "owner@sakthi.in");
   assert.equal(sent[1].mail.from, '"Atriowings Billing Software" <noreply@atriowings.in>');
-  assert.equal(sent[1].mail.replyTo, "billing@atriowings.in");
+  assert.equal(sent[1].mail.replyTo, "sales@atriowings.in");
   assert.match(sent[1].mail.text, /Atriowings Billing Software/);
 
   const partner = await processContactSubmission(

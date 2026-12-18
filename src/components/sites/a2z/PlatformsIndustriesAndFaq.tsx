@@ -512,10 +512,10 @@ export function A2ZFooter() {
               <div className="flex items-start gap-2.5">
                 <Mail className="w-4 h-4 text-[#E9B1C8] shrink-0 mt-0.5" aria-hidden="true" />
                 <a
-                  href="mailto:billing@atriowings.in"
+                  href="mailto:sales@atriowings.in"
                   className="hover:text-white transition-colors"
                 >
-                  billing@atriowings.in
+                  sales@atriowings.in
                 </a>
               </div>
             </div>

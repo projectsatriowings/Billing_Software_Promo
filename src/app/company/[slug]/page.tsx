@@ -169,10 +169,10 @@ export default function CompanyPage({ params }: { params: Promise<{ slug: string
                       <span>Email</span>
                     </div>
                     <a
-                      href="mailto:billing@atriowings.in"
+                      href="mailto:sales@atriowings.in"
                       className="block text-[14.5px] font-semibold text-[#371024] hover:text-[#904C6B]"
                     >
-                      billing@atriowings.in
+                      sales@atriowings.in
                     </a>
                   </div>
                 </div>
